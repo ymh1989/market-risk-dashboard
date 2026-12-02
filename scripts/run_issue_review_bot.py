@@ -22,6 +22,7 @@ from scripts.issue_review_store import ReviewStore, utc_now
 from scripts.issue_discovery import discover, discovery_due
 from scripts.issue_radar_llm import KST, parsed_time
 from scripts.issue_evidence import require_corroboration
+from scripts.issue_state_alerts import notify_published_issue_changes, status_text, POLL_SECONDS
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_URL = "https://ymh1989.github.io/market-risk-dashboard/data/risk-dashboard.json"
@@ -33,7 +34,7 @@ STATUS_TEXT = {"approved": "승인 완료 · 홈페이지 반영 대기", "rejec
                "unauthorized": "등록된 개인 승인 계정에서만 처리할 수 있습니다", "invalid": "유효하지 않은 승인 버튼입니다"}
 STATE_LABEL = {"active": "활성", "watch": "관찰", "archived": "보관"}
 DISCOVERY_LABEL = {"ok": "완료", "partial": "일부 미완료", "failed": "실패", "running": "탐색 중", "waiting-data": "시장자료 대기"}
-STAGE_LABEL = {"receive": "명령 수신", "delivery": "안건 발송", "publication": "승인 게시", "notice": "점검 알림"}
+STAGE_LABEL = {"receive": "명령 수신", "delivery": "안건 발송", "publication": "승인 게시", "notice": "점검 알림", "state": "이슈 상태 알림"}
 
 
 def best_effort(bot, method, **params):
@@ -182,7 +183,7 @@ def notify_discovery_health(store, bot, now):
         store.put("discoveryHealth", {"state": outcome, "at": now.isoformat()})
 
 
-def service_tick(store, bot, publisher, now, retry_at: dict) -> None:
+def service_tick(store, bot, publisher, now, retry_at: dict, state_notifier=None) -> None:
     """수신 실패가 안건 발송·게시를 막지 않도록 단계별로 복구합니다."""
     def receive():
         updates = bot.call("getUpdates", offset=store.get("telegramOffset"), timeout=20, allowed_updates=["message", "callback_query"])
@@ -192,6 +193,8 @@ def service_tick(store, bot, publisher, now, retry_at: dict) -> None:
 
     stages = [("receive", receive), ("delivery", lambda: send_pending(store, bot, now)),
               ("publication", lambda: publisher.tick(bot)), ("notice", lambda: notify_discovery_health(store, bot, now))]
+    if state_notifier is not None:
+        stages.append(("state", lambda: state_notifier(store, bot, now)))
     for stage, operation in stages:
         if time.monotonic() < retry_at.get(stage, 0):
             continue
@@ -206,7 +209,7 @@ def service_tick(store, bot, publisher, now, retry_at: dict) -> None:
                     print(f"{utc_now().isoformat()} {STAGE_LABEL[stage]} 복구 확인", flush=True)
         except Exception as error:
             detail = str(error) if isinstance(error, TelegramError) else type(error).__name__
-            delay = error.retry_after if isinstance(error, TelegramError) else 10
+            delay = error.retry_after if isinstance(error, TelegramError) else POLL_SECONDS if stage == "state" else 10
             retry_at[stage] = time.monotonic() + delay
             health[stage] = {"status": "failed", "at": utc_now().isoformat(), "detail": detail,
                              "consecutiveFailures": previous.get("consecutiveFailures", 0) + 1}
@@ -311,6 +314,7 @@ def handle_update(store: ReviewStore, bot, update: dict, now):
                 f"홈페이지: {'반영 대기' if store.get('needsPublication') else '승인 변경 대기 없음'}\n/issues 검토함 · /history 탐색 기록 · /status 상태")
         if last.get("status") in {"partial", "failed"}:
             text += "\n" + "\n".join(discovery_diagnostics(last))
+        text += "\n" + status_text(store)
         for stage, health in store.get("botHealth", {}).items():
             text += f"\n{STAGE_LABEL.get(stage, stage)}: {'정상' if health.get('status') == 'ok' else '재시도 중'}"
             if health.get("status") == "failed":
@@ -415,7 +419,7 @@ def main():
             future = None
         if future is None and discovery_due(store.get("discovery", {}), now):
             future = pool.submit(discover, store, themes, now)
-        service_tick(store, bot, publisher, utc_now(), retry_at)
+        service_tick(store, bot, publisher, utc_now(), retry_at, state_notifier=notify_published_issue_changes)
         time.sleep(1)
 
 

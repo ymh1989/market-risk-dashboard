@@ -99,10 +99,24 @@ python scripts/run_issue_review_bot.py \
 코드 업데이트 후에는 영구 작업폴더를 검증된 커밋으로 갱신하고 설치 명령으로 서비스를 재시작한다.
 SQLite 백업은 실행 중 파일 단순 복사 대신 SQLite backup API를 사용한다.
 
+## 게시 상태 변화의 개인 알림
+
+- 기존 개인 승인 계정에만 발송. 단체방 설정은 사용하지 않음
+- 공개 홈페이지의 이슈 판독을 5분 간격으로 조회. ETag 조건부 요청으로 동일 파일의 재다운로드 최소화
+- 첫 실행·새 이슈는 비교 기준만 저장. 이후 위험 수준(보통·주의·경계), 방향(악화·완화·혼조·뚜렷한 변화 없음), 승인 상태(활성·관찰·보관)가 바뀔 때 알림
+- 위험 수준과 변화 방향은 별개. 예: `악화 → 뚜렷한 변화 없음`이어도 수준이 경계면 `경계 유지`로 명시
+- 점수만 변한 경우 알림 없음. 부분 수집·판독 대기·오래된 자료·기준일 후퇴·구성 카드 누락은 이전 유효 판독을 보존하고 비교 보류
+- 이슈가 목록에서 사라졌다는 이유만으로 해결·보관 처리하지 않음. 승인된 보관 전환만 별도 안내
+- 홈페이지에 게시되기 전 로컬 생성물·미승인 후보는 비교하지 않음. 시장점수·승인 규칙·LLM 탐색 주기 변경 없음
+- 비교 기준과 발송 대기를 개인 SQLite에 함께 저장. 확인된 발송은 재시작 후 생략하고 실패한 발송은 재시도. Telegram이 메시지는 수신했지만 응답이 유실된 경우까지 정확히 한 번 발송을 보장하지는 못함
+- `/status`에 최근 확인 시각·발송 대기·자료 확인 보류 건수 표시. 최근 50개 발송 기록은 비공개 DB에만 보관
+
+운영 적용 시 현재 게시 상태를 기준으로 시작한다. 도입 이전의 상태 변화를 소급 발송하거나 과거 변화 시점을 추정하지 않는다.
+
 ## 검증
 
 ```sh
-PYTHONPATH=src python -m pytest -q tests/test_issue_evidence.py tests/test_issue_review.py tests/test_issue_radar.py tests/test_issue_radar_llm.py tests/test_offline_export.py
+PYTHONPATH=src python -m pytest -q tests/test_issue_evidence.py tests/test_issue_review.py tests/test_issue_state_alerts.py tests/test_issue_discovery_alerts.py tests/test_issue_discovery_reliability.py tests/test_issue_radar.py tests/test_issue_radar_llm.py tests/test_offline_export.py
 node --test tests/dashboard_ui.test.cjs
 ```
 
