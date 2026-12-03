@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-03 07:31 KST",
+  "generatedAt": "2026-12-03 15:38 KST",
   "methodology": "각 지수별 20일 실현변동성, 252일 변동성 분위수, 20/60/252일 낙폭, 단기 하락 모멘텀, 고변동성 급등 신호를 0~100점으로 합성합니다. Basket 점수는 worst-of ELS 구조를 반영해 가장 높은 리스크 지수에 50% 가중합니다.",
   "basket": {
-    "score": 54.43,
-    "bucket": "주의",
-    "tone": "caution",
+    "score": 49.42,
+    "bucket": "정상",
+    "tone": "watch",
     "worstIndex": "KOSPI200",
-    "secondWorstIndex": "NKY",
-    "averageIndexScore": 52.22,
-    "correlationScore": 18.66,
-    "interpretation": "KOSPI200가 basket 리스크를 가장 크게 끌어올리고, NKY가 두 번째 취약 지수입니다."
+    "secondWorstIndex": "HSCEI",
+    "averageIndexScore": 49.93,
+    "correlationScore": 18.08,
+    "interpretation": "KOSPI200가 basket 리스크를 가장 크게 끌어올리고, HSCEI가 두 번째 취약 지수입니다."
   },
   "issuanceHedgeMap": {
     "methodology": {
@@ -24,8 +24,8 @@
     },
     "singleStockMethodology": "삼성전자·SK하이닉스는 지수와 같은 공개 종가 기반 좌표계에 참고용으로 표시합니다. 단일종목의 실적·수급 이벤트, 갭 위험, 종목별 발행 재고와 헤지 한도는 별도 확인 대상입니다.",
     "basket": {
-      "opportunityScore": 83.04,
-      "hedgeBurdenScore": 56.08,
+      "opportunityScore": 82.73,
+      "hedgeBurdenScore": 50.62,
       "stance": "헤지주의",
       "tone": "caution",
       "topOpportunityIndex": "NKY",
@@ -43,8 +43,8 @@
         "includedInStressEpisodes": true,
         "lastDate": "2026-12-02",
         "opportunityScore": 86.49,
-        "hedgeBurdenScore": 32.33,
-        "balanceScore": 65.48,
+        "hedgeBurdenScore": 32.29,
+        "balanceScore": 65.5,
         "stance": "발행기회",
         "tone": "good",
         "components": {
@@ -54,7 +54,7 @@
           "downsideMomentumScore": 11.1,
           "drawdownScore": 17.8,
           "gapShockScore": 59.1,
-          "correlationScore": 18.7
+          "correlationScore": 18.3
         },
         "interpretation": "상대적 쿠폰 여력이 높고 현재 낙폭·방향성 부담은 제한적입니다. 신규 발행 후보군으로 우선 검토할 수 있습니다.",
         "metrics": {
@@ -592,8 +592,8 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 86.49,
-            "hedgeBurdenScore": 32.33,
-            "balanceScore": 65.48,
+            "hedgeBurdenScore": 32.29,
+            "balanceScore": 65.5,
             "stance": "발행기회",
             "tone": "good"
           }
@@ -607,42 +607,34 @@
         "assetType": "index",
         "includedInBasket": true,
         "includedInStressEpisodes": true,
-        "lastDate": "2026-12-02",
-        "opportunityScore": 86.67,
-        "hedgeBurdenScore": 50.86,
-        "balanceScore": 53.61,
+        "lastDate": "2026-12-03",
+        "opportunityScore": 87.19,
+        "hedgeBurdenScore": 46.03,
+        "balanceScore": 57.28,
         "stance": "헤지주의",
         "tone": "caution",
         "components": {
           "volPercentileScore": 98.0,
-          "volLevelScore": 77.6,
-          "volShockScore": 63.2,
-          "downsideMomentumScore": 19.6,
-          "drawdownScore": 54.1,
+          "volLevelScore": 78.1,
+          "volShockScore": 65.8,
+          "downsideMomentumScore": 4.6,
+          "drawdownScore": 49.5,
           "gapShockScore": 74.5,
-          "correlationScore": 18.7
+          "correlationScore": 18.1
         },
         "interpretation": "발행 조건 개선 여지는 크지만 변동성과 하락 경로가 헤지비용을 높입니다. 한도·만기·기초자산 집중을 함께 관리해야 합니다.",
         "metrics": {
-          "return1dPct": 0.43,
-          "return1wPct": 6.32,
-          "returnMtdPct": 0.9,
-          "returnYtdPct": 20.41,
-          "return3mPct": -5.77,
-          "return6mPct": -9.17,
-          "return20dPct": -3.91,
-          "realizedVol20dPct": 40.59,
-          "drawdown252dPct": -16.24
+          "return1dPct": 1.62,
+          "return1wPct": 7.16,
+          "returnMtdPct": 2.58,
+          "returnYtdPct": 22.4,
+          "return3mPct": -4.04,
+          "return6mPct": -9.92,
+          "return20dPct": -0.92,
+          "realizedVol20dPct": 40.79,
+          "drawdown252dPct": -14.85
         },
         "trajectory": [
-          {
-            "date": "2026-08-25",
-            "opportunityScore": 57.78,
-            "hedgeBurdenScore": 30.08,
-            "balanceScore": 38.23,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-08-26",
             "opportunityScore": 45.13,
@@ -1158,8 +1150,16 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 86.67,
-            "hedgeBurdenScore": 50.86,
-            "balanceScore": 53.61,
+            "hedgeBurdenScore": 50.76,
+            "balanceScore": 53.67,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-03",
+            "opportunityScore": 87.19,
+            "hedgeBurdenScore": 46.03,
+            "balanceScore": 57.28,
             "stance": "헤지주의",
             "tone": "caution"
           }
@@ -1175,8 +1175,8 @@
         "includedInStressEpisodes": true,
         "lastDate": "2026-12-02",
         "opportunityScore": 66.53,
-        "hedgeBurdenScore": 21.16,
-        "balanceScore": 52.77,
+        "hedgeBurdenScore": 21.12,
+        "balanceScore": 52.8,
         "stance": "발행기회",
         "tone": "good",
         "components": {
@@ -1186,7 +1186,7 @@
           "downsideMomentumScore": 4.4,
           "drawdownScore": 17.3,
           "gapShockScore": 35.1,
-          "correlationScore": 18.7
+          "correlationScore": 18.3
         },
         "interpretation": "상대적 쿠폰 여력이 높고 현재 낙폭·방향성 부담은 제한적입니다. 신규 발행 후보군으로 우선 검토할 수 있습니다.",
         "metrics": {
@@ -1724,8 +1724,8 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 66.53,
-            "hedgeBurdenScore": 21.16,
-            "balanceScore": 52.77,
+            "hedgeBurdenScore": 21.12,
+            "balanceScore": 52.8,
             "stance": "발행기회",
             "tone": "good"
           }
@@ -1739,42 +1739,34 @@
         "assetType": "index",
         "includedInBasket": true,
         "includedInStressEpisodes": true,
-        "lastDate": "2026-12-01",
-        "opportunityScore": 66.9,
-        "hedgeBurdenScore": 38.75,
-        "balanceScore": 41.71,
-        "stance": "발행기회",
-        "tone": "good",
+        "lastDate": "2026-12-02",
+        "opportunityScore": 62.03,
+        "hedgeBurdenScore": 41.79,
+        "balanceScore": 34.86,
+        "stance": "선별발행",
+        "tone": "watch",
         "components": {
-          "volPercentileScore": 85.8,
-          "volLevelScore": 36.4,
-          "volShockScore": 58.6,
-          "downsideMomentumScore": 16.8,
-          "drawdownScore": 65.5,
+          "volPercentileScore": 78.7,
+          "volLevelScore": 34.9,
+          "volShockScore": 55.2,
+          "downsideMomentumScore": 28.1,
+          "drawdownScore": 67.9,
           "gapShockScore": 48.4,
-          "correlationScore": 18.2
+          "correlationScore": 18.3
         },
-        "interpretation": "상대적 쿠폰 여력이 높고 현재 낙폭·방향성 부담은 제한적입니다. 신규 발행 후보군으로 우선 검토할 수 있습니다.",
+        "interpretation": "헤지부담은 통제 가능하지만 쿠폰 여력이 제한적일 수 있습니다. 구조와 만기를 선별해 상대가치를 확인해야 합니다.",
         "metrics": {
-          "return1dPct": -0.42,
-          "return1wPct": 3.01,
-          "returnMtdPct": -0.42,
-          "returnYtdPct": -13.88,
-          "return3mPct": -9.29,
-          "return6mPct": -9.77,
-          "return20dPct": -3.36,
-          "realizedVol20dPct": 23.29,
-          "drawdown252dPct": -19.64
+          "return1dPct": -0.92,
+          "return1wPct": 2.99,
+          "returnMtdPct": -1.33,
+          "returnYtdPct": -14.67,
+          "return3mPct": -9.99,
+          "return6mPct": -13.2,
+          "return20dPct": -5.61,
+          "realizedVol20dPct": 22.64,
+          "drawdown252dPct": -20.38
         },
         "trajectory": [
-          {
-            "date": "2026-08-28",
-            "opportunityScore": 4.91,
-            "hedgeBurdenScore": 20.42,
-            "balanceScore": -8.36,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-08-31",
             "opportunityScore": 4.63,
@@ -2294,6 +2286,14 @@
             "balanceScore": 41.71,
             "stance": "발행기회",
             "tone": "good"
+          },
+          {
+            "date": "2026-12-02",
+            "opportunityScore": 62.03,
+            "hedgeBurdenScore": 41.79,
+            "balanceScore": 34.86,
+            "stance": "선별발행",
+            "tone": "watch"
           }
         ]
       },
@@ -2305,42 +2305,34 @@
         "assetType": "index",
         "includedInBasket": true,
         "includedInStressEpisodes": true,
-        "lastDate": "2026-12-02",
-        "opportunityScore": 75.58,
-        "hedgeBurdenScore": 73.23,
-        "balanceScore": 27.97,
+        "lastDate": "2026-12-03",
+        "opportunityScore": 72.47,
+        "hedgeBurdenScore": 65.03,
+        "balanceScore": 30.2,
         "stance": "헤지주의",
         "tone": "caution",
         "components": {
-          "volPercentileScore": 68.4,
+          "volPercentileScore": 64.4,
           "volLevelScore": 100.0,
-          "volShockScore": 53.0,
-          "downsideMomentumScore": 32.6,
+          "volShockScore": 47.0,
+          "downsideMomentumScore": 0.0,
           "drawdownScore": 100.0,
           "gapShockScore": 88.1,
-          "correlationScore": 18.7
+          "correlationScore": 18.1
         },
         "interpretation": "발행 조건 개선 여지는 크지만 변동성과 하락 경로가 헤지비용을 높입니다. 한도·만기·기초자산 집중을 함께 관리해야 합니다.",
         "metrics": {
-          "return1dPct": 1.31,
-          "return1wPct": 14.85,
-          "returnMtdPct": 2.63,
-          "returnYtdPct": 37.18,
-          "return3mPct": -19.41,
-          "return6mPct": -40.93,
-          "return20dPct": -6.52,
-          "realizedVol20dPct": 67.03,
-          "drawdown252dPct": -43.73
+          "return1dPct": 3.18,
+          "return1wPct": 17.97,
+          "returnMtdPct": 5.89,
+          "returnYtdPct": 41.54,
+          "return3mPct": -16.95,
+          "return6mPct": -39.05,
+          "return20dPct": 2.38,
+          "realizedVol20dPct": 64.73,
+          "drawdown252dPct": -41.94
         },
         "trajectory": [
-          {
-            "date": "2026-08-27",
-            "opportunityScore": 85.73,
-            "hedgeBurdenScore": 62.7,
-            "balanceScore": 44.98,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
           {
             "date": "2026-08-28",
             "opportunityScore": 85.77,
@@ -2856,8 +2848,16 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 75.58,
-            "hedgeBurdenScore": 73.23,
-            "balanceScore": 27.97,
+            "hedgeBurdenScore": 73.19,
+            "balanceScore": 28.0,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-03",
+            "opportunityScore": 72.47,
+            "hedgeBurdenScore": 65.03,
+            "balanceScore": 30.2,
             "stance": "헤지주의",
             "tone": "caution"
           }
@@ -2873,42 +2873,34 @@
         "assetType": "single-stock",
         "includedInBasket": false,
         "includedInStressEpisodes": false,
-        "lastDate": "2026-12-02",
-        "opportunityScore": 75.98,
-        "hedgeBurdenScore": 76.27,
-        "balanceScore": 26.41,
+        "lastDate": "2026-12-03",
+        "opportunityScore": 71.19,
+        "hedgeBurdenScore": 66.81,
+        "balanceScore": 27.77,
         "stance": "헤지주의",
         "tone": "caution",
         "components": {
-          "volPercentileScore": 69.6,
+          "volPercentileScore": 63.2,
           "volLevelScore": 100.0,
-          "volShockScore": 51.4,
-          "downsideMomentumScore": 37.6,
+          "volShockScore": 42.9,
+          "downsideMomentumScore": 0.0,
           "drawdownScore": 100.0,
           "gapShockScore": 100.0,
-          "correlationScore": 18.7
+          "correlationScore": 18.1
         },
         "interpretation": "쿠폰 여력은 높지만 지수보다 큰 갭·집중 위험이 헤지비용을 키울 수 있습니다. 만기 분산과 종목별 재고 한도를 함께 확인해야 합니다.",
         "metrics": {
-          "return1dPct": 2.46,
-          "return1wPct": 25.34,
-          "returnMtdPct": 4.37,
-          "returnYtdPct": 98.31,
-          "return3mPct": -19.96,
-          "return6mPct": -45.3,
-          "return20dPct": -7.52,
-          "realizedVol20dPct": 100.57,
-          "drawdown252dPct": -55.77
+          "return1dPct": 2.87,
+          "return1wPct": 26.12,
+          "returnMtdPct": 7.36,
+          "returnYtdPct": 103.99,
+          "return3mPct": -16.79,
+          "return6mPct": -43.73,
+          "return20dPct": 5.06,
+          "realizedVol20dPct": 94.88,
+          "drawdown252dPct": -54.5
         },
         "trajectory": [
-          {
-            "date": "2026-08-27",
-            "opportunityScore": 86.5,
-            "hedgeBurdenScore": 65.78,
-            "balanceScore": 43.75,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
           {
             "date": "2026-08-28",
             "opportunityScore": 86.13,
@@ -3424,8 +3416,16 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 75.98,
-            "hedgeBurdenScore": 76.27,
-            "balanceScore": 26.41,
+            "hedgeBurdenScore": 76.23,
+            "balanceScore": 26.44,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-03",
+            "opportunityScore": 71.19,
+            "hedgeBurdenScore": 66.81,
+            "balanceScore": 27.77,
             "stance": "헤지주의",
             "tone": "caution"
           }
@@ -3439,42 +3439,34 @@
         "assetType": "single-stock",
         "includedInBasket": false,
         "includedInStressEpisodes": false,
-        "lastDate": "2026-12-02",
-        "opportunityScore": 70.2,
-        "hedgeBurdenScore": 79.77,
-        "balanceScore": 18.36,
-        "stance": "헤지주의",
-        "tone": "caution",
+        "lastDate": "2026-12-03",
+        "opportunityScore": 64.37,
+        "hedgeBurdenScore": 68.11,
+        "balanceScore": 20.1,
+        "stance": "선별발행",
+        "tone": "watch",
         "components": {
-          "volPercentileScore": 60.1,
+          "volPercentileScore": 51.8,
           "volLevelScore": 100.0,
-          "volShockScore": 47.7,
-          "downsideMomentumScore": 51.6,
+          "volShockScore": 39.2,
+          "downsideMomentumScore": 5.2,
           "drawdownScore": 100.0,
           "gapShockScore": 100.0,
-          "correlationScore": 18.7
+          "correlationScore": 18.1
         },
-        "interpretation": "쿠폰 여력은 높지만 지수보다 큰 갭·집중 위험이 헤지비용을 키울 수 있습니다. 만기 분산과 종목별 재고 한도를 함께 확인해야 합니다.",
+        "interpretation": "현재 쿠폰 여력은 제한적입니다. 단일종목 특유의 갭·집중 위험을 감안해 구조와 만기를 선별할 구간입니다.",
         "metrics": {
-          "return1dPct": 1.19,
-          "return1wPct": 14.53,
-          "returnMtdPct": 1.98,
-          "returnYtdPct": 63.05,
-          "return3mPct": -21.96,
-          "return6mPct": -45.77,
-          "return20dPct": -10.32,
-          "realizedVol20dPct": 76.58,
-          "drawdown252dPct": -46.07
+          "return1dPct": 1.99,
+          "return1wPct": 16.4,
+          "returnMtdPct": 4.02,
+          "returnYtdPct": 66.31,
+          "return3mPct": -20.24,
+          "return6mPct": -44.69,
+          "return20dPct": -1.04,
+          "realizedVol20dPct": 72.15,
+          "drawdown252dPct": -44.99
         },
         "trajectory": [
-          {
-            "date": "2026-08-27",
-            "opportunityScore": 87.27,
-            "hedgeBurdenScore": 62.96,
-            "balanceScore": 46.35,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
           {
             "date": "2026-08-28",
             "opportunityScore": 87.46,
@@ -3990,10 +3982,18 @@
           {
             "date": "2026-12-02",
             "opportunityScore": 70.2,
-            "hedgeBurdenScore": 79.77,
-            "balanceScore": 18.36,
+            "hedgeBurdenScore": 79.73,
+            "balanceScore": 18.38,
             "stance": "헤지주의",
             "tone": "caution"
+          },
+          {
+            "date": "2026-12-03",
+            "opportunityScore": 64.37,
+            "hedgeBurdenScore": 68.11,
+            "balanceScore": 20.1,
+            "stance": "선별발행",
+            "tone": "watch"
           }
         ]
       }
@@ -8108,7 +8108,7 @@
           "startDate": "2020-03-06",
           "peakDate": "2020-03-16",
           "endDate": "2020-05-15",
-          "marketPeakScore": 87.5,
+          "marketPeakScore": 87.4,
           "peakBurdenIndex": "SX5E",
           "peakBurdenScore": 96.48,
           "peakOpportunityIndex": "SPX",
@@ -13570,27 +13570,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2505,
-      "lastDate": "2026-12-02",
-      "lastClose": 60613.43,
-      "score": 59.64,
+      "historyObservations": 2506,
+      "lastDate": "2026-12-03",
+      "lastClose": 61617.76,
+      "score": 54.55,
       "bucket": "주의",
       "tone": "caution",
-      "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
+      "reading": "현재 점수는 중립권이며, 변동성 확대 여부를 중심으로 보면 됩니다.",
       "metrics": {
-        "return1dPct": 0.43,
-        "return1wPct": 6.32,
-        "returnMtdPct": 0.9,
-        "returnYtdPct": 20.41,
-        "return3mPct": -5.77,
-        "return6mPct": -9.17,
-        "return20dPct": -3.91,
-        "return60dPct": -8.46,
-        "realizedVol20dPct": 40.59,
-        "realizedVol60dPct": 31.08,
+        "return1dPct": 1.62,
+        "return1wPct": 7.16,
+        "returnMtdPct": 2.58,
+        "returnYtdPct": 22.4,
+        "return3mPct": -4.04,
+        "return6mPct": -9.92,
+        "return20dPct": -0.92,
+        "return60dPct": -4.21,
+        "realizedVol20dPct": 40.79,
+        "realizedVol60dPct": 30.75,
         "volPercentile252d": 98.0,
-        "drawdown60dPct": -14.25,
-        "drawdown252dPct": -16.24,
+        "drawdown60dPct": -12.83,
+        "drawdown252dPct": -14.85,
         "maxAbsDailyMove20dPct": 5.96
       },
       "ytdPriceSeries": [
@@ -14480,14 +14480,14 @@
         },
         {
           "date": "2026-12-02",
-          "close": 60613.43
+          "close": 60632.73
+        },
+        {
+          "date": "2026-12-03",
+          "close": 61617.76
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-02",
-          "close": 66734.24
-        },
         {
           "date": "2026-06-03",
           "close": 68402.13
@@ -14978,18 +14978,14 @@
         },
         {
           "date": "2026-12-02",
-          "close": 60613.43
+          "close": 60632.73
+        },
+        {
+          "date": "2026-12-03",
+          "close": 61617.76
         }
       ],
       "series": [
-        {
-          "date": "2026-08-04",
-          "close": 63957.53,
-          "score": 54.5,
-          "return20dPct": -8.29,
-          "realizedVol20dPct": 35.23,
-          "drawdown252dPct": -11.62
-        },
         {
           "date": "2026-08-05",
           "close": 66300.44,
@@ -15616,11 +15612,19 @@
         },
         {
           "date": "2026-12-02",
-          "close": 60613.43,
-          "score": 59.64,
-          "return20dPct": -3.91,
+          "close": 60632.73,
+          "score": 59.57,
+          "return20dPct": -3.88,
           "realizedVol20dPct": 40.59,
-          "drawdown252dPct": -16.24
+          "drawdown252dPct": -16.21
+        },
+        {
+          "date": "2026-12-03",
+          "close": 61617.76,
+          "score": 54.55,
+          "return20dPct": -0.92,
+          "realizedVol20dPct": 40.79,
+          "drawdown252dPct": -14.85
         }
       ]
     },
@@ -15633,27 +15637,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2525,
-      "lastDate": "2026-12-01",
-      "lastClose": 7676.59,
-      "score": 54.0,
+      "historyObservations": 2526,
+      "lastDate": "2026-12-02",
+      "lastClose": 7605.91,
+      "score": 54.92,
       "bucket": "주의",
       "tone": "caution",
       "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
       "metrics": {
-        "return1dPct": -0.42,
-        "return1wPct": 3.01,
-        "returnMtdPct": -0.42,
-        "returnYtdPct": -13.88,
-        "return3mPct": -9.29,
-        "return6mPct": -9.77,
-        "return20dPct": -3.36,
-        "return60dPct": -10.27,
-        "realizedVol20dPct": 23.29,
-        "realizedVol60dPct": 18.36,
-        "volPercentile252d": 85.8,
-        "drawdown60dPct": -8.93,
-        "drawdown252dPct": -19.64,
+        "return1dPct": -0.92,
+        "return1wPct": 2.99,
+        "returnMtdPct": -1.33,
+        "returnYtdPct": -14.67,
+        "return3mPct": -9.99,
+        "return6mPct": -13.2,
+        "return20dPct": -5.61,
+        "return60dPct": -9.77,
+        "realizedVol20dPct": 22.64,
+        "realizedVol60dPct": 18.23,
+        "volPercentile252d": 78.7,
+        "drawdown60dPct": -9.42,
+        "drawdown252dPct": -20.38,
         "maxAbsDailyMove20dPct": 3.87
       },
       "ytdPriceSeries": [
@@ -16560,13 +16564,13 @@
         {
           "date": "2026-12-01",
           "close": 7676.59
+        },
+        {
+          "date": "2026-12-02",
+          "close": 7605.91
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-01",
-          "close": 8507.87
-        },
         {
           "date": "2026-06-02",
           "close": 8762.97
@@ -17074,17 +17078,13 @@
         {
           "date": "2026-12-01",
           "close": 7676.59
+        },
+        {
+          "date": "2026-12-02",
+          "close": 7605.91
         }
       ],
       "series": [
-        {
-          "date": "2026-08-10",
-          "close": 8621.84,
-          "score": 36.73,
-          "return20dPct": 6.89,
-          "realizedVol20dPct": 20.18,
-          "drawdown252dPct": -11.34
-        },
         {
           "date": "2026-08-11",
           "close": 8528.1,
@@ -17716,6 +17716,14 @@
           "return20dPct": -3.36,
           "realizedVol20dPct": 23.29,
           "drawdown252dPct": -19.64
+        },
+        {
+          "date": "2026-12-02",
+          "close": 7605.91,
+          "score": 54.92,
+          "return20dPct": -5.61,
+          "realizedVol20dPct": 22.64,
+          "drawdown252dPct": -20.38
         }
       ]
     },
@@ -17728,27 +17736,27 @@
       "priceSource": "Naver KPI200",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-07-11",
-      "historyObservations": 2550,
-      "lastDate": "2026-12-02",
-      "lastClose": 831.29,
-      "score": 63.75,
+      "historyObservations": 2551,
+      "lastDate": "2026-12-03",
+      "lastClose": 857.73,
+      "score": 56.47,
       "bucket": "주의",
       "tone": "caution",
       "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
       "metrics": {
-        "return1dPct": 1.31,
-        "return1wPct": 14.85,
-        "returnMtdPct": 2.63,
-        "returnYtdPct": 37.18,
-        "return3mPct": -19.41,
-        "return6mPct": -40.93,
-        "return20dPct": -6.52,
-        "return60dPct": -19.51,
-        "realizedVol20dPct": 67.03,
-        "realizedVol60dPct": 54.75,
-        "volPercentile252d": 68.4,
-        "drawdown60dPct": -26.18,
-        "drawdown252dPct": -43.73,
+        "return1dPct": 3.18,
+        "return1wPct": 17.97,
+        "returnMtdPct": 5.89,
+        "returnYtdPct": 41.54,
+        "return3mPct": -16.95,
+        "return6mPct": -39.05,
+        "return20dPct": 2.38,
+        "return60dPct": -18.43,
+        "realizedVol20dPct": 64.73,
+        "realizedVol60dPct": 55.05,
+        "volPercentile252d": 64.4,
+        "drawdown60dPct": -23.83,
+        "drawdown252dPct": -41.94,
         "maxAbsDailyMove20dPct": 7.05
       },
       "ytdPriceSeries": [
@@ -18651,13 +18659,13 @@
         {
           "date": "2026-12-02",
           "close": 831.29
+        },
+        {
+          "date": "2026-12-03",
+          "close": 857.73
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-02",
-          "close": 1407.23
-        },
         {
           "date": "2026-06-04",
           "close": 1379.56
@@ -19153,17 +19161,13 @@
         {
           "date": "2026-12-02",
           "close": 831.29
+        },
+        {
+          "date": "2026-12-03",
+          "close": 857.73
         }
       ],
       "series": [
-        {
-          "date": "2026-08-06",
-          "close": 982.92,
-          "score": 84.86,
-          "return20dPct": -15.15,
-          "realizedVol20dPct": 113.16,
-          "drawdown252dPct": -33.46
-        },
         {
           "date": "2026-08-07",
           "close": 974.54,
@@ -19795,6 +19799,14 @@
           "return20dPct": -6.52,
           "realizedVol20dPct": 67.03,
           "drawdown252dPct": -43.73
+        },
+        {
+          "date": "2026-12-03",
+          "close": 857.73,
+          "score": 56.47,
+          "return20dPct": 2.38,
+          "realizedVol20dPct": 64.73,
+          "drawdown252dPct": -41.94
         }
       ]
     }
@@ -19810,27 +19822,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2511,
-      "lastDate": "2026-12-02",
-      "lastClose": 195500.0,
-      "score": 65.41,
-      "bucket": "높음",
-      "tone": "danger",
+      "historyObservations": 2512,
+      "lastDate": "2026-12-03",
+      "lastClose": 199400.0,
+      "score": 51.37,
+      "bucket": "주의",
+      "tone": "caution",
       "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
       "metrics": {
-        "return1dPct": 1.19,
-        "return1wPct": 14.53,
-        "returnMtdPct": 1.98,
-        "returnYtdPct": 63.05,
-        "return3mPct": -21.96,
-        "return6mPct": -45.77,
-        "return20dPct": -10.32,
-        "return60dPct": -21.8,
-        "realizedVol20dPct": 76.58,
-        "realizedVol60dPct": 64.83,
-        "volPercentile252d": 60.1,
-        "drawdown60dPct": -31.52,
-        "drawdown252dPct": -46.07,
+        "return1dPct": 1.99,
+        "return1wPct": 16.4,
+        "returnMtdPct": 4.02,
+        "returnYtdPct": 66.31,
+        "return3mPct": -20.24,
+        "return6mPct": -44.69,
+        "return20dPct": -1.04,
+        "return60dPct": -21.96,
+        "realizedVol20dPct": 72.15,
+        "realizedVol60dPct": 64.8,
+        "volPercentile252d": 51.8,
+        "drawdown60dPct": -30.16,
+        "drawdown252dPct": -44.99,
         "maxAbsDailyMove20dPct": 9.87
       },
       "ytdPriceSeries": [
@@ -20733,13 +20745,13 @@
         {
           "date": "2026-12-02",
           "close": 195500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 199400.0
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-02",
-          "close": 360500.0
-        },
         {
           "date": "2026-06-04",
           "close": 351500.0
@@ -21235,17 +21247,13 @@
         {
           "date": "2026-12-02",
           "close": 195500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 199400.0
         }
       ],
       "series": [
-        {
-          "date": "2026-08-06",
-          "close": 230500.0,
-          "score": 84.58,
-          "return20dPct": -16.94,
-          "realizedVol20dPct": 137.28,
-          "drawdown252dPct": -36.41
-        },
         {
           "date": "2026-08-07",
           "close": 231000.0,
@@ -21877,6 +21885,14 @@
           "return20dPct": -10.32,
           "realizedVol20dPct": 76.58,
           "drawdown252dPct": -46.07
+        },
+        {
+          "date": "2026-12-03",
+          "close": 199400.0,
+          "score": 51.37,
+          "return20dPct": -1.04,
+          "realizedVol20dPct": 72.15,
+          "drawdown252dPct": -44.99
         }
       ]
     },
@@ -21890,27 +21906,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2511,
-      "lastDate": "2026-12-02",
-      "lastClose": 1291000.0,
-      "score": 65.37,
-      "bucket": "높음",
-      "tone": "danger",
-      "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
+      "historyObservations": 2512,
+      "lastDate": "2026-12-03",
+      "lastClose": 1328000.0,
+      "score": 58.14,
+      "bucket": "주의",
+      "tone": "caution",
+      "reading": "상승 모멘텀은 강하지만 변동성이 높아 발행 조건은 좋아질 수 있고, 동시에 헤지 비용 관리가 중요합니다.",
       "metrics": {
-        "return1dPct": 2.46,
-        "return1wPct": 25.34,
-        "returnMtdPct": 4.37,
-        "returnYtdPct": 98.31,
-        "return3mPct": -19.96,
-        "return6mPct": -45.3,
-        "return20dPct": -7.52,
-        "return60dPct": -19.11,
-        "realizedVol20dPct": 100.57,
-        "realizedVol60dPct": 83.06,
-        "volPercentile252d": 69.6,
-        "drawdown60dPct": -30.89,
-        "drawdown252dPct": -55.77,
+        "return1dPct": 2.87,
+        "return1wPct": 26.12,
+        "returnMtdPct": 7.36,
+        "returnYtdPct": 103.99,
+        "return3mPct": -16.79,
+        "return6mPct": -43.73,
+        "return20dPct": 5.06,
+        "return60dPct": -19.37,
+        "realizedVol20dPct": 94.88,
+        "realizedVol60dPct": 83.0,
+        "volPercentile252d": 63.2,
+        "drawdown60dPct": -28.91,
+        "drawdown252dPct": -54.5,
         "maxAbsDailyMove20dPct": 11.44
       },
       "ytdPriceSeries": [
@@ -22813,13 +22829,13 @@
         {
           "date": "2026-12-02",
           "close": 1291000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1328000.0
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-02",
-          "close": 2360000.0
-        },
         {
           "date": "2026-06-04",
           "close": 2298000.0
@@ -23315,17 +23331,13 @@
         {
           "date": "2026-12-02",
           "close": 1291000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1328000.0
         }
       ],
       "series": [
-        {
-          "date": "2026-08-06",
-          "close": 1495000.0,
-          "score": 85.0,
-          "return20dPct": -27.99,
-          "realizedVol20dPct": 165.13,
-          "drawdown252dPct": -48.78
-        },
         {
           "date": "2026-08-07",
           "close": 1422000.0,
@@ -23957,16 +23969,24 @@
           "return20dPct": -7.52,
           "realizedVol20dPct": 100.57,
           "drawdown252dPct": -55.77
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1328000.0,
+          "score": 58.14,
+          "return20dPct": 5.06,
+          "realizedVol20dPct": 94.88,
+          "drawdown252dPct": -54.5
         }
       ]
     }
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261203T150006-1500-live",
-    "mode": "live",
-    "state": "reused",
-    "startedAt": "2026-12-03 15:00:06 KST",
-    "preparedAt": "2026-12-03 15:02:36 KST"
+    "runId": "20261203T153502-1535-full",
+    "mode": "full",
+    "state": "generated",
+    "startedAt": "2026-12-03 15:35:02 KST",
+    "preparedAt": "2026-12-03 15:39:48 KST"
   }
 }
