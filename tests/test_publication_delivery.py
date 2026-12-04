@@ -234,6 +234,55 @@ def test_recovery_never_bypasses_scheduled_update_lock(candidate, tmp_path):
     assert lock.exists()
 
 
+def test_verify_only_recovers_done_and_receipt_without_remote_git(candidate, tmp_path, monkeypatch):
+    record = make_record(candidate, tmp_path)
+    mock_remote(monkeypatch, candidate)
+    original_git = recovery.git
+    calls = []
+    def local_git(root, *arguments):
+        calls.append(arguments[0])
+        assert arguments[0] in {"rev-parse", "diff"}
+        return original_git(root, *arguments)
+    monkeypatch.setattr(recovery, "git", local_git)
+    before = delivery.git(candidate, "rev-parse", "HEAD")
+    result = recovery.retry_publication(record, verify_only=True, attempts=1, url="https://example.invalid/dashboard")
+    assert result["runId"] == RUN_ID and calls
+    assert delivery.git(candidate, "rev-parse", "HEAD") == before
+    state = tmp_path / "runtime/logs/local-market-update-state"
+    assert (state / "2026-09-23-15:35.done").exists()
+    receipt = json.loads((state / "delivery" / f"{RUN_ID}.json").read_text())
+    assert receipt["publicationStatus"] == "verified"
+    assert receipt["artifactCount"] == 3
+
+
+def test_verify_only_rejects_mixed_files_and_keeps_failure_record(candidate, tmp_path, monkeypatch):
+    record = make_record(candidate, tmp_path)
+    relative = "data/dram-spot-prices.json"
+    mock_remote(monkeypatch, candidate, {relative: (candidate / relative).read_bytes().replace(b'"value": 10', b'"value": 11')})
+    with pytest.raises(PublicationError, match="체크섬"):
+        recovery.retry_publication(record, verify_only=True, attempts=1, url="https://example.invalid/dashboard")
+    assert json.loads(record.read_text())["status"] == "pending"
+    assert not (tmp_path / "runtime/logs/local-market-update-state/2026-09-23-15:35.done").exists()
+    assert not (tmp_path / "runtime/logs/local-market-update-state/delivery").exists()
+
+
+def test_recovery_does_not_overwrite_another_attempt_for_same_slot(candidate, tmp_path, monkeypatch):
+    record = make_record(candidate, tmp_path)
+    mock_remote(monkeypatch, candidate)
+    state = tmp_path / "runtime/logs/local-market-update-state"
+    state.mkdir()
+    (state / "2026-09-23-15:35.failed").write_text("runId=20260923T160000-1535-full\n")
+    with pytest.raises(PublicationError, match="다른 실행"):
+        recovery.retry_publication(record, verify_only=True, attempts=1, url="https://example.invalid/dashboard")
+    assert not (state / "2026-09-23-15:35.done").exists()
+
+
+def test_recovery_modes_are_mutually_exclusive(candidate, tmp_path):
+    record = make_record(candidate, tmp_path)
+    with pytest.raises(PublicationError, match="함께"):
+        recovery.retry_publication(record, publish=True, verify_only=True)
+
+
 def test_workflow_refreshes_dram_before_sealing_and_uses_shared_publisher():
     root = Path(__file__).resolve().parents[1]
     workflow = yaml.safe_load((root / ".github/workflows/update-market-risk.yml").read_text())
@@ -273,6 +322,10 @@ def test_runtime_sync_checks_watchdog_before_replacing_files(tmp_path, valid):
     (upstream / "scripts/monitor_local_market_update.py").write_text(monitor)
     (upstream / "scripts/send_operations_alert.py").write_text("status = 'new'\n")
     (upstream / "scripts/market_session_schedule.py").write_text("status = 'new'\n")
+    support_files = ("market_session_schedule.py", "monitor_local_market_update.py", "send_operations_alert.py",
+                     "retry_market_publication.py", "publication_delivery.py", "prepare_atomic_publication.py")
+    for name in support_files[3:]:
+        (upstream / "scripts" / name).write_text("status = 'new'\n")
     delivery.git(upstream, "init", "-b", "main")
     delivery.git(upstream, "config", "user.name", "test")
     delivery.git(upstream, "config", "user.email", "test@example.invalid")
@@ -280,7 +333,7 @@ def test_runtime_sync_checks_watchdog_before_replacing_files(tmp_path, valid):
     delivery.git(upstream, "commit", "-m", "runtime")
     runtime = tmp_path / "runtime"
     delivery.git(tmp_path, "clone", str(upstream), str(runtime))
-    for name in ("market_session_schedule.py", "monitor_local_market_update.py", "send_operations_alert.py"):
+    for name in support_files:
         (runtime / "scripts" / name).write_text("status = 'old'\n")
     function = "".join(
         name + "() {" + script.split(name + "() {", 1)[1].split("\n}\n", 1)[0] + "\n}\n"
@@ -294,6 +347,24 @@ def test_runtime_sync_checks_watchdog_before_replacing_files(tmp_path, valid):
     )
     assert result.returncode == (0 if valid else 1), result.stderr
     expected = "status = 'new'\n" if valid else "status = 'old'\n"
-    for name in ("market_session_schedule.py", "monitor_local_market_update.py", "send_operations_alert.py"):
+    for name in support_files:
         assert (runtime / "scripts" / name).read_text() == expected
     assert (runtime / "scripts/run_local_market_update.sh").read_text() == script
+
+
+def test_pages_wait_continues_without_creating_cancelling_commits(tmp_path):
+    project = Path(__file__).resolve().parents[1]
+    script = (project / "scripts/run_local_market_update.sh").read_text()
+    assert 'PAGES_VERIFY_ATTEMPTS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_ATTEMPTS:-60}"' in script
+    assert 'git commit --allow-empty -m "Retry GitHub Pages deployment"' not in script
+    function = "wait_for_pages_deployment() {" + script.split("wait_for_pages_deployment() {", 1)[1].split("\n}\n", 1)[0] + "\n}\n"
+    fake = tmp_path / "scripts/publication_delivery.py"
+    fake.parent.mkdir()
+    fake.write_text("from pathlib import Path\nimport sys\np=Path('calls')\nn=int(p.read_text())+1 if p.exists() else 1\np.write_text(str(n))\nsys.exit(0 if n == 5 else 1)\n")
+    result = subprocess.run(["/bin/bash", "-c", "set -Eeuo pipefail\nkst_now() { echo now; }\n" + function + "wait_for_pages_deployment expected"],
+                            cwd=tmp_path, env={**os.environ, "PYTHON_BIN": sys.executable,
+                            "PAGES_VERIFY_ATTEMPTS": "6", "PAGES_VERIFY_INTERVAL_SECONDS": "0",
+                            "PAGES_URL": "https://example.invalid", "STATE_DIR": str(tmp_path)},
+                            capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "calls").read_text() == "5"

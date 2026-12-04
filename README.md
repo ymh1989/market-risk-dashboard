@@ -312,6 +312,8 @@ python3 scripts/send_operations_alert.py \
 - 로컬·GitHub Actions 모두 manifest에서 커밋 목록을 읽어 신규 지표 파일 누락 방지
 - 커밋 직전 Git 인덱스의 파일 크기·체크섬·실행번호 검사
 - 게시 후 홈페이지의 JSON과 오프라인 HTML 전체를 봉인본과 대조한 뒤 완료 처리
+- 로컬 게시 확인은 기본 10초 간격 60회. 대기 중 빈 커밋으로 재배포를 요청하지 않아 진행 중인 Pages 배포 취소 방지
+- 대기시간을 넘겨도 운영 감시기가 당일 최신 게시 실패 후보를 다시 검증. 늦게 반영된 전체 파일이 일치하면 완료 표식·게시 확인 영수증 복구 후 지연 알림 생략
 - GitHub 수동 갱신에도 TrendForce 공식 DRAM 수집 포함
 - GitHub 자동 토큰의 push 뒤에는 [Pages 빌드 API](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build)를 명시적으로 호출하고 게시 완료를 재확인
 - 런타임 자동 동기화가 켜진 경우 실행기·운영 감시기를 같은 커밋에서 구문 검증 후 교체
@@ -332,11 +334,16 @@ DRAM 방향성 차트는 보관된 과거 가격(`priceHistory`)과 공식 최�
 # 먼저 검증만 수행; 네트워크 조회·커밋·푸시 없음
 python3 scripts/retry_market_publication.py retry "logs/publication-recovery/<runId>.json"
 
+# 이미 늦게 배포됐는지 확인하고 완료 기록만 복구; 데이터 재계산·fetch·push 없음
+python3 scripts/retry_market_publication.py retry "logs/publication-recovery/<runId>.json" --verify-only
+
 # 위 검증을 통과한 후보의 게시만 명시적으로 재시도
 python3 scripts/retry_market_publication.py retry "logs/publication-recovery/<runId>.json" --publish
 ```
 
 봉인 전 실패한 후보, 파일이 바뀐 후보, 계산 시작 후 원격 저장소가 바뀐 후보는 재시도에서 차단합니다. 이런 경우 원인을 수정한 전체 갱신이 필요합니다. 게시 재시도 역시 정기 갱신과 같은 잠금을 사용하며, 모든 원격 파일 검증이 끝나야 완료 표식을 기록합니다. 보관된 임시 작업폴더는 운영체제가 정리할 수 있으므로 복구 기록 확인 후 조기에 재시도하고, 복구가 끝난 후보는 경로를 확인한 뒤 수동 정리합니다.
+
+자동 늦은 반영 확인은 `GitHub Pages 확인` 단계의 실패에만 적용하며, 홈페이지 실행번호·체크섬이 다르면 성공으로 간주하지 않습니다. 감시 회차당 후보 1개만 조회하고 정기 갱신 중에는 건너뜁니다. 과거 원본 실패 로그는 보존하며, 원격 게시를 다시 시작하거나 기존 데이터를 덮어쓰지 않습니다. 게시 확인 시각은 실제 검증 시각으로 남기며 GitHub 배포 종료시각을 추정하지 않습니다.
 
 CSI300 원지수의 Yahoo 종가가 지연될 때는 `510300.SS` 추종 ETF를 보강값으로 사용합니다. 보강 구간은 마지막 공통 관측일의 가격비율로 원지수 레벨에 연결하고, 원지수의 마지막 유효일 이후에만 덧붙여 수익률 단절을 막습니다. 보강 사용 여부는 ML 입력 원천 메타데이터에 `supplemented`로 남습니다.
 

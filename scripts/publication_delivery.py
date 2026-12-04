@@ -112,7 +112,10 @@ def verify_remote_publication(root: Path, url: str, *, timeout: float = 15) -> d
     try:
         remote = json.loads(fetch_publication_bytes(prefix + str(MANIFEST_PATH) + suffix, timeout, 1_000_000))
         if remote != expected:
-            raise PublicationError("홈페이지 manifest가 이번 게시 후보와 다릅니다.")
+            run_id = remote.get("runId", "미확인") if isinstance(remote, dict) else "미확인"
+            if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9_:-]{1,100}", run_id):
+                run_id = "미확인"
+            raise PublicationError(f"홈페이지 manifest 불일치 · 기대 {expected['runId']} · 현재 {run_id}")
 
         def check_artifact(artifact: dict) -> None:
             relative = artifact["path"]

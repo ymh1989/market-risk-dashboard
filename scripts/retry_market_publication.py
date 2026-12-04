@@ -10,10 +10,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
-    from publication_delivery import git, publication_files, verify_remote_publication, verify_staged_publication
+    from publication_delivery import git, publication_files, record_delivery_receipt, verify_remote_publication, verify_staged_publication
     from prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
 except ModuleNotFoundError:
-    from scripts.publication_delivery import git, publication_files, verify_remote_publication, verify_staged_publication
+    from scripts.publication_delivery import git, publication_files, record_delivery_receipt, verify_remote_publication, verify_staged_publication
     from scripts.prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
 
 
@@ -58,16 +58,18 @@ def validate_recovery_record(record: dict) -> tuple[Path, dict]:
 
 
 def retry_publication(
-    record_path: Path, *, publish: bool = False,
+    record_path: Path, *, publish: bool = False, verify_only: bool = False,
     url: str = "https://ymh1989.github.io/market-risk-dashboard",
     attempts: int = 12, interval: float = 10,
 ) -> dict:
-    """명시적 게시 요청일 때만 커밋·푸시하며 최신 데이터 덮어쓰기를 차단합니다."""
+    """게시 재시도와 늦은 반영 확인을 구분하며 확인 모드에서는 fetch·push를 하지 않습니다."""
     if attempts < 1 or interval < 0:
         raise PublicationError("게시 확인 횟수는 1 이상, 대기시간은 0 이상이어야 합니다.")
+    if publish and verify_only:
+        raise PublicationError("게시 재시도와 원격 확인 전용은 함께 사용할 수 없습니다.")
     record = json.loads(record_path.read_text(encoding="utf-8"))
     root, manifest = validate_recovery_record(record)
-    if not publish:
+    if not publish and not verify_only:
         return manifest
     lock = Path(record["runtimeRoot"]) / "logs" / ".local-market-update.lock"
     try:
@@ -75,23 +77,24 @@ def retry_publication(
     except FileExistsError:
         raise PublicationError("정기 갱신이 실행 중입니다. 종료 후 게시를 재시도하세요.") from None
     try:
-        remote, branch = record["remote"], record["branch"]
-        git(root, "fetch", remote, branch)
-        target = git(root, "rev-parse", f"{remote}/{branch}").decode().strip()
-        try:
-            remote_manifest = json.loads(git(root, "show", f"{target}:{MANIFEST_PATH}"))
-        except (PublicationError, ValueError):
-            remote_manifest = None
-        if remote_manifest != manifest:
-            if target != record["sourceCommit"]:
-                raise PublicationError("원격 저장소가 계산 시작 이후 변경됐습니다. 이전 후보를 덮어 게시하지 않습니다. 전체 갱신이 필요합니다.")
-            git(root, "add", "--", *publication_files(root))
-            verify_staged_publication(root)
-            if git(root, "diff", "--cached", "--name-only"):
-                git(root, "-c", "user.name=local-market-risk-bot", "-c",
-                    "user.email=local-market-risk-bot@users.noreply.github.com",
-                    "commit", "-m", "Recover verified market publication")
-            git(root, "push", remote, f"HEAD:{branch}")
+        if publish:
+            remote, branch = record["remote"], record["branch"]
+            git(root, "fetch", remote, branch)
+            target = git(root, "rev-parse", f"{remote}/{branch}").decode().strip()
+            try:
+                remote_manifest = json.loads(git(root, "show", f"{target}:{MANIFEST_PATH}"))
+            except (PublicationError, ValueError):
+                remote_manifest = None
+            if remote_manifest != manifest:
+                if target != record["sourceCommit"]:
+                    raise PublicationError("원격 저장소가 계산 시작 이후 변경됐습니다. 이전 후보를 덮어 게시하지 않습니다. 전체 갱신이 필요합니다.")
+                git(root, "add", "--", *publication_files(root))
+                verify_staged_publication(root)
+                if git(root, "diff", "--cached", "--name-only"):
+                    git(root, "-c", "user.name=local-market-risk-bot", "-c",
+                        "user.email=local-market-risk-bot@users.noreply.github.com",
+                        "commit", "-m", "Recover verified market publication")
+                git(root, "push", remote, f"HEAD:{branch}")
         last_error = None
         for attempt in range(attempts):
             try:
@@ -104,17 +107,31 @@ def retry_publication(
                     time.sleep(interval)
         if last_error is not None:
             raise last_error
-        record["status"] = "recovered"
-        record["recoveredAt"] = datetime.now(KST).isoformat()
-        record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        state = Path(record["runtimeRoot"]) / "logs" / "local-market-update-state"
         scheduled = record.get("scheduledTime", "")
+        done = None
         if re.fullmatch(r"\d{2}:\d{2}", scheduled):
             day = datetime.fromisoformat(record["startedAt"][:10]).date().isoformat()
-            state = Path(record["runtimeRoot"]) / "logs" / "local-market-update-state"
-            state.mkdir(parents=True, exist_ok=True)
-            (state / f"{day}-{scheduled}.done").write_text(
+            done = state / f"{day}-{scheduled}.done"
+            for suffix in ("failed", "running"):
+                marker = state / f"{day}-{scheduled}.{suffix}"
+                if marker.exists():
+                    values = dict(line.split("=", 1) for line in marker.read_text().splitlines() if "=" in line)
+                    if values.get("runId") not in {None, record["runId"]}:
+                        raise PublicationError("같은 예약에 다른 실행 기록이 있어 과거 후보로 완료 처리하지 않습니다.")
+        record_delivery_receipt(root, manifest, state / "delivery")
+        record["status"] = "recovered"
+        record["recoveredAt"] = datetime.now(KST).isoformat()
+        if done is not None:
+            temporary = done.with_suffix(".done.tmp")
+            temporary.write_text(
                 f"{record['recoveredAt']} · 게시 복구 · {record['runId']}\n", encoding="utf-8"
             )
+            temporary.replace(done)
+        temporary = record_path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.chmod(0o600)
+        temporary.replace(record_path)
         return manifest
     finally:
         lock.rmdir()
@@ -131,7 +148,9 @@ def main() -> None:
     save.add_argument("--scheduled-time", default="")
     retry = commands.add_parser("retry")
     retry.add_argument("record", type=Path)
-    retry.add_argument("--publish", action="store_true", help="검증 후 실제 커밋·푸시까지 실행")
+    mode = retry.add_mutually_exclusive_group()
+    mode.add_argument("--publish", action="store_true", help="검증 후 실제 커밋·푸시까지 실행")
+    mode.add_argument("--verify-only", action="store_true", help="홈페이지 전체 파일 검증 후 완료 기록만 복구, fetch·push 없음")
     retry.add_argument("--url", default="https://ymh1989.github.io/market-risk-dashboard")
     args = parser.parse_args()
     try:
@@ -140,8 +159,8 @@ def main() -> None:
             values.pop("command")
             print(save_recovery_record(**values))
         else:
-            result = retry_publication(args.record, publish=args.publish, url=args.url)
-            action = "게시 복구 완료" if args.publish else "게시 후보 검증 완료 (실제 게시 없음)"
+            result = retry_publication(args.record, publish=args.publish, verify_only=args.verify_only, url=args.url)
+            action = "게시 확인·완료 기록 복구" if args.verify_only else "게시 복구 완료" if args.publish else "게시 후보 검증 완료 (실제 게시 없음)"
             print(f"{action}: {result['runId']}")
     except (PublicationError, OSError, ValueError, KeyError) as error:
         raise SystemExit(f"게시 복구 실패: {error}") from None

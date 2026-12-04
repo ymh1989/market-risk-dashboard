@@ -16,9 +16,8 @@ PYTHON_BIN="${LOCAL_MARKET_UPDATE_PYTHON:-}"
 KOSPI_BREADTH_PYTHON="${KOSPI_BREADTH_PYTHON:-}"
 OVERNIGHT_CANDIDATE_DIR="${OVERNIGHT_PREPARE_CANDIDATE_DIR:-$ROOT/data/cache/overnight-market-prepare/current}"
 PAGES_URL="${LOCAL_MARKET_UPDATE_PAGES_URL:-https://ymh1989.github.io/market-risk-dashboard}"
-PAGES_VERIFY_ATTEMPTS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_ATTEMPTS:-12}"
+PAGES_VERIFY_ATTEMPTS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_ATTEMPTS:-60}"
 PAGES_VERIFY_INTERVAL_SECONDS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_INTERVAL_SECONDS:-10}"
-PAGES_DEPLOY_RETRIES="${LOCAL_MARKET_UPDATE_PAGES_DEPLOY_RETRIES:-2}"
 MODE="${LOCAL_MARKET_UPDATE_MODE:-auto}"
 FULL_TIMES="${LOCAL_MARKET_UPDATE_FULL_TIMES:-15:35}"
 LIVE_TIMES="${LOCAL_MARKET_UPDATE_LIVE_TIMES:-09:00,10:00,11:00,12:00,13:00,14:00,15:00}"
@@ -51,7 +50,6 @@ if [[ -f "$ENV_FILE" ]]; then
   PAGES_URL="${LOCAL_MARKET_UPDATE_PAGES_URL:-$PAGES_URL}"
   PAGES_VERIFY_ATTEMPTS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_ATTEMPTS:-$PAGES_VERIFY_ATTEMPTS}"
   PAGES_VERIFY_INTERVAL_SECONDS="${LOCAL_MARKET_UPDATE_PAGES_VERIFY_INTERVAL_SECONDS:-$PAGES_VERIFY_INTERVAL_SECONDS}"
-  PAGES_DEPLOY_RETRIES="${LOCAL_MARKET_UPDATE_PAGES_DEPLOY_RETRIES:-$PAGES_DEPLOY_RETRIES}"
   MODE="${LOCAL_MARKET_UPDATE_MODE:-$MODE}"
   FULL_TIMES="${LOCAL_MARKET_UPDATE_FULL_TIMES:-$FULL_TIMES}"
   LIVE_TIMES="${LOCAL_MARKET_UPDATE_LIVE_TIMES:-$LIVE_TIMES}"
@@ -125,7 +123,7 @@ refresh_runtime_entrypoint() {
   # 감시기도 같은 커밋으로 맞춰, 실행기만 최신이고 실패 판독은 구버전인 상태를 방지합니다.
   runtime_python="${PYTHON_BIN:-python3}"
   support_dir="$(mktemp -d "$ROOT/scripts/.runtime-support.XXXXXX")"
-  for support in market_session_schedule.py monitor_local_market_update.py send_operations_alert.py; do
+  for support in market_session_schedule.py send_operations_alert.py prepare_atomic_publication.py publication_delivery.py retry_market_publication.py monitor_local_market_update.py; do
     if ! git -C "$ROOT" show "$runtime_commit:scripts/$support" > "$support_dir/$support" || \
       ! "$runtime_python" -c 'import ast, pathlib, sys; ast.parse(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))' "$support_dir/$support"; then
       rm -rf "$support_dir"
@@ -134,7 +132,8 @@ refresh_runtime_entrypoint() {
       return 1
     fi
   done
-  for support in market_session_schedule.py monitor_local_market_update.py send_operations_alert.py; do
+  # 의존 모듈을 먼저 교체한 뒤 새 감시기를 활성화합니다.
+  for support in market_session_schedule.py send_operations_alert.py prepare_atomic_publication.py publication_delivery.py retry_market_publication.py monitor_local_market_update.py; do
     mv -f "$support_dir/$support" "$ROOT/scripts/$support"
   done
   rmdir "$support_dir"
@@ -283,7 +282,9 @@ wait_for_pages_deployment() {
       return 0
     fi
     echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] Pages 파일 검증 대기 중 ($attempt/$PAGES_VERIFY_ATTEMPTS)"
-    sleep "$PAGES_VERIFY_INTERVAL_SECONDS"
+    if ((attempt < PAGES_VERIFY_ATTEMPTS)); then
+      sleep "$PAGES_VERIFY_INTERVAL_SECONDS"
+    fi
   done
   return 1
 }
@@ -814,19 +815,12 @@ else
 fi
 
 CURRENT_STAGE="GitHub Pages 확인"
-for ((retry = 0; retry <= PAGES_DEPLOY_RETRIES; retry++)); do
-  if wait_for_pages_deployment "$RUN_ID"; then
-    mark_scheduled_done
-    echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] 로컬 예약 갱신을 완료했습니다."
-    exit 0
-  fi
+# 빈 커밋 재요청은 진행 중인 Pages 배포를 취소하므로 동일 게시본을 계속 확인합니다.
+if wait_for_pages_deployment "$RUN_ID"; then
+  mark_scheduled_done
+  echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] 로컬 예약 갱신을 완료했습니다."
+  exit 0
+fi
 
-  if ((retry < PAGES_DEPLOY_RETRIES)); then
-    echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] Pages 미반영으로 재배포를 요청합니다 ($((retry + 1))/$PAGES_DEPLOY_RETRIES)."
-    git commit --allow-empty -m "Retry GitHub Pages deployment"
-    git_remote push "$REMOTE" "HEAD:$BRANCH"
-  fi
-done
-
-echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] GitHub Pages가 최신 데이터로 반영되지 않았습니다." >&2
+echo "[$(kst_now '+%Y-%m-%d %H:%M:%S KST')] GitHub Pages 게시 확인 대기시간 초과 · 감시기가 보관된 후보의 늦은 반영을 재확인합니다." >&2
 exit 1

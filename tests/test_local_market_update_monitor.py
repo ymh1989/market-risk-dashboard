@@ -1,10 +1,12 @@
 from datetime import datetime
+import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 
 from scripts.monitor_local_market_update import find_schedule_alerts, settings_from_env
+from scripts import monitor_local_market_update as monitor
 from scripts.send_operations_alert import (
     format_schedule_alert,
     operations_bot_token,
@@ -213,3 +215,68 @@ def test_operations_alert_never_falls_back_to_risk_news_credentials():
     assert operations_chat_ids(risk_news_only) == []
     assert operations_bot_token(dedicated) == "finance-engineering-token"
     assert operations_chat_ids(dedicated) == ["private-finance-chat"]
+
+
+def recovery_record(root, *, run_id="20261204T100003-1000-live", **changes):
+    directory = root / "logs/publication-recovery"
+    directory.mkdir(parents=True, exist_ok=True)
+    record = {"runId": run_id, "runtimeRoot": str(root), "status": "pending", "stage": "GitHub Pages 확인", **changes}
+    path = directory / f"{run_id}.json"
+    path.write_text(json.dumps(record))
+    return path
+
+
+def test_watchdog_reconciles_before_issuing_a_delay_alert(tmp_path, monkeypatch, capsys):
+    record = recovery_record(tmp_path)
+    calls = []
+    state = tmp_path / "logs/local-market-update-state"
+    state.mkdir()
+    (state / "2026-12-04-10:00.failed").write_text("stage=GitHub Pages 확인\nexitCode=1\n")
+    def verify(path, **kwargs):
+        calls.append((path, kwargs))
+        (state / "2026-12-04-10:00.done").write_text("검증 완료")
+    monkeypatch.setattr(monitor, "retry_publication", verify)
+    monkeypatch.setattr(monitor, "load_env_file", lambda path: None)
+    monkeypatch.setattr(monitor, "operations_bot_token", lambda: pytest.fail("복구된 작업은 지연 알림 불필요"))
+    monkeypatch.setenv("LOCAL_MARKET_UPDATE_TIMES", "10:00")
+    monkeypatch.setattr("sys.argv", ["monitor", "--root", str(tmp_path), "--now", "2026-12-04T10:15:00+09:00"])
+    monitor.main()
+    assert calls[0][0] == record and calls[0][1] == {
+        "verify_only": True, "url": "https://ymh1989.github.io/market-risk-dashboard", "attempts": 1, "interval": 0}
+    assert "정기 갱신 지연 없음" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("kind", ["locked", "yesterday", "recovered", "different-root", "calculation", "wrong-id"])
+def test_watchdog_does_not_reconcile_unrelated_or_active_runs(tmp_path, monkeypatch, kind):
+    changes = {}
+    if kind == "yesterday": changes["run_id"] = "20261203T100003-1000-live"
+    if kind == "recovered": changes["status"] = "recovered"
+    if kind == "different-root": changes["runtimeRoot"] = str(tmp_path / "another")
+    if kind == "calculation": changes["stage"] = "시장데이터·지표"
+    if kind == "wrong-id": changes["runId"] = "different"
+    recovery_record(tmp_path, **changes)
+    if kind == "locked": (tmp_path / "logs/.local-market-update.lock").mkdir()
+    monkeypatch.setattr(monitor, "retry_publication", lambda *a, **k: pytest.fail("잘못된 복구 대상"))
+    assert monitor.reconcile_late_publication(tmp_path, datetime(2026, 12, 4, 10, 15, tzinfo=KST), "test") == []
+
+
+def test_watchdog_limits_network_recovery_to_latest_one_per_tick(tmp_path, monkeypatch):
+    recovery_record(tmp_path, run_id="20261204T090003-0900-live")
+    newest = recovery_record(tmp_path)
+    calls = []
+    def unavailable(path, **kwargs):
+        calls.append(path)
+        raise TimeoutError("network")
+    monkeypatch.setattr(monitor, "retry_publication", unavailable)
+    assert monitor.reconcile_late_publication(tmp_path, datetime(2026, 12, 4, 10, 15, tzinfo=KST), "test") == []
+    assert calls == [newest]
+
+
+def test_watchdog_dry_run_does_not_contact_site_or_mutate_recovery(tmp_path, monkeypatch):
+    record = recovery_record(tmp_path)
+    before = record.read_bytes()
+    monkeypatch.setattr(monitor, "reconcile_late_publication", lambda *a: pytest.fail("dry-run은 읽기 전용"))
+    monkeypatch.setattr(monitor, "load_env_file", lambda path: None)
+    monkeypatch.setattr("sys.argv", ["monitor", "--root", str(tmp_path), "--now", "2026-12-04T10:15:00+09:00", "--dry-run"])
+    monitor.main()
+    assert record.read_bytes() == before

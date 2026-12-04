@@ -11,6 +11,7 @@ from typing import Mapping
 from zoneinfo import ZoneInfo
 
 try:
+    from retry_market_publication import retry_publication
     from market_session_schedule import original_time, shifted_time
     from send_operations_alert import (
         format_schedule_alert,
@@ -20,6 +21,7 @@ try:
         send_message,
     )
 except ModuleNotFoundError:  # pytest에서 저장소 루트 패키지로 불러오는 경우
+    from scripts.retry_market_publication import retry_publication
     from scripts.market_session_schedule import original_time, shifted_time
     from scripts.send_operations_alert import (
         format_schedule_alert,
@@ -226,6 +228,31 @@ def _parse_now(value: str | None) -> datetime:
     return parsed.replace(tzinfo=KST) if parsed.tzinfo is None else parsed.astimezone(KST)
 
 
+def reconcile_late_publication(root: Path, now: datetime, url: str) -> list[str]:
+    """오늘의 최신 게시 실패를 한 번만 재검증하며 데이터 재계산·재게시를 하지 않습니다."""
+    if (root / "logs/.local-market-update.lock").exists():
+        return []
+    directory = root / "logs/publication-recovery"
+    today = now.astimezone(KST).strftime("%Y%m%d")
+    for path in sorted(directory.glob(f"{today}T*.json"), reverse=True):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record.get("status") != "pending" or record.get("stage") != "GitHub Pages 확인":
+                continue
+            if Path(record.get("runtimeRoot", "")).resolve() != root.resolve():
+                continue
+            if record.get("runId") != path.stem:
+                continue
+            # 한 감시 회차는 최신 후보 하나만 확인해 장애 시 외부 요청 누적을 제한합니다.
+            retry_publication(path, verify_only=True, url=url, attempts=1, interval=0)
+            print(f"늦은 게시 반영 확인·완료 기록 복구: {record['runId']}")
+            return [record["runId"]]
+        except Exception as error:
+            print(f"게시 완료 재확인 보류: {path.stem} · {type(error).__name__}")
+            return []
+    return []
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="시장리스크 정기 갱신 지연을 감시합니다.")
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -241,8 +268,12 @@ def main() -> None:
     state_dir = root / "logs" / "local-market-update-state"
     alert_dir = root / "logs" / "local-market-update-alert-state"
     log_file = root / "logs" / "local-market-update.err.log"
+    now = _parse_now(args.now)
+    if not args.dry_run:
+        reconcile_late_publication(root, now, os.environ.get(
+            "LOCAL_MARKET_UPDATE_PAGES_URL", "https://ymh1989.github.io/market-risk-dashboard"))
     alerts = find_schedule_alerts(
-        now=_parse_now(args.now),
+        now=now,
         settings=settings_from_env(),
         state_dir=state_dir,
         alert_dir=alert_dir,
