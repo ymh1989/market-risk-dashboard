@@ -280,3 +280,51 @@ def test_watchdog_dry_run_does_not_contact_site_or_mutate_recovery(tmp_path, mon
     monkeypatch.setattr("sys.argv", ["monitor", "--root", str(tmp_path), "--now", "2026-12-04T10:15:00+09:00", "--dry-run"])
     monitor.main()
     assert record.read_bytes() == before
+
+
+def make_later_receipt(root, *, run_id="20261204T110003-1100-live", **values):
+    state = root / "logs/local-market-update-state"
+    directory = state / "delivery"
+    directory.mkdir(parents=True, exist_ok=True)
+    receipt = {"runId": run_id, "publicationStatus": "verified", "artifactCount": 17,
+               "publishedAt": "2026-12-04 11:02:30 KST", **values}
+    path = directory / f"{run_id}.json"
+    path.write_text(json.dumps(receipt))
+    (state / "2026-12-04-11:00.done").write_text("2026-12-04 11:02:30 KST")
+    return path
+
+
+def test_superseded_record_keeps_failure_without_fabricating_success(tmp_path, monkeypatch):
+    record = recovery_record(tmp_path)
+    receipt = make_later_receipt(tmp_path)
+    state = tmp_path / "logs/local-market-update-state"
+    failure = state / "2026-12-04-10:00.failed"
+    failure.write_text("stage=GitHub Pages 확인\nexitCode=1\n")
+    monkeypatch.setattr(monitor, "retry_publication", lambda *a, **k: pytest.fail("대체된 과거 파일은 재조회하지 않음"))
+    now = datetime(2026, 12, 4, 11, 5, tzinfo=KST)
+    assert monitor.reconcile_late_publication(tmp_path, now, "test") == [record.stem]
+    value = json.loads(record.read_text())
+    assert value["status"] == "superseded"
+    assert value["supersededBy"] == receipt.stem
+    assert failure.read_text() == "stage=GitHub Pages 확인\nexitCode=1\n"
+    assert not (state / "2026-12-04-10:00.done").exists()
+    assert not (state / "delivery" / f"{record.stem}.json").exists()
+    assert not (tmp_path / "logs/.local-market-update.lock").exists()
+    assert monitor.reconcile_late_publication(tmp_path, now, "test") == []
+
+
+@pytest.mark.parametrize("kind", ["unverified", "mismatched-id", "missing-done", "older", "future", "malformed", "krx", "fast-cannot-cover-full"])
+def test_superseding_requires_valid_later_receipt_and_matching_scope(tmp_path, kind):
+    record_path = recovery_record(tmp_path, run_id="20261204T100003-1000-full" if kind == "fast-cannot-cover-full" else "20261204T100003-1000-live")
+    changes = {}
+    if kind == "unverified": changes["publicationStatus"] = "pending"
+    if kind == "mismatched-id": changes["runId"] = "different"
+    if kind == "older": changes["run_id"] = "20261204T090003-0900-live"
+    if kind == "future": changes["publishedAt"] = "2026-12-04 12:00:00 KST"
+    if kind == "krx": changes["run_id"] = "20261204T110003-1100-krx"
+    if kind == "fast-cannot-cover-full": changes["run_id"] = "20261204T110003-1100-fast"
+    receipt = make_later_receipt(tmp_path, **changes)
+    if kind == "missing-done": (tmp_path / "logs/local-market-update-state/2026-12-04-11:00.done").unlink()
+    if kind == "malformed": receipt.write_text("not json")
+    record = json.loads(record_path.read_text())
+    assert monitor.superseding_publication(tmp_path, record, datetime(2026, 12, 4, 11, 5, tzinfo=KST)) is None

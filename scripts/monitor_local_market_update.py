@@ -228,6 +228,33 @@ def _parse_now(value: str | None) -> datetime:
     return parsed.replace(tzinfo=KST) if parsed.tzinfo is None else parsed.astimezone(KST)
 
 
+def superseding_publication(root: Path, record: dict, now: datetime) -> dict | None:
+    """같은 갱신 범위를 포함하는 후속 실행의 전체 게시 확인 영수증을 찾습니다."""
+    pattern = r"(?P<stamp>\d{8}T\d{6})-(?P<slot>\d{4})-(?P<mode>fast|full|live|krx)"
+    original = re.fullmatch(pattern, record["runId"])
+    if not original:
+        return None
+    started = datetime.strptime(original["stamp"], "%Y%m%dT%H%M%S").replace(tzinfo=KST)
+    state = root / "logs/local-market-update-state"
+    for path in sorted((state / "delivery").glob(f"{started:%Y%m%d}T*.json"), reverse=True):
+        candidate = re.fullmatch(pattern, path.stem)
+        if not candidate or candidate["mode"] not in RECOVERY_MODES[original["mode"]]:
+            continue
+        try:
+            later = datetime.strptime(candidate["stamp"], "%Y%m%dT%H%M%S").replace(tzinfo=KST)
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+            confirmed = datetime.strptime(receipt["publishedAt"], "%Y-%m-%d %H:%M:%S KST").replace(tzinfo=KST)
+            slot = candidate["slot"][:2] + ":" + candidate["slot"][2:]
+            done = state / f"{later:%Y-%m-%d}-{slot}.done"
+            if (started < later <= confirmed <= now and done.is_file()
+                    and receipt.get("runId") == path.stem and receipt.get("publicationStatus") == "verified"
+                    and type(receipt.get("artifactCount")) is int and receipt["artifactCount"] > 0):
+                return receipt
+        except (ValueError, KeyError, TypeError, OSError):
+            continue
+    return None
+
+
 def reconcile_late_publication(root: Path, now: datetime, url: str) -> list[str]:
     """오늘의 최신 게시 실패를 한 번만 재검증하며 데이터 재계산·재게시를 하지 않습니다."""
     if (root / "logs/.local-market-update.lock").exists():
@@ -243,6 +270,22 @@ def reconcile_late_publication(root: Path, now: datetime, url: str) -> list[str]
                 continue
             if record.get("runId") != path.stem:
                 continue
+            replacement = superseding_publication(root, record, now)
+            if replacement:
+                lock = root / "logs/.local-market-update.lock"
+                lock.mkdir()
+                try:
+                    record.update(status="superseded", supersededBy=replacement["runId"],
+                                  supersededAt=now.astimezone(KST).isoformat(),
+                                  replacementPublishedAt=replacement["publishedAt"])
+                    temporary = path.with_suffix(".tmp")
+                    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    temporary.chmod(0o600)
+                    temporary.replace(path)
+                finally:
+                    lock.rmdir()
+                print(f"후속 정상 게시로 대체 확인: {record['runId']} → {replacement['runId']}")
+                return [record["runId"]]
             # 한 감시 회차는 최신 후보 하나만 확인해 장애 시 외부 요청 누적을 제한합니다.
             retry_publication(path, verify_only=True, url=url, attempts=1, interval=0)
             print(f"늦은 게시 반영 확인·완료 기록 복구: {record['runId']}")
