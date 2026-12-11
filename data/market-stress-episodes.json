@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10 15:37:46 KST",
+  "generatedAt": "2026-12-11 15:37:48 KST",
   "source": "Yahoo Finance, Naver Finance equity/market-index, and FRED endpoints",
   "historyCache": "data/market-history-cache.json",
   "methodology": "2020년 이후 동일 시장리스크 모델 점수와 KOSPI 252일 고점대비 낙폭을 함께 평가해 모델 점수 75 이상 또는 KOSPI 낙폭 10% 이상인 거래일을 주요 스트레스 후보로 묶습니다.",
   "sampleStart": "2020-03-16",
-  "sampleEnd": "2026-11-30",
-  "sampleCount": 156,
+  "sampleEnd": "2026-12-10",
+  "sampleCount": 157,
   "thresholds": {
     "modelScore": 75,
     "kospiDrawdownFromHighPct": 10,
@@ -15,18 +15,18 @@
   "episodeCount": 5,
   "episodes": [
     {
-      "id": "2026-07-13_2026-11-30",
+      "id": "2026-07-13_2026-12-10",
       "label": "모델 스트레스 구간 2026-07",
       "startDate": "2026-07-13",
-      "endDate": "2026-11-30",
-      "tradingDays": 11,
+      "endDate": "2026-12-10",
+      "tradingDays": 12,
       "peakDate": "2026-07-13",
       "peakScore": 68.1,
-      "averageScore": 59.5,
+      "averageScore": 59.7,
       "kospiStart": 6806.93,
-      "kospiEnd": 5221.17,
+      "kospiEnd": 5351.09,
       "kospiLow": 4869.96,
-      "kospiEpisodeReturnPct": -23.3,
+      "kospiEpisodeReturnPct": -21.39,
       "kospiMaxDrawdownFromHighPct": 46.57,
       "kospiLowFromStartPct": -28.46,
       "forward20dMaxDrawdownFromPeakPct": -17.83,
@@ -213,8 +213,8 @@
       "endDate": "2020-05-15",
       "tradingDays": 3,
       "peakDate": "2020-03-16",
-      "peakScore": 88.2,
-      "averageScore": 71.9,
+      "peakScore": 88.8,
+      "averageScore": 72.1,
       "kospiStart": 1714.86,
       "kospiEnd": 1927.28,
       "kospiLow": 1686.24,
@@ -228,8 +228,8 @@
           "id": "kospi_price_stress",
           "name": "KOSPI 가격 스트레스",
           "group": "crash",
-          "score": 99.5,
-          "contribution": 15.42
+          "score": 99.6,
+          "contribution": 15.43
         },
         {
           "id": "global_ai_semiconductor_stress",
@@ -242,15 +242,15 @@
           "id": "korea_ai_semiconductor_concentration",
           "name": "한국 AI 반도체 쏠림/스트레스",
           "group": "ai_semi",
-          "score": 83.4,
-          "contribution": 11.75
+          "score": 83.3,
+          "contribution": 11.73
         },
         {
           "id": "kosdaq_growth_stress",
           "name": "KOSDAQ 성장주 스트레스",
           "group": "crash",
-          "score": 96.2,
-          "contribution": 9.48
+          "score": 100.0,
+          "contribution": 9.86
         }
       ]
     }
@@ -261,10 +261,10 @@
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261211T150004-1500-live",
-    "mode": "live",
-    "state": "reused",
-    "startedAt": "2026-12-11 15:00:04 KST",
-    "preparedAt": "2026-12-11 15:02:22 KST"
+    "runId": "20261211T153503-1535-full",
+    "mode": "full",
+    "state": "generated",
+    "startedAt": "2026-12-11 15:35:03 KST",
+    "preparedAt": "2026-12-11 15:39:19 KST"
   }
 }
