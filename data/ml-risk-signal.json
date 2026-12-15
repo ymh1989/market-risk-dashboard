@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15 07:32 KST",
+  "generatedAt": "2026-12-15 15:38 KST",
   "source": {
     "features": "data/processed/features.parquet",
     "model": "models/model_bundle.joblib",
@@ -8,25 +8,25 @@
     "walkForwardPredictions": "reports/walk_forward_predictions.csv",
     "seriesWindow": "YTD",
     "trainingStartDate": "1996-01-03",
-    "trainingEndDate": "2026-12-14",
-    "trainingObservations": 7769,
-    "oosSignalEndDate": "2026-12-07",
-    "oosResultKnownThroughDate": "2026-12-14"
+    "trainingEndDate": "2026-12-15",
+    "trainingObservations": 7770,
+    "oosSignalEndDate": "2026-12-08",
+    "oosResultKnownThroughDate": "2026-12-15"
   },
   "latest": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "regime": "risk-off",
-    "riskOffProbabilityPct": 75.81,
-    "crash5d5pctProbabilityPct": 64.13,
-    "crash5d10pctProbabilityPct": 21.01,
-    "elsRiskScore": 65.47,
+    "riskOffProbabilityPct": 72.44,
+    "crash5d5pctProbabilityPct": 71.84,
+    "crash5d10pctProbabilityPct": 35.83,
+    "elsRiskScore": 68.12,
     "elsRiskBucket": "위험 상승",
-    "kospi": 5131.24,
-    "kospiReturn20dPct": 0.6,
-    "realizedVol20dPct": 59.27,
-    "drawdownFrom60dHighPct": -27.53,
+    "kospi": 5010.04,
+    "kospiReturn20dPct": 0.84,
+    "realizedVol20dPct": 59.14,
+    "drawdownFrom60dHighPct": -29.25,
     "baselineRiskOffSignal": 0,
-    "interpretationLevel": "고변동성 활황"
+    "interpretationLevel": "경계"
   },
   "metrics": {
     "ml": {
@@ -46,26 +46,26 @@
       "riskOffBrier": 0.2855102040816327
     },
     "crash5d5pct": {
-      "auc": 0.8250938673341677,
-      "averagePrecision": 0.3573299542899691,
-      "eventCount": 160.0,
-      "eventRate": 0.0910125142207053,
-      "topDecileHitRate": 0.4147727272727273,
-      "topDecileLift": 4.557315340909091,
-      "brier": 0.0897764478030246,
-      "baselineAuc": 0.6039482947434294,
-      "baselineBrier": 0.0873239437316044
+      "auc": 0.8260908433678744,
+      "averagePrecision": 0.3609388550507046,
+      "eventCount": 161.0,
+      "eventRate": 0.0915292779988629,
+      "topDecileHitRate": 0.4204545454545454,
+      "topDecileLift": 4.593661773009599,
+      "brier": 0.0898010645104468,
+      "baselineAuc": 0.6024805852035542,
+      "baselineBrier": 0.0878314912337468
     },
     "crash5d10pct": {
-      "auc": 0.8990665110851808,
-      "averagePrecision": 0.2176006719369371,
+      "auc": 0.898820567187914,
+      "averagePrecision": 0.2172336829064183,
       "eventCount": 44.0,
-      "eventRate": 0.0250284414106939,
+      "eventRate": 0.0250142126208072,
       "topDecileHitRate": 0.1534090909090909,
-      "topDecileLift": 6.129390495867769,
-      "brier": 0.0266694418883642,
-      "baselineAuc": 0.5918107563381775,
-      "baselineBrier": 0.0277516525713407
+      "topDecileLift": 6.132877066115702,
+      "brier": 0.0266926030742928,
+      "baselineAuc": 0.5918433607209117,
+      "baselineBrier": 0.0277358898353706
     }
   },
   "thresholds": {
@@ -3128,7 +3128,7 @@
       "date": "2026-11-23",
       "resultKnownThroughDate": "2026-11-30",
       "riskOffProbabilityPct": null,
-      "crash5d5pctProbabilityPct": 52.900823195516026,
+      "crash5d5pctProbabilityPct": 52.90082319551601,
       "crash5d10pctProbabilityPct": 44.06141426029284,
       "baselineCrash5d5pctProbabilityPct": 55.70613992092282,
       "baselineCrash5d10pctProbabilityPct": 26.026315502837434,
@@ -3170,7 +3170,7 @@
       "date": "2026-11-26",
       "resultKnownThroughDate": "2026-12-03",
       "riskOffProbabilityPct": null,
-      "crash5d5pctProbabilityPct": 67.87063672183614,
+      "crash5d5pctProbabilityPct": 67.87063672183612,
       "crash5d10pctProbabilityPct": 43.93564279953837,
       "baselineCrash5d5pctProbabilityPct": 60.87146993545346,
       "baselineCrash5d10pctProbabilityPct": 29.46986884585786,
@@ -3277,6 +3277,20 @@
       "forwardReturn5dPct": -1.7745226782849701,
       "forwardMinReturn5dPct": -3.0555481111957596,
       "fold": 84
+    },
+    {
+      "date": "2026-12-08",
+      "resultKnownThroughDate": "2026-12-15",
+      "riskOffProbabilityPct": null,
+      "crash5d5pctProbabilityPct": 63.52024723785388,
+      "crash5d10pctProbabilityPct": 25.96342965343233,
+      "baselineCrash5d5pctProbabilityPct": 1.0,
+      "baselineCrash5d10pctProbabilityPct": 0.5,
+      "targetCrash5d5pct": 1,
+      "targetCrash5d10pct": 0,
+      "forwardReturn5dPct": -5.97495312860684,
+      "forwardMinReturn5dPct": -5.97495312860684,
+      "fold": 84
     }
   ],
   "monitoring": {
@@ -3293,27 +3307,27 @@
         "metrics": {
           "3m": {
             "startDate": "2026-09-07",
-            "endDate": "2026-12-07",
-            "observations": 62,
-            "eventCount": 28,
-            "eventRate": 0.45161290322580644,
-            "auc": 0.5798319327731093,
-            "averagePrecision": 0.5787332273414278,
-            "brier": 0.26246576640987535,
-            "baselineBrier": 0.38617275064507667,
-            "dailyWinRate": 0.45161290322580644,
+            "endDate": "2026-12-08",
+            "observations": 63,
+            "eventCount": 29,
+            "eventRate": 0.4603174603174603,
+            "auc": 0.5821501014198782,
+            "averagePrecision": 0.583618479004103,
+            "brier": 0.26041198021541273,
+            "baselineBrier": 0.395600167301504,
+            "dailyWinRate": 0.4603174603174603,
             "foldWinRate": 1.0
           },
           "6m": {
-            "startDate": "2026-06-05",
-            "endDate": "2026-12-07",
+            "startDate": "2026-06-08",
+            "endDate": "2026-12-08",
             "observations": 126,
             "eventCount": 59,
             "eventRate": 0.46825396825396826,
-            "auc": 0.5375664052618265,
-            "averagePrecision": 0.5333543414985936,
-            "brier": 0.26058086852652523,
-            "baselineBrier": 0.41925025792106013,
+            "auc": 0.5436377434859601,
+            "averagePrecision": 0.5373890350768429,
+            "brier": 0.25976912576628375,
+            "baselineBrier": 0.4192502579210601,
             "dailyWinRate": 0.5,
             "foldWinRate": 1.0
           }
@@ -3339,9 +3353,9 @@
           },
           {
             "label": "50-75",
-            "observations": 118,
-            "averageProbabilityPct": 59.66583181825516,
-            "actualFrequencyPct": 47.45762711864407
+            "observations": 119,
+            "averageProbabilityPct": 59.698221863798,
+            "actualFrequencyPct": 47.89915966386555
           },
           {
             "label": "75-100",
@@ -3352,12 +3366,17 @@
         ],
         "cases": {
           "alertThresholdPct": 50.0,
-          "alerts": 119,
-          "actualEvents": 82,
-          "hits": 57,
+          "alerts": 120,
+          "actualEvents": 83,
+          "hits": 58,
           "falsePositives": 62,
           "misses": 25,
           "hitDates": [
+            {
+              "date": "2026-12-08",
+              "probabilityPct": 63.52024723785388,
+              "forwardMinReturn5dPct": -5.97495312860684
+            },
             {
               "date": "2026-12-03",
               "probabilityPct": 50.92845105803052,
@@ -3392,11 +3411,6 @@
               "date": "2026-11-13",
               "probabilityPct": 67.75657526815748,
               "forwardMinReturn5dPct": -7.94948710242641
-            },
-            {
-              "date": "2026-11-12",
-              "probabilityPct": 60.27714610856221,
-              "forwardMinReturn5dPct": -7.00484583724051
             }
           ],
           "falsePositiveDates": [
@@ -3427,7 +3441,7 @@
             },
             {
               "date": "2026-11-26",
-              "probabilityPct": 67.87063672183614,
+              "probabilityPct": 67.87063672183612,
               "forwardMinReturn5dPct": 4.3400739937298605
             },
             {
@@ -3437,7 +3451,7 @@
             },
             {
               "date": "2026-11-23",
-              "probabilityPct": 52.900823195516026,
+              "probabilityPct": 52.90082319551601,
               "forwardMinReturn5dPct": -0.23425520437332
             }
           ],
@@ -3496,26 +3510,26 @@
         "metrics": {
           "3m": {
             "startDate": "2026-09-07",
-            "endDate": "2026-12-07",
-            "observations": 62,
+            "endDate": "2026-12-08",
+            "observations": 63,
             "eventCount": 9,
-            "eventRate": 0.14516129032258066,
-            "auc": 0.5136268343815513,
-            "averagePrecision": 0.24256664406192724,
-            "brier": 0.18746952351271667,
-            "baselineBrier": 0.17685207366050404,
-            "dailyWinRate": 0.25806451612903225,
+            "eventRate": 0.14285714285714285,
+            "auc": 0.5123456790123456,
+            "averagePrecision": 0.24096989251254222,
+            "brier": 0.18556381628135407,
+            "baselineBrier": 0.17404529471351193,
+            "dailyWinRate": 0.25396825396825395,
             "foldWinRate": 0.5
           },
           "6m": {
-            "startDate": "2026-06-05",
-            "endDate": "2026-12-07",
+            "startDate": "2026-06-08",
+            "endDate": "2026-12-08",
             "observations": 126,
             "eventCount": 21,
             "eventRate": 0.16666666666666666,
-            "auc": 0.42630385487528344,
-            "averagePrecision": 0.17704502550389672,
-            "brier": 0.18436957255687966,
+            "auc": 0.42857142857142855,
+            "averagePrecision": 0.17748303078773098,
+            "brier": 0.18413046426093702,
             "baselineBrier": 0.1986598417500653,
             "dailyWinRate": 0.30158730158730157,
             "foldWinRate": 0.7142857142857143
@@ -3536,9 +3550,9 @@
           },
           {
             "label": "25-50",
-            "observations": 87,
-            "averageProbabilityPct": 35.02628766084242,
-            "actualFrequencyPct": 13.793103448275861
+            "observations": 88,
+            "averageProbabilityPct": 34.923300638030945,
+            "actualFrequencyPct": 13.636363636363635
           },
           {
             "label": "50-75",
@@ -3555,10 +3569,10 @@
         ],
         "cases": {
           "alertThresholdPct": 25.0,
-          "alerts": 98,
+          "alerts": 99,
           "actualEvents": 31,
           "hits": 15,
-          "falsePositives": 83,
+          "falsePositives": 84,
           "misses": 16,
           "hitDates": [
             {
@@ -3604,6 +3618,11 @@
           ],
           "falsePositiveDates": [
             {
+              "date": "2026-12-08",
+              "probabilityPct": 25.96342965343233,
+              "forwardMinReturn5dPct": -5.97495312860684
+            },
+            {
               "date": "2026-12-07",
               "probabilityPct": 28.127831106310232,
               "forwardMinReturn5dPct": -3.0555481111957596
@@ -3637,11 +3656,6 @@
               "date": "2026-11-20",
               "probabilityPct": 51.59519539285598,
               "forwardMinReturn5dPct": -3.54109684679134
-            },
-            {
-              "date": "2026-11-19",
-              "probabilityPct": 59.13510616755022,
-              "forwardMinReturn5dPct": -8.57122281714867
             }
           ],
           "missedDates": [
@@ -3703,10 +3717,10 @@
       "kospiReturn20dPct": 7.877484711872307,
       "realizedVol20dPct": 21.033827030829407,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 50.979517584987,
-      "crash5d5pctProbabilityPct": 16.078694523008068,
-      "crash5d10pctProbabilityPct": 1.793046763401455,
-      "elsRiskScore": 30.23359816753306,
+      "riskOffProbabilityPct": 53.102126213688464,
+      "crash5d5pctProbabilityPct": 17.62105690493702,
+      "crash5d10pctProbabilityPct": 0.0,
+      "elsRiskScore": 31.125585221511056,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3715,10 +3729,10 @@
       "kospiReturn20dPct": 10.435795158932692,
       "realizedVol20dPct": 23.4972464343265,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 61.89973105621146,
-      "crash5d5pctProbabilityPct": 19.88685399883207,
-      "crash5d10pctProbabilityPct": 4.439315288796572,
-      "elsRiskScore": 39.59108468184885,
+      "riskOffProbabilityPct": 63.98851927884296,
+      "crash5d5pctProbabilityPct": 25.060363284347147,
+      "crash5d10pctProbabilityPct": 3.7166826889470843,
+      "elsRiskScore": 40.24344412896371,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3727,10 +3741,10 @@
       "kospiReturn20dPct": 12.336322858823712,
       "realizedVol20dPct": 23.61348204425331,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 77.78101236594466,
-      "crash5d5pctProbabilityPct": 18.265370722949434,
-      "crash5d10pctProbabilityPct": 2.673274536042458,
-      "elsRiskScore": 45.58353109509682,
+      "riskOffProbabilityPct": 79.93368437078527,
+      "crash5d5pctProbabilityPct": 22.48442572986867,
+      "crash5d10pctProbabilityPct": 2.644894439456186,
+      "elsRiskScore": 46.00237407060036,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3739,10 +3753,10 @@
       "kospiReturn20dPct": 11.000109754759091,
       "realizedVol20dPct": 23.19971357306369,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 79.81225758518435,
-      "crash5d5pctProbabilityPct": 20.431104824984626,
-      "crash5d10pctProbabilityPct": 0.7394146948941467,
-      "elsRiskScore": 45.84086734636141,
+      "riskOffProbabilityPct": 81.81505808573874,
+      "crash5d5pctProbabilityPct": 25.450088337793385,
+      "crash5d10pctProbabilityPct": 1.152990125470732,
+      "elsRiskScore": 46.34836684483884,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3751,10 +3765,10 @@
       "kospiReturn20dPct": 9.567613752602377,
       "realizedVol20dPct": 23.05899847337056,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 80.19214789470176,
-      "crash5d5pctProbabilityPct": 20.694389435430818,
-      "crash5d10pctProbabilityPct": 0.7394146948941467,
-      "elsRiskScore": 47.473371295309256,
+      "riskOffProbabilityPct": 78.14760074955547,
+      "crash5d5pctProbabilityPct": 25.042894531404176,
+      "crash5d10pctProbabilityPct": 1.152990125470732,
+      "elsRiskScore": 47.00003131311139,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3763,10 +3777,10 @@
       "kospiReturn20dPct": 10.68576462212354,
       "realizedVol20dPct": 22.914345539253198,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 81.61481014557232,
-      "crash5d5pctProbabilityPct": 15.56798106810106,
-      "crash5d10pctProbabilityPct": 1.894918742243611,
-      "elsRiskScore": 47.90916826647545,
+      "riskOffProbabilityPct": 79.97689262337163,
+      "crash5d5pctProbabilityPct": 21.273529403328638,
+      "crash5d10pctProbabilityPct": 3.1755683577691327,
+      "elsRiskScore": 47.47102941174439,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3775,10 +3789,10 @@
       "kospiReturn20dPct": 11.844981862152348,
       "realizedVol20dPct": 22.781714105755583,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 82.07448569485152,
-      "crash5d5pctProbabilityPct": 16.644775310214545,
-      "crash5d10pctProbabilityPct": 1.9653006575115377,
-      "elsRiskScore": 48.82285089313645,
+      "riskOffProbabilityPct": 80.5817095091405,
+      "crash5d5pctProbabilityPct": 21.92436737430572,
+      "crash5d10pctProbabilityPct": 2.334245569044205,
+      "elsRiskScore": 48.49229604017865,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3787,10 +3801,10 @@
       "kospiReturn20dPct": 14.158934661924484,
       "realizedVol20dPct": 22.568064647330345,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 82.65810175694786,
-      "crash5d5pctProbabilityPct": 19.247911745216822,
-      "crash5d10pctProbabilityPct": 1.0536320685073084,
-      "elsRiskScore": 49.61839842607201,
+      "riskOffProbabilityPct": 81.14660334511055,
+      "crash5d5pctProbabilityPct": 29.254729440281274,
+      "crash5d10pctProbabilityPct": 1.4207667214848276,
+      "elsRiskScore": 49.31317767162574,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3799,10 +3813,10 @@
       "kospiReturn20dPct": 13.340980427917337,
       "realizedVol20dPct": 22.414383492317665,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 80.79414350579869,
-      "crash5d5pctProbabilityPct": 26.659494363418517,
-      "crash5d10pctProbabilityPct": 4.005644380653278,
-      "elsRiskScore": 50.06421073829636,
+      "riskOffProbabilityPct": 82.64434448741798,
+      "crash5d5pctProbabilityPct": 25.746265650881238,
+      "crash5d10pctProbabilityPct": 3.0853971715653996,
+      "elsRiskScore": 50.71989767529207,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3811,10 +3825,10 @@
       "kospiReturn20dPct": 17.282592486658398,
       "realizedVol20dPct": 20.608252968722148,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 84.38757293833105,
-      "crash5d5pctProbabilityPct": 18.86432046895748,
-      "crash5d10pctProbabilityPct": 4.0979707680991115,
-      "elsRiskScore": 50.3975272794742,
+      "riskOffProbabilityPct": 85.51332581493236,
+      "crash5d5pctProbabilityPct": 27.65772429348366,
+      "crash5d10pctProbabilityPct": 3.0853971715653996,
+      "elsRiskScore": 50.70234062600948,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3823,10 +3837,10 @@
       "kospiReturn20dPct": 21.044827249926847,
       "realizedVol20dPct": 17.15122783848778,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 82.69197047503673,
-      "crash5d5pctProbabilityPct": 23.66604981983775,
-      "crash5d10pctProbabilityPct": 3.435968347737762,
-      "elsRiskScore": 50.90400186684304,
+      "riskOffProbabilityPct": 87.05835191027525,
+      "crash5d5pctProbabilityPct": 25.376450318551804,
+      "crash5d10pctProbabilityPct": 3.7893136464534445,
+      "elsRiskScore": 52.19474150469281,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3835,10 +3849,10 @@
       "kospiReturn20dPct": 20.91134771879568,
       "realizedVol20dPct": 17.115800767618428,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 82.05067955333124,
-      "crash5d5pctProbabilityPct": 24.826415320227866,
-      "crash5d10pctProbabilityPct": 6.646403584545034,
-      "elsRiskScore": 50.35844172292356,
+      "riskOffProbabilityPct": 87.16760964673895,
+      "crash5d5pctProbabilityPct": 29.367935026268583,
+      "crash5d10pctProbabilityPct": 4.575388375421426,
+      "elsRiskScore": 52.05201011585046,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3847,10 +3861,10 @@
       "kospiReturn20dPct": 22.311622702158694,
       "realizedVol20dPct": 15.286876495217944,
       "drawdownFrom60dHighPct": -0.38555169981201454,
-      "riskOffProbabilityPct": 84.30210502727263,
-      "crash5d5pctProbabilityPct": 43.60715900310104,
-      "crash5d10pctProbabilityPct": 4.000884500600954,
-      "elsRiskScore": 51.74365025275463,
+      "riskOffProbabilityPct": 87.26069692560496,
+      "crash5d5pctProbabilityPct": 42.76455044257496,
+      "crash5d10pctProbabilityPct": 6.849784578963805,
+      "elsRiskScore": 52.6819613689052,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3859,10 +3873,10 @@
       "kospiReturn20dPct": 22.1208541119996,
       "realizedVol20dPct": 15.34518505646437,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 83.08336995097963,
-      "crash5d5pctProbabilityPct": 34.018390716733215,
-      "crash5d10pctProbabilityPct": 3.9138554802555197,
-      "elsRiskScore": 50.277314872822735,
+      "riskOffProbabilityPct": 84.08954830667457,
+      "crash5d5pctProbabilityPct": 37.516729760565056,
+      "crash5d10pctProbabilityPct": 6.502034383552369,
+      "elsRiskScore": 50.757202262295195,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3871,10 +3885,10 @@
       "kospiReturn20dPct": 20.61895843329038,
       "realizedVol20dPct": 14.784816482924725,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 81.7781593641839,
-      "crash5d5pctProbabilityPct": 26.203433461169638,
-      "crash5d10pctProbabilityPct": 3.925358118907622,
-      "elsRiskScore": 49.427966848903566,
+      "riskOffProbabilityPct": 81.52915428054912,
+      "crash5d5pctProbabilityPct": 31.92896794985308,
+      "crash5d10pctProbabilityPct": 6.502034383552369,
+      "elsRiskScore": 49.16458783418723,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3883,10 +3897,10 @@
       "kospiReturn20dPct": 21.19704079352589,
       "realizedVol20dPct": 14.597827682988191,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 81.75274031109939,
-      "crash5d5pctProbabilityPct": 27.014664363243103,
-      "crash5d10pctProbabilityPct": 6.099921546304994,
-      "elsRiskScore": 49.62766278354663,
+      "riskOffProbabilityPct": 84.97978308910976,
+      "crash5d5pctProbabilityPct": 35.77734545450079,
+      "crash5d10pctProbabilityPct": 5.659900048598767,
+      "elsRiskScore": 50.65392700615311,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3895,10 +3909,10 @@
       "kospiReturn20dPct": 20.468429789077614,
       "realizedVol20dPct": 15.37649231144277,
       "drawdownFrom60dHighPct": -0.8112110651754323,
-      "riskOffProbabilityPct": 78.03135056645942,
-      "crash5d5pctProbabilityPct": 29.24646976783404,
-      "crash5d10pctProbabilityPct": 6.234286373315982,
-      "elsRiskScore": 48.90450712161547,
+      "riskOffProbabilityPct": 81.13342486192268,
+      "crash5d5pctProbabilityPct": 37.772494322988514,
+      "crash5d10pctProbabilityPct": 9.263717811979507,
+      "elsRiskScore": 49.9689035526265,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3907,10 +3921,10 @@
       "kospiReturn20dPct": 23.129395013657227,
       "realizedVol20dPct": 16.50002217695132,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 85.54632173686534,
-      "crash5d5pctProbabilityPct": 41.69037042231864,
-      "crash5d10pctProbabilityPct": 6.946811966508649,
-      "elsRiskScore": 50.898242597062314,
+      "riskOffProbabilityPct": 85.11197965672632,
+      "crash5d5pctProbabilityPct": 46.2000438462963,
+      "crash5d10pctProbabilityPct": 9.433191944028577,
+      "elsRiskScore": 50.858106790886666,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3919,10 +3933,10 @@
       "kospiReturn20dPct": 22.5147847678981,
       "realizedVol20dPct": 16.13445081704862,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 86.02135612740071,
-      "crash5d5pctProbabilityPct": 44.77048088903762,
-      "crash5d10pctProbabilityPct": 9.967525233529015,
-      "elsRiskScore": 50.83973204777332,
+      "riskOffProbabilityPct": 85.29813055683293,
+      "crash5d5pctProbabilityPct": 44.13879809860123,
+      "crash5d10pctProbabilityPct": 6.413228026829139,
+      "elsRiskScore": 50.94301648713468,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3931,10 +3945,10 @@
       "kospiReturn20dPct": 23.89746972713487,
       "realizedVol20dPct": 15.538793392264472,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 86.66903856126487,
-      "crash5d5pctProbabilityPct": 62.46471605216792,
-      "crash5d10pctProbabilityPct": 10.977206931141748,
-      "elsRiskScore": 51.51708363852824,
+      "riskOffProbabilityPct": 86.31412736174352,
+      "crash5d5pctProbabilityPct": 59.07098002893607,
+      "crash5d10pctProbabilityPct": 8.214181361997028,
+      "elsRiskScore": 51.90319039833555,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3943,10 +3957,10 @@
       "kospiReturn20dPct": 21.22525599645444,
       "realizedVol20dPct": 15.289584231129606,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 84.04380680257204,
-      "crash5d5pctProbabilityPct": 65.326777437306,
-      "crash5d10pctProbabilityPct": 8.394580810092082,
-      "elsRiskScore": 50.703269697887166,
+      "riskOffProbabilityPct": 82.52789055742453,
+      "crash5d5pctProbabilityPct": 62.13668517684086,
+      "crash5d10pctProbabilityPct": 7.907941923230114,
+      "elsRiskScore": 50.538205641821285,
       "baselineRiskOffSignal": 0
     },
     {
@@ -3955,10 +3969,10 @@
       "kospiReturn20dPct": 11.040892693695149,
       "realizedVol20dPct": 25.35060814738803,
       "drawdownFrom60dHighPct": -5.257868906430641,
-      "riskOffProbabilityPct": 77.93164115729678,
-      "crash5d5pctProbabilityPct": 27.691129334719832,
-      "crash5d10pctProbabilityPct": 4.272334618288911,
-      "elsRiskScore": 50.981453100298424,
+      "riskOffProbabilityPct": 82.12574414746092,
+      "crash5d5pctProbabilityPct": 31.16137594547297,
+      "crash5d10pctProbabilityPct": 5.873007460118658,
+      "elsRiskScore": 52.069382006913074,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3967,10 +3981,10 @@
       "kospiReturn20dPct": 16.851251138000833,
       "realizedVol20dPct": 33.23083912923444,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 91.00400287182397,
-      "crash5d5pctProbabilityPct": 56.332681758726075,
-      "crash5d10pctProbabilityPct": 23.0603259189555,
-      "elsRiskScore": 56.04637490842294,
+      "riskOffProbabilityPct": 88.6241220679071,
+      "crash5d5pctProbabilityPct": 57.93538295336852,
+      "crash5d10pctProbabilityPct": 16.76354551143906,
+      "elsRiskScore": 55.253693905940544,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3979,10 +3993,10 @@
       "kospiReturn20dPct": 18.018659389241186,
       "realizedVol20dPct": 33.332727511984714,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 90.3780644691641,
-      "crash5d5pctProbabilityPct": 65.62992345695544,
-      "crash5d10pctProbabilityPct": 23.331193398871562,
-      "elsRiskScore": 57.81762348510488,
+      "riskOffProbabilityPct": 89.62770711201846,
+      "crash5d5pctProbabilityPct": 74.64916027912172,
+      "crash5d10pctProbabilityPct": 18.960378033696063,
+      "elsRiskScore": 57.41570517765939,
       "baselineRiskOffSignal": 1
     },
     {
@@ -3991,10 +4005,10 @@
       "kospiReturn20dPct": 13.425973723576945,
       "realizedVol20dPct": 37.33321173946765,
       "drawdownFrom60dHighPct": -3.8638267766379464,
-      "riskOffProbabilityPct": 86.0352083051971,
-      "crash5d5pctProbabilityPct": 52.939783716849284,
-      "crash5d10pctProbabilityPct": 17.02273897424726,
-      "elsRiskScore": 62.301455173889686,
+      "riskOffProbabilityPct": 87.07957841962022,
+      "crash5d5pctProbabilityPct": 50.677816542120134,
+      "crash5d10pctProbabilityPct": 21.259003131283684,
+      "elsRiskScore": 62.209623394446965,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4003,10 +4017,10 @@
       "kospiReturn20dPct": 10.963473983498773,
       "realizedVol20dPct": 38.05111267506293,
       "drawdownFrom60dHighPct": -5.249576436856507,
-      "riskOffProbabilityPct": 86.30451750586533,
-      "crash5d5pctProbabilityPct": 46.391043388856374,
-      "crash5d10pctProbabilityPct": 16.206726347599023,
-      "elsRiskScore": 63.803854158213355,
+      "riskOffProbabilityPct": 82.1901710326797,
+      "crash5d5pctProbabilityPct": 42.61615550475714,
+      "crash5d10pctProbabilityPct": 21.882213774150856,
+      "elsRiskScore": 62.46321787407754,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4015,10 +4029,10 @@
       "kospiReturn20dPct": 14.557417742210998,
       "realizedVol20dPct": 40.031890580396364,
       "drawdownFrom60dHighPct": -1.3602427808084072,
-      "riskOffProbabilityPct": 85.4808027277012,
-      "crash5d5pctProbabilityPct": 53.98665738773995,
-      "crash5d10pctProbabilityPct": 19.512200676117335,
-      "elsRiskScore": 54.588003510692715,
+      "riskOffProbabilityPct": 89.83044798761725,
+      "crash5d5pctProbabilityPct": 44.97113082867222,
+      "crash5d10pctProbabilityPct": 25.18434027342798,
+      "elsRiskScore": 55.93396510628248,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4027,10 +4041,10 @@
       "kospiReturn20dPct": 12.978834941525431,
       "realizedVol20dPct": 39.977693176020814,
       "drawdownFrom60dHighPct": -1.2922864962484515,
-      "riskOffProbabilityPct": 86.19864022725437,
-      "crash5d5pctProbabilityPct": 51.61640687953828,
-      "crash5d10pctProbabilityPct": 20.366648202018634,
-      "elsRiskScore": 54.30190509661338,
+      "riskOffProbabilityPct": 89.05312478322341,
+      "crash5d5pctProbabilityPct": 49.77400575339224,
+      "crash5d10pctProbabilityPct": 23.107458265703112,
+      "elsRiskScore": 54.883338293820216,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4039,10 +4053,10 @@
       "kospiReturn20dPct": 13.368126865829622,
       "realizedVol20dPct": 40.0005382080329,
       "drawdownFrom60dHighPct": -0.3092476401482136,
-      "riskOffProbabilityPct": 81.7081387929268,
-      "crash5d5pctProbabilityPct": 52.286874353169146,
-      "crash5d10pctProbabilityPct": 20.965260494376587,
-      "elsRiskScore": 53.02797357817937,
+      "riskOffProbabilityPct": 87.57097878726944,
+      "crash5d5pctProbabilityPct": 46.81839920098987,
+      "crash5d10pctProbabilityPct": 23.642724792556873,
+      "elsRiskScore": 54.47931457092838,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4051,10 +4065,10 @@
       "kospiReturn20dPct": 15.106043709810212,
       "realizedVol20dPct": 40.82897692736786,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 86.49383284666374,
-      "crash5d5pctProbabilityPct": 62.354987020237786,
-      "crash5d10pctProbabilityPct": 28.91365006379264,
-      "elsRiskScore": 55.3282317482203,
+      "riskOffProbabilityPct": 87.92425154684945,
+      "crash5d5pctProbabilityPct": 67.86354357273073,
+      "crash5d10pctProbabilityPct": 28.312122326650407,
+      "elsRiskScore": 55.35467896937801,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4063,10 +4077,10 @@
       "kospiReturn20dPct": 13.763804707544725,
       "realizedVol20dPct": 40.96756559055004,
       "drawdownFrom60dHighPct": -0.2763356373375436,
-      "riskOffProbabilityPct": 87.96301843755305,
-      "crash5d5pctProbabilityPct": 59.57685057559499,
-      "crash5d10pctProbabilityPct": 33.24429842002425,
-      "elsRiskScore": 55.804017323525606,
+      "riskOffProbabilityPct": 91.50057610961943,
+      "crash5d5pctProbabilityPct": 64.36740877278777,
+      "crash5d10pctProbabilityPct": 33.16238259940271,
+      "elsRiskScore": 57.17746238653215,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4075,10 +4089,10 @@
       "kospiReturn20dPct": 15.75216222939002,
       "realizedVol20dPct": 41.79507639624733,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 89.2066415223681,
-      "crash5d5pctProbabilityPct": 64.95072626351565,
-      "crash5d10pctProbabilityPct": 33.77964858031271,
-      "elsRiskScore": 56.55479509895656,
+      "riskOffProbabilityPct": 89.71779639129495,
+      "crash5d5pctProbabilityPct": 65.47068795598125,
+      "crash5d10pctProbabilityPct": 37.92612484748825,
+      "elsRiskScore": 56.79238174818645,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4087,10 +4101,10 @@
       "kospiReturn20dPct": 18.887171877398544,
       "realizedVol20dPct": 41.9234969966659,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 91.80032729452925,
-      "crash5d5pctProbabilityPct": 68.50176259286151,
-      "crash5d10pctProbabilityPct": 49.875876207226945,
-      "elsRiskScore": 57.15616589047289,
+      "riskOffProbabilityPct": 87.85695911980149,
+      "crash5d5pctProbabilityPct": 68.35903122330474,
+      "crash5d10pctProbabilityPct": 41.081588141727394,
+      "elsRiskScore": 56.05640807439627,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4099,10 +4113,10 @@
       "kospiReturn20dPct": 19.066666938225186,
       "realizedVol20dPct": 41.90919149192506,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 92.70279253231882,
-      "crash5d5pctProbabilityPct": 72.94713492619539,
-      "crash5d10pctProbabilityPct": 58.539320100426565,
-      "elsRiskScore": 58.97763358309915,
+      "riskOffProbabilityPct": 90.17021372991954,
+      "crash5d5pctProbabilityPct": 73.43766448604808,
+      "crash5d10pctProbabilityPct": 60.12992579343637,
+      "elsRiskScore": 58.01176777844941,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4111,10 +4125,10 @@
       "kospiReturn20dPct": 20.53717998679465,
       "realizedVol20dPct": 42.13172071010901,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 89.20155097562812,
-      "crash5d5pctProbabilityPct": 80.31479933322355,
-      "crash5d10pctProbabilityPct": 74.79980638727504,
-      "elsRiskScore": 57.30748951588983,
+      "riskOffProbabilityPct": 87.47888782956954,
+      "crash5d5pctProbabilityPct": 75.62011151575948,
+      "crash5d10pctProbabilityPct": 72.02363557057623,
+      "elsRiskScore": 56.89790446141377,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4123,10 +4137,10 @@
       "kospiReturn20dPct": 21.91933179294079,
       "realizedVol20dPct": 42.261721773607434,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 85.31511534958959,
-      "crash5d5pctProbabilityPct": 73.45664746282257,
-      "crash5d10pctProbabilityPct": 79.97935128645737,
-      "elsRiskScore": 55.359506180016,
+      "riskOffProbabilityPct": 84.89709595894283,
+      "crash5d5pctProbabilityPct": 72.8619066760894,
+      "crash5d10pctProbabilityPct": 77.015181618286,
+      "elsRiskScore": 55.033690631736434,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4135,10 +4149,10 @@
       "kospiReturn20dPct": 27.43015078016564,
       "realizedVol20dPct": 42.66829209380919,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 86.48836243521278,
-      "crash5d5pctProbabilityPct": 81.04630213036884,
-      "crash5d10pctProbabilityPct": 85.03487629319069,
-      "elsRiskScore": 57.08590380460922,
+      "riskOffProbabilityPct": 83.9609420547499,
+      "crash5d5pctProbabilityPct": 79.32976140382983,
+      "crash5d10pctProbabilityPct": 83.00115744007182,
+      "elsRiskScore": 56.01245930147272,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4147,10 +4161,10 @@
       "kospiReturn20dPct": 22.798705959861152,
       "realizedVol20dPct": 42.98297216402672,
       "drawdownFrom60dHighPct": -1.0010670226579865,
-      "riskOffProbabilityPct": 89.11980780812374,
-      "crash5d5pctProbabilityPct": 81.95922347653338,
-      "crash5d10pctProbabilityPct": 86.08071035164716,
-      "elsRiskScore": 58.75549260652528,
+      "riskOffProbabilityPct": 90.68959811061926,
+      "crash5d5pctProbabilityPct": 82.41450839916628,
+      "crash5d10pctProbabilityPct": 84.41776516485311,
+      "elsRiskScore": 59.19936730862497,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4159,10 +4173,10 @@
       "kospiReturn20dPct": 12.011657748012382,
       "realizedVol20dPct": 52.48126170360096,
       "drawdownFrom60dHighPct": -8.170888514365181,
-      "riskOffProbabilityPct": 89.63836688305678,
-      "crash5d5pctProbabilityPct": 82.64264280498385,
-      "crash5d10pctProbabilityPct": 73.03216140441653,
-      "elsRiskScore": 67.47523200647375,
+      "riskOffProbabilityPct": 88.09896445838015,
+      "crash5d5pctProbabilityPct": 80.98660058320155,
+      "crash5d10pctProbabilityPct": 68.26093070466604,
+      "elsRiskScore": 66.72859334609532,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4171,10 +4185,10 @@
       "kospiReturn20dPct": -2.445966004309319,
       "realizedVol20dPct": 70.8005535304228,
       "drawdownFrom60dHighPct": -19.243349341315664,
-      "riskOffProbabilityPct": 74.97403392155177,
-      "crash5d5pctProbabilityPct": 60.55443511460259,
-      "crash5d10pctProbabilityPct": 30.86162312961572,
-      "elsRiskScore": 70.41197985489757,
+      "riskOffProbabilityPct": 72.88227288410224,
+      "crash5d5pctProbabilityPct": 60.569317629649454,
+      "crash5d10pctProbabilityPct": 30.54751861636913,
+      "elsRiskScore": 69.72180864139635,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4183,10 +4197,10 @@
       "kospiReturn20dPct": 6.881991286971045,
       "realizedVol20dPct": 78.15285213347556,
       "drawdownFrom60dHighPct": -11.468828827686162,
-      "riskOffProbabilityPct": 86.79085934326642,
-      "crash5d5pctProbabilityPct": 75.94908592962727,
-      "crash5d10pctProbabilityPct": 29.41299034748836,
-      "elsRiskScore": 71.99671752954495,
+      "riskOffProbabilityPct": 89.49839406110843,
+      "crash5d5pctProbabilityPct": 74.0081428606324,
+      "crash5d10pctProbabilityPct": 29.15895039061963,
+      "elsRiskScore": 72.83566654354773,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4195,10 +4209,10 @@
       "kospiReturn20dPct": 12.83317877757506,
       "realizedVol20dPct": 75.19078408132147,
       "drawdownFrom60dHighPct": -11.453449749257615,
-      "riskOffProbabilityPct": 86.52986997333188,
-      "crash5d5pctProbabilityPct": 80.5047697550905,
-      "crash5d10pctProbabilityPct": 36.81836835379754,
-      "elsRiskScore": 76.39658062444946,
+      "riskOffProbabilityPct": 89.3046085709654,
+      "crash5d5pctProbabilityPct": 78.81678433554261,
+      "crash5d10pctProbabilityPct": 31.751427186906433,
+      "elsRiskScore": 77.0368089113896,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4207,10 +4221,10 @@
       "kospiReturn20dPct": -0.6847475832438277,
       "realizedVol20dPct": 75.30730458121548,
       "drawdownFrom60dHighPct": -16.733071519056587,
-      "riskOffProbabilityPct": 75.12243047349385,
-      "crash5d5pctProbabilityPct": 51.35276682397323,
-      "crash5d10pctProbabilityPct": 28.234332967922278,
-      "elsRiskScore": 68.49412175255978,
+      "riskOffProbabilityPct": 77.1266587489986,
+      "crash5d5pctProbabilityPct": 54.63765548260431,
+      "crash5d10pctProbabilityPct": 15.032171672018018,
+      "elsRiskScore": 69.13967641922812,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4219,10 +4233,10 @@
       "kospiReturn20dPct": 3.006646683174763,
       "realizedVol20dPct": 77.41529040453766,
       "drawdownFrom60dHighPct": -12.28233451239602,
-      "riskOffProbabilityPct": 80.26922630409948,
-      "crash5d5pctProbabilityPct": 58.18167396506375,
-      "crash5d10pctProbabilityPct": 30.854072318890264,
-      "elsRiskScore": 66.2727745952622,
+      "riskOffProbabilityPct": 83.53173817066,
+      "crash5d5pctProbabilityPct": 54.56597697404053,
+      "crash5d10pctProbabilityPct": 32.32769793772044,
+      "elsRiskScore": 67.41007657443215,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4231,10 +4245,10 @@
       "kospiReturn20dPct": 8.644794202460693,
       "realizedVol20dPct": 75.98019948996793,
       "drawdownFrom60dHighPct": -11.055813370919598,
-      "riskOffProbabilityPct": 86.85090162371122,
-      "crash5d5pctProbabilityPct": 58.243231218031575,
-      "crash5d10pctProbabilityPct": 27.888463919574036,
-      "elsRiskScore": 60.92064006690883,
+      "riskOffProbabilityPct": 90.15391915632677,
+      "crash5d5pctProbabilityPct": 55.41230363690504,
+      "crash5d10pctProbabilityPct": 25.96090981549982,
+      "elsRiskScore": 61.9918107020194,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4243,10 +4257,10 @@
       "kospiReturn20dPct": 9.709106057212026,
       "realizedVol20dPct": 75.74099606772178,
       "drawdownFrom60dHighPct": -11.479134395705282,
-      "riskOffProbabilityPct": 86.43591698847398,
-      "crash5d5pctProbabilityPct": 72.37420320771012,
-      "crash5d10pctProbabilityPct": 35.00811709459653,
-      "elsRiskScore": 66.38423209690647,
+      "riskOffProbabilityPct": 86.76752794540927,
+      "crash5d5pctProbabilityPct": 71.64881555680071,
+      "crash5d10pctProbabilityPct": 31.323270818413906,
+      "elsRiskScore": 66.50170482735723,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4255,10 +4269,10 @@
       "kospiReturn20dPct": 3.5711319657835583,
       "realizedVol20dPct": 74.90488525796442,
       "drawdownFrom60dHighPct": -13.001346065730512,
-      "riskOffProbabilityPct": 84.14238199120207,
-      "crash5d5pctProbabilityPct": 62.83514015939181,
-      "crash5d10pctProbabilityPct": 24.251880283282727,
-      "elsRiskScore": 68.40683868149942,
+      "riskOffProbabilityPct": 86.24559627728223,
+      "crash5d5pctProbabilityPct": 69.44518146005423,
+      "crash5d10pctProbabilityPct": 28.87416411886336,
+      "elsRiskScore": 68.9414963185953,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4267,10 +4281,10 @@
       "kospiReturn20dPct": 4.680771603017164,
       "realizedVol20dPct": 74.98025532020742,
       "drawdownFrom60dHighPct": -12.008682044688113,
-      "riskOffProbabilityPct": 83.85261580602317,
-      "crash5d5pctProbabilityPct": 66.31452656668253,
-      "crash5d10pctProbabilityPct": 31.766904239533417,
-      "elsRiskScore": 66.58883425593584,
+      "riskOffProbabilityPct": 85.42096158733615,
+      "crash5d5pctProbabilityPct": 56.072637848061525,
+      "crash5d10pctProbabilityPct": 33.42876490682868,
+      "elsRiskScore": 66.87090198859332,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4279,10 +4293,10 @@
       "kospiReturn20dPct": 5.34112492506289,
       "realizedVol20dPct": 75.09817864319147,
       "drawdownFrom60dHighPct": -10.571768768421219,
-      "riskOffProbabilityPct": 84.77875735506942,
-      "crash5d5pctProbabilityPct": 63.40970931444105,
-      "crash5d10pctProbabilityPct": 32.844638964738316,
-      "elsRiskScore": 66.58878204975066,
+      "riskOffProbabilityPct": 83.9448386277529,
+      "crash5d5pctProbabilityPct": 64.55198003023452,
+      "crash5d10pctProbabilityPct": 38.26820111695203,
+      "elsRiskScore": 66.47008117609582,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4291,10 +4305,10 @@
       "kospiReturn20dPct": 7.2933775422063585,
       "realizedVol20dPct": 76.28787339334112,
       "drawdownFrom60dHighPct": -6.060308184047947,
-      "riskOffProbabilityPct": 86.03615481744669,
-      "crash5d5pctProbabilityPct": 80.83625019212555,
-      "crash5d10pctProbabilityPct": 40.403134428063105,
-      "elsRiskScore": 65.1617047560301,
+      "riskOffProbabilityPct": 88.3979456220751,
+      "crash5d5pctProbabilityPct": 80.54682017249576,
+      "crash5d10pctProbabilityPct": 38.32640365147357,
+      "elsRiskScore": 65.61866258618987,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4303,10 +4317,10 @@
       "kospiReturn20dPct": 4.652433897886521,
       "realizedVol20dPct": 77.06921266433636,
       "drawdownFrom60dHighPct": -8.625760432009411,
-      "riskOffProbabilityPct": 84.97377611455377,
-      "crash5d5pctProbabilityPct": 79.195773652188,
-      "crash5d10pctProbabilityPct": 39.90099602121299,
-      "elsRiskScore": 67.43433887468628,
+      "riskOffProbabilityPct": 84.74154289751765,
+      "crash5d5pctProbabilityPct": 77.26585994479301,
+      "crash5d10pctProbabilityPct": 35.865144606333914,
+      "elsRiskScore": 67.14940749913482,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4315,10 +4329,10 @@
       "kospiReturn20dPct": 1.8309921176625998,
       "realizedVol20dPct": 76.35144944439824,
       "drawdownFrom60dHighPct": -8.340692565880337,
-      "riskOffProbabilityPct": 84.70109266229899,
-      "crash5d5pctProbabilityPct": 84.32612743605728,
-      "crash5d10pctProbabilityPct": 41.388745468134516,
-      "elsRiskScore": 68.73745505754962,
+      "riskOffProbabilityPct": 85.52770207627157,
+      "crash5d5pctProbabilityPct": 83.8099436144766,
+      "crash5d10pctProbabilityPct": 36.32987619005449,
+      "elsRiskScore": 68.8792647517722,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4327,10 +4341,10 @@
       "kospiReturn20dPct": -6.934284578025762,
       "realizedVol20dPct": 79.5372999847637,
       "drawdownFrom60dHighPct": -14.293347200928464,
-      "riskOffProbabilityPct": 70.46358835723208,
-      "crash5d5pctProbabilityPct": 68.46772076400055,
-      "crash5d10pctProbabilityPct": 31.15787571604647,
-      "elsRiskScore": 71.64170345285206,
+      "riskOffProbabilityPct": 69.26018263223706,
+      "crash5d5pctProbabilityPct": 66.57449679878553,
+      "crash5d10pctProbabilityPct": 26.576767640664695,
+      "elsRiskScore": 71.2645007394497,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4339,10 +4353,10 @@
       "kospiReturn20dPct": -4.9976993169793875,
       "realizedVol20dPct": 80.21514876799252,
       "drawdownFrom60dHighPct": -11.94415333416835,
-      "riskOffProbabilityPct": 76.028642600277,
-      "crash5d5pctProbabilityPct": 79.80138730417296,
-      "crash5d10pctProbabilityPct": 36.5209692262975,
-      "elsRiskScore": 69.38552275699506,
+      "riskOffProbabilityPct": 78.10621840250913,
+      "crash5d5pctProbabilityPct": 76.74912458418504,
+      "crash5d10pctProbabilityPct": 32.7983215447743,
+      "elsRiskScore": 70.03110701837117,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4351,10 +4365,10 @@
       "kospiReturn20dPct": -5.484920363707024,
       "realizedVol20dPct": 80.03612126057409,
       "drawdownFrom60dHighPct": -10.544340102770299,
-      "riskOffProbabilityPct": 75.0011816968829,
-      "crash5d5pctProbabilityPct": 75.86932862645683,
-      "crash5d10pctProbabilityPct": 56.75687929136196,
-      "elsRiskScore": 72.09265249012716,
+      "riskOffProbabilityPct": 74.60864841175623,
+      "crash5d5pctProbabilityPct": 74.44832722985298,
+      "crash5d10pctProbabilityPct": 58.958998983768794,
+      "elsRiskScore": 72.30681709321618,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4363,10 +4377,10 @@
       "kospiReturn20dPct": -10.24678411403286,
       "realizedVol20dPct": 80.27410194107041,
       "drawdownFrom60dHighPct": -13.425935468118544,
-      "riskOffProbabilityPct": 72.82912311253307,
-      "crash5d5pctProbabilityPct": 81.34402772467432,
-      "crash5d10pctProbabilityPct": 39.506785276735904,
-      "elsRiskScore": 76.6564882883696,
+      "riskOffProbabilityPct": 73.15722919424094,
+      "crash5d5pctProbabilityPct": 76.26009755696401,
+      "crash5d10pctProbabilityPct": 36.54717707270751,
+      "elsRiskScore": 76.82465689317135,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4375,10 +4389,10 @@
       "kospiReturn20dPct": -13.768238873553862,
       "realizedVol20dPct": 78.7750055906229,
       "drawdownFrom60dHighPct": -13.768238873553862,
-      "riskOffProbabilityPct": 55.49773249696168,
-      "crash5d5pctProbabilityPct": 71.83648143878347,
-      "crash5d10pctProbabilityPct": 32.85899469572432,
-      "elsRiskScore": 74.10979464873307,
+      "riskOffProbabilityPct": 56.488749597338675,
+      "crash5d5pctProbabilityPct": 67.6457866673191,
+      "crash5d10pctProbabilityPct": 33.10048912613321,
+      "elsRiskScore": 74.56238226125967,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4387,10 +4401,10 @@
       "kospiReturn20dPct": -15.483822406003721,
       "realizedVol20dPct": 79.18670849971525,
       "drawdownFrom60dHighPct": -16.32988598870827,
-      "riskOffProbabilityPct": 53.032662081626405,
-      "crash5d5pctProbabilityPct": 60.07283865348326,
-      "crash5d10pctProbabilityPct": 34.61953056891622,
-      "elsRiskScore": 71.96351700160687,
+      "riskOffProbabilityPct": 52.179047892310834,
+      "crash5d5pctProbabilityPct": 58.72499306862616,
+      "crash5d10pctProbabilityPct": 35.8089855707379,
+      "elsRiskScore": 71.87610945151866,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4399,10 +4413,10 @@
       "kospiReturn20dPct": -12.766945618975434,
       "realizedVol20dPct": 76.39559425999813,
       "drawdownFrom60dHighPct": -19.8946612401245,
-      "riskOffProbabilityPct": 52.639904882163236,
-      "crash5d5pctProbabilityPct": 47.90556561553537,
-      "crash5d10pctProbabilityPct": 26.947019285087837,
-      "elsRiskScore": 66.4079367777273,
+      "riskOffProbabilityPct": 53.3825805273715,
+      "crash5d5pctProbabilityPct": 47.48566793130231,
+      "crash5d10pctProbabilityPct": 28.7840499722681,
+      "elsRiskScore": 66.57114939623705,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4411,10 +4425,10 @@
       "kospiReturn20dPct": 7.561735060488384,
       "realizedVol20dPct": 67.86112076337292,
       "drawdownFrom60dHighPct": -13.13674537478181,
-      "riskOffProbabilityPct": 60.055528285851636,
-      "crash5d5pctProbabilityPct": 52.27726550903314,
-      "crash5d10pctProbabilityPct": 27.247323773822185,
-      "elsRiskScore": 61.4257570296637,
+      "riskOffProbabilityPct": 59.2678590176471,
+      "crash5d5pctProbabilityPct": 52.36991605406044,
+      "crash5d10pctProbabilityPct": 34.28709299180382,
+      "elsRiskScore": 61.56366605445322,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4423,10 +4437,10 @@
       "kospiReturn20dPct": -6.26533426458209,
       "realizedVol20dPct": 61.39128247200843,
       "drawdownFrom60dHighPct": -17.015602629980965,
-      "riskOffProbabilityPct": 49.87408932434744,
-      "crash5d5pctProbabilityPct": 48.954736216158835,
-      "crash5d10pctProbabilityPct": 30.03230761481852,
-      "elsRiskScore": 60.912223403618505,
+      "riskOffProbabilityPct": 47.547027998830266,
+      "crash5d5pctProbabilityPct": 51.93298118758174,
+      "crash5d10pctProbabilityPct": 32.21840947905218,
+      "elsRiskScore": 60.330419607540385,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4435,10 +4449,10 @@
       "kospiReturn20dPct": -3.716648731304395,
       "realizedVol20dPct": 62.320386552764376,
       "drawdownFrom60dHighPct": -14.744413985765636,
-      "riskOffProbabilityPct": 47.225687560622866,
-      "crash5d5pctProbabilityPct": 42.14663049704551,
-      "crash5d10pctProbabilityPct": 16.35640879445511,
-      "elsRiskScore": 52.618418474308925,
+      "riskOffProbabilityPct": 48.802957660796764,
+      "crash5d5pctProbabilityPct": 48.737363483024254,
+      "crash5d10pctProbabilityPct": 26.51265727753654,
+      "elsRiskScore": 53.107214334509685,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4447,10 +4461,10 @@
       "kospiReturn20dPct": 3.7788444877729255,
       "realizedVol20dPct": 58.37024386905051,
       "drawdownFrom60dHighPct": -13.586543782016635,
-      "riskOffProbabilityPct": 49.114279583299975,
-      "crash5d5pctProbabilityPct": 34.06457134558426,
-      "crash5d10pctProbabilityPct": 11.265990361767757,
-      "elsRiskScore": 50.0184215857407,
+      "riskOffProbabilityPct": 45.80587609326242,
+      "crash5d5pctProbabilityPct": 42.407104216280786,
+      "crash5d10pctProbabilityPct": 17.123796017771415,
+      "elsRiskScore": 48.958683600111044,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4459,10 +4473,10 @@
       "kospiReturn20dPct": -0.6834050598363617,
       "realizedVol20dPct": 55.362621200478415,
       "drawdownFrom60dHighPct": -12.881801476708631,
-      "riskOffProbabilityPct": 47.8524233731892,
-      "crash5d5pctProbabilityPct": 45.856597946112075,
-      "crash5d10pctProbabilityPct": 28.75800887140507,
-      "elsRiskScore": 50.27711300192486,
+      "riskOffProbabilityPct": 47.58824873788055,
+      "crash5d5pctProbabilityPct": 50.445472869922426,
+      "crash5d10pctProbabilityPct": 32.0509027927483,
+      "elsRiskScore": 50.09657533553413,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4471,10 +4485,10 @@
       "kospiReturn20dPct": 4.677225287212905,
       "realizedVol20dPct": 60.096852746117705,
       "drawdownFrom60dHighPct": -6.895693382398416,
-      "riskOffProbabilityPct": 53.20621204866296,
-      "crash5d5pctProbabilityPct": 26.439415154522962,
-      "crash5d10pctProbabilityPct": 20.999271834395746,
-      "elsRiskScore": 45.49735584190067,
+      "riskOffProbabilityPct": 50.27159769354367,
+      "crash5d5pctProbabilityPct": 30.735415066237564,
+      "crash5d10pctProbabilityPct": 16.54962848933194,
+      "elsRiskScore": 44.42576796387437,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4483,10 +4497,10 @@
       "kospiReturn20dPct": 3.488290870012989,
       "realizedVol20dPct": 60.41071648586664,
       "drawdownFrom60dHighPct": -8.391269122774203,
-      "riskOffProbabilityPct": 53.22965091735667,
-      "crash5d5pctProbabilityPct": 30.12695971258459,
-      "crash5d10pctProbabilityPct": 15.571847550678461,
-      "elsRiskScore": 45.434250543300166,
+      "riskOffProbabilityPct": 47.46184143225345,
+      "crash5d5pctProbabilityPct": 33.522067573175136,
+      "crash5d10pctProbabilityPct": 14.132353542460162,
+      "elsRiskScore": 43.69632266492556,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4495,10 +4509,10 @@
       "kospiReturn20dPct": 6.772621572958348,
       "realizedVol20dPct": 60.12057985683352,
       "drawdownFrom60dHighPct": -7.109256461194791,
-      "riskOffProbabilityPct": 56.00484420614803,
-      "crash5d5pctProbabilityPct": 32.769943375155236,
-      "crash5d10pctProbabilityPct": 14.311570346190875,
-      "elsRiskScore": 46.1245975261341,
+      "riskOffProbabilityPct": 54.3799684547391,
+      "crash5d5pctProbabilityPct": 26.663326079067172,
+      "crash5d10pctProbabilityPct": 12.920029638577684,
+      "elsRiskScore": 45.92361184628091,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4507,10 +4521,10 @@
       "kospiReturn20dPct": 4.662648540050629,
       "realizedVol20dPct": 60.182707653697584,
       "drawdownFrom60dHighPct": -7.905956142673465,
-      "riskOffProbabilityPct": 54.883992640128874,
-      "crash5d5pctProbabilityPct": 26.44007572108898,
-      "crash5d10pctProbabilityPct": 12.044592498895776,
-      "elsRiskScore": 45.030790366391756,
+      "riskOffProbabilityPct": 53.02591168282317,
+      "crash5d5pctProbabilityPct": 30.42842046046098,
+      "crash5d10pctProbabilityPct": 10.526817535162172,
+      "elsRiskScore": 44.58360287147485,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4519,10 +4533,10 @@
       "kospiReturn20dPct": 5.802165773125689,
       "realizedVol20dPct": 60.63593529392553,
       "drawdownFrom60dHighPct": -5.38299454439084,
-      "riskOffProbabilityPct": 61.813954852497396,
-      "crash5d5pctProbabilityPct": 27.06738695814047,
-      "crash5d10pctProbabilityPct": 16.001833578480102,
-      "elsRiskScore": 45.889580210232594,
+      "riskOffProbabilityPct": 57.92735201619706,
+      "crash5d5pctProbabilityPct": 26.358515416696527,
+      "crash5d10pctProbabilityPct": 10.39924864302039,
+      "elsRiskScore": 44.89915239672303,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4531,10 +4545,10 @@
       "kospiReturn20dPct": 2.807749496627032,
       "realizedVol20dPct": 58.54255070311831,
       "drawdownFrom60dHighPct": -3.4227169599525653,
-      "riskOffProbabilityPct": 69.24272878118425,
-      "crash5d5pctProbabilityPct": 30.288585141550094,
-      "crash5d10pctProbabilityPct": 14.68205019095285,
-      "elsRiskScore": 48.37143948416304,
+      "riskOffProbabilityPct": 65.49998591097665,
+      "crash5d5pctProbabilityPct": 26.166786463362406,
+      "crash5d10pctProbabilityPct": 10.647082150880513,
+      "elsRiskScore": 47.34476475735204,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4543,10 +4557,10 @@
       "kospiReturn20dPct": 8.030753641193634,
       "realizedVol20dPct": 57.91777786520038,
       "drawdownFrom60dHighPct": -1.2877203607900123,
-      "riskOffProbabilityPct": 72.25155090192679,
-      "crash5d5pctProbabilityPct": 29.032208648195162,
-      "crash5d10pctProbabilityPct": 18.892341176694448,
-      "elsRiskScore": 49.06078865633218,
+      "riskOffProbabilityPct": 72.96861753510314,
+      "crash5d5pctProbabilityPct": 28.139960104755783,
+      "crash5d10pctProbabilityPct": 15.019830062104896,
+      "elsRiskScore": 49.10781848752467,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4555,10 +4569,10 @@
       "kospiReturn20dPct": 7.104407389469314,
       "realizedVol20dPct": 58.01310922048233,
       "drawdownFrom60dHighPct": -1.8288419553943336,
-      "riskOffProbabilityPct": 75.75260457078521,
-      "crash5d5pctProbabilityPct": 30.176910355365962,
-      "crash5d10pctProbabilityPct": 12.597374939732456,
-      "elsRiskScore": 50.21172905073192,
+      "riskOffProbabilityPct": 73.21391542491915,
+      "crash5d5pctProbabilityPct": 26.729208157375954,
+      "crash5d10pctProbabilityPct": 12.430453766756207,
+      "elsRiskScore": 49.417666300891455,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4567,10 +4581,10 @@
       "kospiReturn20dPct": 15.0458308282847,
       "realizedVol20dPct": 51.681791950668234,
       "drawdownFrom60dHighPct": -1.398069212194819,
-      "riskOffProbabilityPct": 77.8955852504243,
-      "crash5d5pctProbabilityPct": 30.985160671941408,
-      "crash5d10pctProbabilityPct": 11.341734897134073,
-      "elsRiskScore": 50.3982053813623,
+      "riskOffProbabilityPct": 78.0178527660626,
+      "crash5d5pctProbabilityPct": 31.24126549219245,
+      "crash5d10pctProbabilityPct": 10.410192853234895,
+      "elsRiskScore": 50.5958546515159,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4579,10 +4593,10 @@
       "kospiReturn20dPct": 15.026323749711912,
       "realizedVol20dPct": 51.673108443497874,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 80.62633243972526,
-      "crash5d5pctProbabilityPct": 37.082363894716046,
-      "crash5d10pctProbabilityPct": 24.040271984734872,
-      "elsRiskScore": 52.8151453990505,
+      "riskOffProbabilityPct": 78.93444373489638,
+      "crash5d5pctProbabilityPct": 32.83889413181189,
+      "crash5d10pctProbabilityPct": 18.60290541849885,
+      "elsRiskScore": 52.208408981957604,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4591,10 +4605,10 @@
       "kospiReturn20dPct": 13.748513437110631,
       "realizedVol20dPct": 51.573629497769105,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 80.4530049289494,
-      "crash5d5pctProbabilityPct": 32.745933110500914,
-      "crash5d10pctProbabilityPct": 25.24302490591806,
-      "elsRiskScore": 51.210059753725545,
+      "riskOffProbabilityPct": 80.64423204172877,
+      "crash5d5pctProbabilityPct": 34.83106277080551,
+      "crash5d10pctProbabilityPct": 19.742143101756763,
+      "elsRiskScore": 51.21834077908746,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4603,10 +4617,10 @@
       "kospiReturn20dPct": 18.594587269204442,
       "realizedVol20dPct": 49.4521122392181,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 82.43707195104847,
-      "crash5d5pctProbabilityPct": 36.8761061711961,
-      "crash5d10pctProbabilityPct": 22.796100735116806,
-      "elsRiskScore": 51.50942300131476,
+      "riskOffProbabilityPct": 82.54446632637111,
+      "crash5d5pctProbabilityPct": 34.93489664461876,
+      "crash5d10pctProbabilityPct": 11.548232841431142,
+      "elsRiskScore": 51.78431790357991,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4615,10 +4629,10 @@
       "kospiReturn20dPct": 19.062047815079232,
       "realizedVol20dPct": 49.33993347089481,
       "drawdownFrom60dHighPct": -0.002779575064748574,
-      "riskOffProbabilityPct": 81.29669067394696,
-      "crash5d5pctProbabilityPct": 32.96251392351467,
-      "crash5d10pctProbabilityPct": 21.237089091442623,
-      "elsRiskScore": 50.94700227829878,
+      "riskOffProbabilityPct": 80.81811043469831,
+      "crash5d5pctProbabilityPct": 36.72194101384683,
+      "crash5d10pctProbabilityPct": 15.826045764068903,
+      "elsRiskScore": 50.81856285821595,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4627,10 +4641,10 @@
       "kospiReturn20dPct": 25.34875788755613,
       "realizedVol20dPct": 47.30058650718811,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 83.51409090948036,
-      "crash5d5pctProbabilityPct": 38.855159614792825,
-      "crash5d10pctProbabilityPct": 18.51015398195058,
-      "elsRiskScore": 51.74732351643048,
+      "riskOffProbabilityPct": 81.6874592480962,
+      "crash5d5pctProbabilityPct": 41.462871186845085,
+      "crash5d10pctProbabilityPct": 20.200533308600825,
+      "elsRiskScore": 51.49364359264812,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4639,10 +4653,10 @@
       "kospiReturn20dPct": 31.44131769474672,
       "realizedVol20dPct": 42.78788585403095,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 87.77942509980312,
-      "crash5d5pctProbabilityPct": 47.589927554064936,
-      "crash5d10pctProbabilityPct": 22.752151455656534,
-      "elsRiskScore": 53.08010611328154,
+      "riskOffProbabilityPct": 85.02479323100675,
+      "crash5d5pctProbabilityPct": 47.47419792248434,
+      "crash5d10pctProbabilityPct": 21.807891532817163,
+      "elsRiskScore": 52.54391209452018,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4651,10 +4665,10 @@
       "kospiReturn20dPct": 22.125686750506503,
       "realizedVol20dPct": 34.62521850273537,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 84.62458684014639,
-      "crash5d5pctProbabilityPct": 39.30629403707232,
-      "crash5d10pctProbabilityPct": 18.387018546070717,
-      "elsRiskScore": 52.75837879654388,
+      "riskOffProbabilityPct": 84.84928585007478,
+      "crash5d5pctProbabilityPct": 40.61396327938709,
+      "crash5d10pctProbabilityPct": 18.891365984778666,
+      "elsRiskScore": 52.65331465016902,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4663,10 +4677,10 @@
       "kospiReturn20dPct": 26.075792168588375,
       "realizedVol20dPct": 29.265176062227656,
       "drawdownFrom60dHighPct": -1.3754502383834688,
-      "riskOffProbabilityPct": 83.08235661975235,
-      "crash5d5pctProbabilityPct": 32.40467562320933,
-      "crash5d10pctProbabilityPct": 11.846223059272424,
-      "elsRiskScore": 51.615830621587946,
+      "riskOffProbabilityPct": 82.99805261106339,
+      "crash5d5pctProbabilityPct": 37.01611029659673,
+      "crash5d10pctProbabilityPct": 14.215198700330106,
+      "elsRiskScore": 51.71173426506665,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4675,10 +4689,10 @@
       "kospiReturn20dPct": 29.005076897327655,
       "realizedVol20dPct": 31.88798196025048,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 90.46834389098211,
-      "crash5d5pctProbabilityPct": 47.84367255883938,
-      "crash5d10pctProbabilityPct": 25.408132473185958,
-      "elsRiskScore": 54.3729868087484,
+      "riskOffProbabilityPct": 88.50575006226676,
+      "crash5d5pctProbabilityPct": 54.22387401997389,
+      "crash5d10pctProbabilityPct": 22.679198906966,
+      "elsRiskScore": 53.98168031237503,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4687,10 +4701,10 @@
       "kospiReturn20dPct": 35.48830988215392,
       "realizedVol20dPct": 36.46386668165252,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 89.37031975360792,
-      "crash5d5pctProbabilityPct": 42.15837248094154,
-      "crash5d10pctProbabilityPct": 25.19320940801818,
-      "elsRiskScore": 54.93683969425709,
+      "riskOffProbabilityPct": 87.35385166176586,
+      "crash5d5pctProbabilityPct": 45.33355209621888,
+      "crash5d10pctProbabilityPct": 22.73450721592552,
+      "elsRiskScore": 54.63660895161186,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4699,10 +4713,10 @@
       "kospiReturn20dPct": 36.312099847491616,
       "realizedVol20dPct": 36.37149735136085,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 92.01296567219067,
-      "crash5d5pctProbabilityPct": 49.091437453180994,
-      "crash5d10pctProbabilityPct": 17.744111665144523,
-      "elsRiskScore": 56.54498186817886,
+      "riskOffProbabilityPct": 87.53679660020268,
+      "crash5d5pctProbabilityPct": 52.72146685853084,
+      "crash5d10pctProbabilityPct": 20.864365323251903,
+      "elsRiskScore": 55.3322497661738,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4711,10 +4725,10 @@
       "kospiReturn20dPct": 27.68334258574945,
       "realizedVol20dPct": 31.266983757747397,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 86.45305172941535,
-      "crash5d5pctProbabilityPct": 41.13462433412736,
-      "crash5d10pctProbabilityPct": 15.616498853617106,
-      "elsRiskScore": 53.785415122647635,
+      "riskOffProbabilityPct": 80.23303593229949,
+      "crash5d5pctProbabilityPct": 48.87503244965612,
+      "crash5d10pctProbabilityPct": 18.590035410960056,
+      "elsRiskScore": 51.91100973180771,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4723,10 +4737,10 @@
       "kospiReturn20dPct": 35.3794818631328,
       "realizedVol20dPct": 31.114675560952794,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 92.62580951175752,
-      "crash5d5pctProbabilityPct": 60.29956899857015,
-      "crash5d10pctProbabilityPct": 23.127332901973077,
-      "elsRiskScore": 57.22590707342523,
+      "riskOffProbabilityPct": 87.90353329653641,
+      "crash5d5pctProbabilityPct": 61.923482870337466,
+      "crash5d10pctProbabilityPct": 24.133768896831963,
+      "elsRiskScore": 55.694523414467156,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4735,10 +4749,10 @@
       "kospiReturn20dPct": 30.454336757770694,
       "realizedVol20dPct": 33.96223214250247,
       "drawdownFrom60dHighPct": -2.2894976375053666,
-      "riskOffProbabilityPct": 94.60169521147029,
-      "crash5d5pctProbabilityPct": 57.87915466073022,
-      "crash5d10pctProbabilityPct": 24.632883562091465,
-      "elsRiskScore": 61.071341423594355,
+      "riskOffProbabilityPct": 92.28463102391393,
+      "crash5d5pctProbabilityPct": 64.50053097409108,
+      "crash5d10pctProbabilityPct": 21.245976263019394,
+      "elsRiskScore": 60.178754761703544,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4747,10 +4761,10 @@
       "kospiReturn20dPct": 35.040853076978706,
       "realizedVol20dPct": 33.2126937128089,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 94.69570375895483,
-      "crash5d5pctProbabilityPct": 73.37854245938094,
-      "crash5d10pctProbabilityPct": 33.907224589850536,
-      "elsRiskScore": 61.28564078298301,
+      "riskOffProbabilityPct": 91.31962452929436,
+      "crash5d5pctProbabilityPct": 74.24264970024042,
+      "crash5d10pctProbabilityPct": 33.32526444977996,
+      "elsRiskScore": 60.504141008817626,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4759,10 +4773,10 @@
       "kospiReturn20dPct": 33.74236521301999,
       "realizedVol20dPct": 32.92526469276571,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 95.32059286512178,
-      "crash5d5pctProbabilityPct": 78.99111413619438,
-      "crash5d10pctProbabilityPct": 30.740919678597216,
-      "elsRiskScore": 61.97096474008138,
+      "riskOffProbabilityPct": 92.24530647793131,
+      "crash5d5pctProbabilityPct": 71.77475652546524,
+      "crash5d10pctProbabilityPct": 30.13811123943967,
+      "elsRiskScore": 61.15269352724933,
       "baselineRiskOffSignal": 0
     },
     {
@@ -4771,10 +4785,10 @@
       "kospiReturn20dPct": 23.01264571797241,
       "realizedVol20dPct": 42.81191759143525,
       "drawdownFrom60dHighPct": -6.117089586927616,
-      "riskOffProbabilityPct": 93.99194055231744,
-      "crash5d5pctProbabilityPct": 55.36795138199113,
-      "crash5d10pctProbabilityPct": 26.828799304412232,
-      "elsRiskScore": 63.71556263810912,
+      "riskOffProbabilityPct": 94.2087308812862,
+      "crash5d5pctProbabilityPct": 54.68226053941729,
+      "crash5d10pctProbabilityPct": 37.11347217138822,
+      "elsRiskScore": 64.03661910545614,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4783,10 +4797,10 @@
       "kospiReturn20dPct": 20.719236112784188,
       "realizedVol20dPct": 42.66177885003151,
       "drawdownFrom60dHighPct": -5.830674028774363,
-      "riskOffProbabilityPct": 93.7550378069002,
-      "crash5d5pctProbabilityPct": 54.281500034159556,
-      "crash5d10pctProbabilityPct": 19.31673076635161,
-      "elsRiskScore": 66.60038332190094,
+      "riskOffProbabilityPct": 93.34240788784106,
+      "crash5d5pctProbabilityPct": 51.910001552136556,
+      "crash5d10pctProbabilityPct": 31.952955088115004,
+      "elsRiskScore": 66.70643382893664,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4795,10 +4809,10 @@
       "kospiReturn20dPct": 17.437886794403035,
       "realizedVol20dPct": 44.99692263229838,
       "drawdownFrom60dHighPct": -8.892539037588598,
-      "riskOffProbabilityPct": 93.65456593291368,
-      "crash5d5pctProbabilityPct": 52.01463580461054,
-      "crash5d10pctProbabilityPct": 24.178787779427186,
-      "elsRiskScore": 68.5326333461651,
+      "riskOffProbabilityPct": 91.22715159410373,
+      "crash5d5pctProbabilityPct": 44.89795410051439,
+      "crash5d10pctProbabilityPct": 30.798933668030156,
+      "elsRiskScore": 67.8322187334125,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4807,10 +4821,10 @@
       "kospiReturn20dPct": 15.916476526308498,
       "realizedVol20dPct": 45.37402410354248,
       "drawdownFrom60dHighPct": -9.678239809757926,
-      "riskOffProbabilityPct": 92.55763505573154,
-      "crash5d5pctProbabilityPct": 45.81657154333649,
-      "crash5d10pctProbabilityPct": 26.09683530277429,
-      "elsRiskScore": 67.20652181132256,
+      "riskOffProbabilityPct": 94.45365152240015,
+      "crash5d5pctProbabilityPct": 42.66120598271284,
+      "crash5d10pctProbabilityPct": 26.668935327307853,
+      "elsRiskScore": 67.69089122266907,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4819,10 +4833,10 @@
       "kospiReturn20dPct": 22.338995095852376,
       "realizedVol20dPct": 51.999546736350965,
       "drawdownFrom60dHighPct": -2.077577771346162,
-      "riskOffProbabilityPct": 94.75055813715318,
-      "crash5d5pctProbabilityPct": 64.3840813098404,
-      "crash5d10pctProbabilityPct": 46.006837597650204,
-      "elsRiskScore": 63.970272285579725,
+      "riskOffProbabilityPct": 96.69070650866139,
+      "crash5d5pctProbabilityPct": 57.86041633339172,
+      "crash5d10pctProbabilityPct": 45.22120026764654,
+      "elsRiskScore": 64.61972164845622,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4831,10 +4845,10 @@
       "kospiReturn20dPct": 22.277899571980363,
       "realizedVol20dPct": 52.00683112233803,
       "drawdownFrom60dHighPct": -1.67514261264613,
-      "riskOffProbabilityPct": 94.74973879445072,
-      "crash5d5pctProbabilityPct": 63.337012854173594,
-      "crash5d10pctProbabilityPct": 64.28704052953667,
-      "elsRiskScore": 60.91919003559938,
+      "riskOffProbabilityPct": 95.70501136771163,
+      "crash5d5pctProbabilityPct": 64.82323259343177,
+      "crash5d10pctProbabilityPct": 54.1677553536857,
+      "elsRiskScore": 61.18050865644349,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4843,10 +4857,10 @@
       "kospiReturn20dPct": 24.270322940296275,
       "realizedVol20dPct": 52.27813817869153,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 93.83214355439755,
-      "crash5d5pctProbabilityPct": 64.55381307801645,
-      "crash5d10pctProbabilityPct": 40.87886996477456,
-      "elsRiskScore": 59.43945104356433,
+      "riskOffProbabilityPct": 95.30125154519423,
+      "crash5d5pctProbabilityPct": 62.32201859157461,
+      "crash5d10pctProbabilityPct": 41.275557175114756,
+      "elsRiskScore": 59.66753275155348,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4855,10 +4869,10 @@
       "kospiReturn20dPct": 27.071806140869704,
       "realizedVol20dPct": 52.2609970785208,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 94.40956396105216,
-      "crash5d5pctProbabilityPct": 59.98240919968714,
-      "crash5d10pctProbabilityPct": 37.025958266280746,
-      "elsRiskScore": 59.15842725307387,
+      "riskOffProbabilityPct": 94.55018562105752,
+      "crash5d5pctProbabilityPct": 67.2001041404149,
+      "crash5d10pctProbabilityPct": 32.06672964877559,
+      "elsRiskScore": 59.33027421000079,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4867,10 +4881,10 @@
       "kospiReturn20dPct": 23.737760826481512,
       "realizedVol20dPct": 52.483861935218115,
       "drawdownFrom60dHighPct": -0.5275438404608312,
-      "riskOffProbabilityPct": 95.60410123063046,
-      "crash5d5pctProbabilityPct": 62.934606825709,
-      "crash5d10pctProbabilityPct": 50.51878656979725,
-      "elsRiskScore": 59.76004611658244,
+      "riskOffProbabilityPct": 94.50157619965121,
+      "crash5d5pctProbabilityPct": 67.48399975185589,
+      "crash5d10pctProbabilityPct": 49.139763867941554,
+      "elsRiskScore": 59.27734951365946,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4879,10 +4893,10 @@
       "kospiReturn20dPct": 27.633255132494682,
       "realizedVol20dPct": 53.106412770175325,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 92.4224718458146,
-      "crash5d5pctProbabilityPct": 80.68934822752865,
-      "crash5d10pctProbabilityPct": 77.25077496101181,
-      "elsRiskScore": 58.90641187132985,
+      "riskOffProbabilityPct": 94.15952241958928,
+      "crash5d5pctProbabilityPct": 80.17782739716324,
+      "crash5d10pctProbabilityPct": 78.50509074917433,
+      "elsRiskScore": 59.329440924254044,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4891,10 +4905,10 @@
       "kospiReturn20dPct": 31.348249114468896,
       "realizedVol20dPct": 53.74118532963753,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 92.74598926219382,
-      "crash5d5pctProbabilityPct": 82.22011478104487,
-      "crash5d10pctProbabilityPct": 90.42934604579202,
-      "elsRiskScore": 60.49886180575996,
+      "riskOffProbabilityPct": 93.89185402172025,
+      "crash5d5pctProbabilityPct": 84.56819905070017,
+      "crash5d10pctProbabilityPct": 84.54797199867255,
+      "elsRiskScore": 60.743588314215536,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4903,10 +4917,10 @@
       "kospiReturn20dPct": 33.37874514879062,
       "realizedVol20dPct": 52.97099443428506,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 96.37565829992333,
-      "crash5d5pctProbabilityPct": 84.85126694256651,
-      "crash5d10pctProbabilityPct": 84.12792997825098,
-      "elsRiskScore": 62.84585217422824,
+      "riskOffProbabilityPct": 94.9374074003471,
+      "crash5d5pctProbabilityPct": 81.74582327121782,
+      "crash5d10pctProbabilityPct": 83.63116057450777,
+      "elsRiskScore": 62.28529414376565,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4915,10 +4929,10 @@
       "kospiReturn20dPct": 24.541191496600124,
       "realizedVol20dPct": 52.45277740654058,
       "drawdownFrom60dHighPct": -1.8415063813058907,
-      "riskOffProbabilityPct": 94.36007460263941,
-      "crash5d5pctProbabilityPct": 85.61759638144366,
-      "crash5d10pctProbabilityPct": 89.41459945767349,
-      "elsRiskScore": 64.97633174245932,
+      "riskOffProbabilityPct": 96.4371798654468,
+      "crash5d5pctProbabilityPct": 83.84809282630079,
+      "crash5d10pctProbabilityPct": 86.94677303534867,
+      "elsRiskScore": 65.65535963710589,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4927,10 +4941,10 @@
       "kospiReturn20dPct": 10.50881839947133,
       "realizedVol20dPct": 54.01111297288228,
       "drawdownFrom60dHighPct": -7.281721617589742,
-      "riskOffProbabilityPct": 94.12198020680353,
-      "crash5d5pctProbabilityPct": 78.95021621556857,
-      "crash5d10pctProbabilityPct": 49.137277225347944,
-      "elsRiskScore": 69.70060187714007,
+      "riskOffProbabilityPct": 93.05928592537234,
+      "crash5d5pctProbabilityPct": 83.29684838431103,
+      "crash5d10pctProbabilityPct": 49.30051811933883,
+      "elsRiskScore": 69.24392812397711,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4939,10 +4953,10 @@
       "kospiReturn20dPct": -0.07529989786450031,
       "realizedVol20dPct": 62.840913101574344,
       "drawdownFrom60dHighPct": -14.964284456381815,
-      "riskOffProbabilityPct": 92.62285659444657,
-      "crash5d5pctProbabilityPct": 58.569203958023564,
-      "crash5d10pctProbabilityPct": 47.33586054746393,
-      "elsRiskScore": 72.9806831273316,
+      "riskOffProbabilityPct": 90.57600491406005,
+      "crash5d5pctProbabilityPct": 58.98876451958947,
+      "crash5d10pctProbabilityPct": 43.4532496711317,
+      "elsRiskScore": 72.10308604968307,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4951,10 +4965,10 @@
       "kospiReturn20dPct": 7.9878634302480656,
       "realizedVol20dPct": 68.7777059624429,
       "drawdownFrom60dHighPct": -8.005008242922496,
-      "riskOffProbabilityPct": 95.73134906723858,
-      "crash5d5pctProbabilityPct": 74.38314718605297,
-      "crash5d10pctProbabilityPct": 59.313121304048686,
-      "elsRiskScore": 72.36926370590916,
+      "riskOffProbabilityPct": 94.8380633863053,
+      "crash5d5pctProbabilityPct": 69.11527430046706,
+      "crash5d10pctProbabilityPct": 58.03889158868334,
+      "elsRiskScore": 72.2845070518127,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4963,10 +4977,10 @@
       "kospiReturn20dPct": -1.1687189347296956,
       "realizedVol20dPct": 69.389253503567,
       "drawdownFrom60dHighPct": -12.164644849906093,
-      "riskOffProbabilityPct": 92.54595492814035,
-      "crash5d5pctProbabilityPct": 66.88070390084395,
-      "crash5d10pctProbabilityPct": 49.78346065944203,
-      "elsRiskScore": 73.77037322609125,
+      "riskOffProbabilityPct": 92.27091672289332,
+      "crash5d5pctProbabilityPct": 67.43253679348058,
+      "crash5d10pctProbabilityPct": 52.0333511443986,
+      "elsRiskScore": 73.81866388015445,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4975,10 +4989,10 @@
       "kospiReturn20dPct": 1.580500186441447,
       "realizedVol20dPct": 68.88708876490506,
       "drawdownFrom60dHighPct": -11.788231310834874,
-      "riskOffProbabilityPct": 93.54594141018595,
-      "crash5d5pctProbabilityPct": 57.74437128499124,
-      "crash5d10pctProbabilityPct": 50.010876763515235,
-      "elsRiskScore": 69.2966199021355,
+      "riskOffProbabilityPct": 94.35849351232669,
+      "crash5d5pctProbabilityPct": 63.385246465947056,
+      "crash5d10pctProbabilityPct": 45.38446935355304,
+      "elsRiskScore": 69.47751347142012,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4987,10 +5001,10 @@
       "kospiReturn20dPct": 3.564630845702643,
       "realizedVol20dPct": 70.15458258763823,
       "drawdownFrom60dHighPct": -7.701764133118372,
-      "riskOffProbabilityPct": 91.35892060432376,
-      "crash5d5pctProbabilityPct": 72.96170239819108,
-      "crash5d10pctProbabilityPct": 62.6746677336569,
-      "elsRiskScore": 63.45259058031339,
+      "riskOffProbabilityPct": 92.72551794647539,
+      "crash5d5pctProbabilityPct": 69.65533473077447,
+      "crash5d10pctProbabilityPct": 50.63684440025386,
+      "elsRiskScore": 63.70868652717261,
       "baselineRiskOffSignal": 1
     },
     {
@@ -4999,10 +5013,10 @@
       "kospiReturn20dPct": 7.073562190139326,
       "realizedVol20dPct": 72.10796315726694,
       "drawdownFrom60dHighPct": -2.9030311913096574,
-      "riskOffProbabilityPct": 91.38615298002301,
-      "crash5d5pctProbabilityPct": 76.46140398876986,
-      "crash5d10pctProbabilityPct": 67.57726154240402,
-      "elsRiskScore": 60.159500100653865,
+      "riskOffProbabilityPct": 92.08197899919439,
+      "crash5d5pctProbabilityPct": 74.3959568385744,
+      "crash5d10pctProbabilityPct": 53.76560959210372,
+      "elsRiskScore": 60.25908513964243,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5011,10 +5025,10 @@
       "kospiReturn20dPct": 16.460568143298303,
       "realizedVol20dPct": 67.86834310865814,
       "drawdownFrom60dHighPct": -0.8508786580453953,
-      "riskOffProbabilityPct": 94.35529443238218,
-      "crash5d5pctProbabilityPct": 87.54845733350184,
-      "crash5d10pctProbabilityPct": 74.04915552047925,
-      "elsRiskScore": 60.07263475806203,
+      "riskOffProbabilityPct": 93.3875765412223,
+      "crash5d5pctProbabilityPct": 88.41934804999329,
+      "crash5d10pctProbabilityPct": 63.46014594701782,
+      "elsRiskScore": 59.989071555110336,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5023,10 +5037,10 @@
       "kospiReturn20dPct": 17.937637372871883,
       "realizedVol20dPct": 67.90314954287217,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 93.3731642284438,
-      "crash5d5pctProbabilityPct": 84.68770182535981,
-      "crash5d10pctProbabilityPct": 46.52141987183587,
-      "elsRiskScore": 60.31182076987722,
+      "riskOffProbabilityPct": 92.23575722890132,
+      "crash5d5pctProbabilityPct": 88.71602556038695,
+      "crash5d10pctProbabilityPct": 37.80935521448822,
+      "elsRiskScore": 59.95250942192076,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5035,10 +5049,10 @@
       "kospiReturn20dPct": 24.646091813973705,
       "realizedVol20dPct": 66.25958157768062,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 91.26224142177797,
-      "crash5d5pctProbabilityPct": 82.05400289091396,
-      "crash5d10pctProbabilityPct": 46.511500819831426,
-      "elsRiskScore": 61.226983017773556,
+      "riskOffProbabilityPct": 91.38970285637734,
+      "crash5d5pctProbabilityPct": 82.3308055733273,
+      "crash5d10pctProbabilityPct": 36.95610069166616,
+      "elsRiskScore": 61.258694349605584,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5047,10 +5061,10 @@
       "kospiReturn20dPct": 25.571962629786583,
       "realizedVol20dPct": 66.01973753957644,
       "drawdownFrom60dHighPct": -0.1259951631979339,
-      "riskOffProbabilityPct": 94.44984497926885,
-      "crash5d5pctProbabilityPct": 88.14041219062236,
-      "crash5d10pctProbabilityPct": 52.56736431613488,
-      "elsRiskScore": 62.65069373630527,
+      "riskOffProbabilityPct": 93.158619830602,
+      "crash5d5pctProbabilityPct": 90.78787156586291,
+      "crash5d10pctProbabilityPct": 45.578396703670315,
+      "elsRiskScore": 62.41349975483014,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5059,10 +5073,10 @@
       "kospiReturn20dPct": 16.620114412347608,
       "realizedVol20dPct": 60.71290334922196,
       "drawdownFrom60dHighPct": 0.0,
-      "riskOffProbabilityPct": 91.10191696490688,
-      "crash5d5pctProbabilityPct": 76.17951549802441,
-      "crash5d10pctProbabilityPct": 43.11096833191428,
-      "elsRiskScore": 61.571835960900806,
+      "riskOffProbabilityPct": 87.13570374395833,
+      "crash5d5pctProbabilityPct": 77.320119765631,
+      "crash5d10pctProbabilityPct": 33.69494175322715,
+      "elsRiskScore": 60.71685401637787,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5071,10 +5085,10 @@
       "kospiReturn20dPct": 4.53801172571362,
       "realizedVol20dPct": 72.78266334734924,
       "drawdownFrom60dHighPct": -9.991826255821723,
-      "riskOffProbabilityPct": 92.55591959445336,
-      "crash5d5pctProbabilityPct": 76.6411012197206,
-      "crash5d10pctProbabilityPct": 53.01353275705105,
-      "elsRiskScore": 72.1474572156629,
+      "riskOffProbabilityPct": 94.57134834378526,
+      "crash5d5pctProbabilityPct": 78.18961730066498,
+      "crash5d10pctProbabilityPct": 42.21340770479062,
+      "elsRiskScore": 72.66720529283874,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5083,10 +5097,10 @@
       "kospiReturn20dPct": 5.262621605937734,
       "realizedVol20dPct": 73.11175687755572,
       "drawdownFrom60dHighPct": -7.060469249716106,
-      "riskOffProbabilityPct": 92.29859257488071,
-      "crash5d5pctProbabilityPct": 83.13037171699943,
-      "crash5d10pctProbabilityPct": 54.8430454749354,
-      "elsRiskScore": 71.19708034182706,
+      "riskOffProbabilityPct": 93.62534878691646,
+      "crash5d5pctProbabilityPct": 76.66063841078274,
+      "crash5d10pctProbabilityPct": 52.996246531225864,
+      "elsRiskScore": 71.7349202510699,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5095,10 +5109,10 @@
       "kospiReturn20dPct": 8.526255666144088,
       "realizedVol20dPct": 74.98244504353403,
       "drawdownFrom60dHighPct": -2.0214931071747877,
-      "riskOffProbabilityPct": 91.29280574743413,
-      "crash5d5pctProbabilityPct": 84.80202731032402,
-      "crash5d10pctProbabilityPct": 76.01619913058941,
-      "elsRiskScore": 66.18574749245283,
+      "riskOffProbabilityPct": 93.22063228715983,
+      "crash5d5pctProbabilityPct": 86.98195114897182,
+      "crash5d10pctProbabilityPct": 70.53678946057366,
+      "elsRiskScore": 66.68332818177862,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5107,10 +5121,10 @@
       "kospiReturn20dPct": 2.7600732533605843,
       "realizedVol20dPct": 78.31843479369547,
       "drawdownFrom60dHighPct": -7.716672792403356,
-      "riskOffProbabilityPct": 90.46235805434085,
-      "crash5d5pctProbabilityPct": 83.92488562184421,
-      "crash5d10pctProbabilityPct": 61.15133250509162,
-      "elsRiskScore": 71.28226995659011,
+      "riskOffProbabilityPct": 92.19361037295958,
+      "crash5d5pctProbabilityPct": 82.16909268818236,
+      "crash5d10pctProbabilityPct": 63.30953602651388,
+      "elsRiskScore": 71.6931327937367,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5119,10 +5133,10 @@
       "kospiReturn20dPct": -0.9615214454675725,
       "realizedVol20dPct": 77.31027602276129,
       "drawdownFrom60dHighPct": -7.898360314003428,
-      "riskOffProbabilityPct": 87.18749224099803,
-      "crash5d5pctProbabilityPct": 81.4995507472138,
-      "crash5d10pctProbabilityPct": 56.36027349527908,
-      "elsRiskScore": 69.74368845482883,
+      "riskOffProbabilityPct": 93.02764671750566,
+      "crash5d5pctProbabilityPct": 80.92397557353526,
+      "crash5d10pctProbabilityPct": 55.803174860531,
+      "elsRiskScore": 71.0343516536501,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5131,10 +5145,10 @@
       "kospiReturn20dPct": -3.5490044809168397,
       "realizedVol20dPct": 76.20868060289177,
       "drawdownFrom60dHighPct": -7.000565030637828,
-      "riskOffProbabilityPct": 85.30714875881327,
-      "crash5d5pctProbabilityPct": 84.77223705471538,
-      "crash5d10pctProbabilityPct": 67.23891094676799,
-      "elsRiskScore": 65.10311810749309,
+      "riskOffProbabilityPct": 92.5166341116907,
+      "crash5d5pctProbabilityPct": 86.11268628471072,
+      "crash5d10pctProbabilityPct": 58.83978580680649,
+      "elsRiskScore": 66.96206988114257,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5143,10 +5157,10 @@
       "kospiReturn20dPct": -5.659041821327982,
       "realizedVol20dPct": 76.48571447969235,
       "drawdownFrom60dHighPct": -8.899397117795171,
-      "riskOffProbabilityPct": 88.26831646272007,
-      "crash5d5pctProbabilityPct": 87.47261151650441,
-      "crash5d10pctProbabilityPct": 80.44329432213436,
-      "elsRiskScore": 71.97449660864496,
+      "riskOffProbabilityPct": 91.01871461210052,
+      "crash5d5pctProbabilityPct": 83.90594566884457,
+      "crash5d10pctProbabilityPct": 76.46507691355573,
+      "elsRiskScore": 73.03897217137225,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5155,10 +5169,10 @@
       "kospiReturn20dPct": -11.474394663524478,
       "realizedVol20dPct": 81.39187745794867,
       "drawdownFrom60dHighPct": -16.08921998343308,
-      "riskOffProbabilityPct": 85.02454139092293,
-      "crash5d5pctProbabilityPct": 82.76570505646762,
-      "crash5d10pctProbabilityPct": 62.20636980982792,
-      "elsRiskScore": 74.16474154794508,
+      "riskOffProbabilityPct": 89.03507569455866,
+      "crash5d5pctProbabilityPct": 82.81829553079285,
+      "crash5d10pctProbabilityPct": 52.721227884133604,
+      "elsRiskScore": 75.30222474050302,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5167,10 +5181,10 @@
       "kospiReturn20dPct": -0.885352652197946,
       "realizedVol20dPct": 81.89555857480416,
       "drawdownFrom60dHighPct": -11.259030890170107,
-      "riskOffProbabilityPct": 89.74667680330184,
-      "crash5d5pctProbabilityPct": 79.69348171971174,
-      "crash5d10pctProbabilityPct": 83.37489870559303,
-      "elsRiskScore": 68.1793144143469,
+      "riskOffProbabilityPct": 89.20855268184036,
+      "crash5d5pctProbabilityPct": 83.38688951704063,
+      "crash5d10pctProbabilityPct": 79.595158750857,
+      "elsRiskScore": 67.90965359117465,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5179,10 +5193,10 @@
       "kospiReturn20dPct": 7.574678565177484,
       "realizedVol20dPct": 75.38296208928942,
       "drawdownFrom60dHighPct": -11.665084946596371,
-      "riskOffProbabilityPct": 90.36270755850389,
-      "crash5d5pctProbabilityPct": 81.07574388891719,
-      "crash5d10pctProbabilityPct": 76.92977133979767,
-      "elsRiskScore": 67.43892417293262,
+      "riskOffProbabilityPct": 90.82668313392655,
+      "crash5d5pctProbabilityPct": 80.83909881524023,
+      "crash5d10pctProbabilityPct": 80.9501579014904,
+      "elsRiskScore": 67.95759785949784,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5191,10 +5205,10 @@
       "kospiReturn20dPct": -5.4418156017157155,
       "realizedVol20dPct": 72.1951884270352,
       "drawdownFrom60dHighPct": -15.999034510754772,
-      "riskOffProbabilityPct": 91.93395538591629,
-      "crash5d5pctProbabilityPct": 82.33520122340482,
-      "crash5d10pctProbabilityPct": 72.03541296083418,
-      "elsRiskScore": 71.82750635673898,
+      "riskOffProbabilityPct": 89.75850101851636,
+      "crash5d5pctProbabilityPct": 80.30691588478615,
+      "crash5d10pctProbabilityPct": 73.26633401473626,
+      "elsRiskScore": 71.13316390795764,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5203,10 +5217,10 @@
       "kospiReturn20dPct": -6.261043459814086,
       "realizedVol20dPct": 72.95222793666511,
       "drawdownFrom60dHighPct": -20.492070371000203,
-      "riskOffProbabilityPct": 93.82859766836879,
-      "crash5d5pctProbabilityPct": 83.88991331660348,
-      "crash5d10pctProbabilityPct": 61.018108984337005,
-      "elsRiskScore": 72.20652571455255,
+      "riskOffProbabilityPct": 91.79861369149201,
+      "crash5d5pctProbabilityPct": 84.45005914885093,
+      "crash5d10pctProbabilityPct": 59.01003869869168,
+      "elsRiskScore": 71.73948615577315,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5215,10 +5229,10 @@
       "kospiReturn20dPct": -6.0798948988594725,
       "realizedVol20dPct": 72.98179749488247,
       "drawdownFrom60dHighPct": -19.99703770345217,
-      "riskOffProbabilityPct": 92.32565117651929,
-      "crash5d5pctProbabilityPct": 84.41662348089183,
-      "crash5d10pctProbabilityPct": 59.7759071875097,
-      "elsRiskScore": 71.65384530902486,
+      "riskOffProbabilityPct": 89.91178914843513,
+      "crash5d5pctProbabilityPct": 79.84912567075446,
+      "crash5d10pctProbabilityPct": 69.41218339861759,
+      "elsRiskScore": 70.88970867930358,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5227,10 +5241,10 @@
       "kospiReturn20dPct": -7.972800303313054,
       "realizedVol20dPct": 71.53363913170435,
       "drawdownFrom60dHighPct": -17.977958319390417,
-      "riskOffProbabilityPct": 92.71459152216265,
-      "crash5d5pctProbabilityPct": 80.89664304378893,
-      "crash5d10pctProbabilityPct": 81.8780443574206,
-      "elsRiskScore": 73.30175961456523,
+      "riskOffProbabilityPct": 90.423330651809,
+      "crash5d5pctProbabilityPct": 83.70323601301021,
+      "crash5d10pctProbabilityPct": 80.17804110889529,
+      "elsRiskScore": 72.82499553183574,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5239,10 +5253,10 @@
       "kospiReturn20dPct": -20.34933383883416,
       "realizedVol20dPct": 75.12989680710162,
       "drawdownFrom60dHighPct": -25.317980591471866,
-      "riskOffProbabilityPct": 92.00780366839987,
-      "crash5d5pctProbabilityPct": 74.12877892196634,
-      "crash5d10pctProbabilityPct": 68.66175188003459,
-      "elsRiskScore": 75.7867303838041,
+      "riskOffProbabilityPct": 94.37361227388047,
+      "crash5d5pctProbabilityPct": 77.86436436825363,
+      "crash5d10pctProbabilityPct": 68.79942743245356,
+      "elsRiskScore": 76.68578909971826,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5251,10 +5265,10 @@
       "kospiReturn20dPct": -21.42609951183737,
       "realizedVol20dPct": 74.50677231792294,
       "drawdownFrom60dHighPct": -24.770504303558592,
-      "riskOffProbabilityPct": 92.7352062838634,
-      "crash5d5pctProbabilityPct": 71.62979795952702,
-      "crash5d10pctProbabilityPct": 72.86998023294802,
-      "elsRiskScore": 73.77198823991623,
+      "riskOffProbabilityPct": 93.63032855118615,
+      "crash5d5pctProbabilityPct": 72.98612932165506,
+      "crash5d10pctProbabilityPct": 69.8372288157737,
+      "elsRiskScore": 74.23128632776668,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5263,10 +5277,10 @@
       "kospiReturn20dPct": -17.82250931833975,
       "realizedVol20dPct": 78.32098912182204,
       "drawdownFrom60dHighPct": -20.079323718669595,
-      "riskOffProbabilityPct": 89.19930261165995,
-      "crash5d5pctProbabilityPct": 78.05456572046052,
-      "crash5d10pctProbabilityPct": 86.61536472219701,
-      "elsRiskScore": 67.77239844163157,
+      "riskOffProbabilityPct": 89.14923499947257,
+      "crash5d5pctProbabilityPct": 82.8626470630575,
+      "crash5d10pctProbabilityPct": 79.60193361530517,
+      "elsRiskScore": 68.00686964699474,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5275,10 +5289,10 @@
       "kospiReturn20dPct": -24.749333615774326,
       "realizedVol20dPct": 79.76088365145871,
       "drawdownFrom60dHighPct": -25.168000614402242,
-      "riskOffProbabilityPct": 92.56945388186388,
-      "crash5d5pctProbabilityPct": 72.47643408611653,
-      "crash5d10pctProbabilityPct": 72.61524318660891,
-      "elsRiskScore": 74.99151071581477,
+      "riskOffProbabilityPct": 94.3591705194162,
+      "crash5d5pctProbabilityPct": 73.44992939780359,
+      "crash5d10pctProbabilityPct": 76.24980488547195,
+      "elsRiskScore": 75.6751208201521,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5287,10 +5301,10 @@
       "kospiReturn20dPct": -28.016265263874185,
       "realizedVol20dPct": 80.35840025783278,
       "drawdownFrom60dHighPct": -28.50694768255151,
-      "riskOffProbabilityPct": 93.79316095262634,
-      "crash5d5pctProbabilityPct": 72.0541987074975,
-      "crash5d10pctProbabilityPct": 67.99023267375716,
-      "elsRiskScore": 75.27002907409924,
+      "riskOffProbabilityPct": 92.67515023740941,
+      "crash5d5pctProbabilityPct": 72.4310380480866,
+      "crash5d10pctProbabilityPct": 69.81203106986038,
+      "elsRiskScore": 75.01547552765936,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5299,10 +5313,10 @@
       "kospiReturn20dPct": -25.965077815141726,
       "realizedVol20dPct": 82.03913549807802,
       "drawdownFrom60dHighPct": -25.965077815141726,
-      "riskOffProbabilityPct": 92.0099832489175,
-      "crash5d5pctProbabilityPct": 80.19987051137866,
-      "crash5d10pctProbabilityPct": 87.3768692886533,
-      "elsRiskScore": 70.13720369233342,
+      "riskOffProbabilityPct": 93.12863494704644,
+      "crash5d5pctProbabilityPct": 79.68614367601516,
+      "crash5d10pctProbabilityPct": 84.54544704921672,
+      "elsRiskScore": 70.7600848908595,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5311,10 +5325,10 @@
       "kospiReturn20dPct": -17.140022233490658,
       "realizedVol20dPct": 75.05147989759283,
       "drawdownFrom60dHighPct": -25.419247247532784,
-      "riskOffProbabilityPct": 90.82317210728684,
-      "crash5d5pctProbabilityPct": 83.78720257529166,
-      "crash5d10pctProbabilityPct": 86.52492846428326,
-      "elsRiskScore": 68.96871226308792,
+      "riskOffProbabilityPct": 93.84345561161184,
+      "crash5d5pctProbabilityPct": 80.81243008989188,
+      "crash5d10pctProbabilityPct": 91.12661800727773,
+      "elsRiskScore": 70.10637403989631,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5323,10 +5337,10 @@
       "kospiReturn20dPct": -16.221541207552338,
       "realizedVol20dPct": 75.95553262948394,
       "drawdownFrom60dHighPct": -22.136693528479178,
-      "riskOffProbabilityPct": 90.26273938243821,
-      "crash5d5pctProbabilityPct": 85.22387579016937,
-      "crash5d10pctProbabilityPct": 78.30282350292464,
-      "elsRiskScore": 72.17847829349296,
+      "riskOffProbabilityPct": 91.02098904746883,
+      "crash5d5pctProbabilityPct": 81.25629067668478,
+      "crash5d10pctProbabilityPct": 78.13900054062921,
+      "elsRiskScore": 72.35825306186331,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5335,10 +5349,10 @@
       "kospiReturn20dPct": -25.079560597068408,
       "realizedVol20dPct": 74.2648281324022,
       "drawdownFrom60dHighPct": -26.594072115463728,
-      "riskOffProbabilityPct": 90.78020301308767,
-      "crash5d5pctProbabilityPct": 82.18867512087388,
-      "crash5d10pctProbabilityPct": 88.94286785183574,
-      "elsRiskScore": 71.28194865841168,
+      "riskOffProbabilityPct": 89.09182087738485,
+      "crash5d5pctProbabilityPct": 81.31520738202211,
+      "crash5d10pctProbabilityPct": 87.81407284941822,
+      "elsRiskScore": 70.82410501286414,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5347,10 +5361,10 @@
       "kospiReturn20dPct": -19.681591590270596,
       "realizedVol20dPct": 72.70770440532316,
       "drawdownFrom60dHighPct": -25.8795003593156,
-      "riskOffProbabilityPct": 91.5088675859235,
-      "crash5d5pctProbabilityPct": 85.42447522368877,
-      "crash5d10pctProbabilityPct": 87.97762919501301,
-      "elsRiskScore": 68.88808443915616,
+      "riskOffProbabilityPct": 92.90975171500217,
+      "crash5d5pctProbabilityPct": 82.07422491787358,
+      "crash5d10pctProbabilityPct": 86.81106222757413,
+      "elsRiskScore": 69.33069955734581,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5359,10 +5373,10 @@
       "kospiReturn20dPct": -28.24406020501152,
       "realizedVol20dPct": 81.35609521530796,
       "drawdownFrom60dHighPct": -33.911602876719094,
-      "riskOffProbabilityPct": 91.3049888540656,
-      "crash5d5pctProbabilityPct": 73.7209579833552,
-      "crash5d10pctProbabilityPct": 62.436700448091244,
-      "elsRiskScore": 73.76527277639734,
+      "riskOffProbabilityPct": 91.15173220174461,
+      "crash5d5pctProbabilityPct": 76.08724738420221,
+      "crash5d10pctProbabilityPct": 65.20493477982544,
+      "elsRiskScore": 73.59282975954936,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5371,10 +5385,10 @@
       "kospiReturn20dPct": -33.18877647325304,
       "realizedVol20dPct": 82.23817975608712,
       "drawdownFrom60dHighPct": -37.86593962400776,
-      "riskOffProbabilityPct": 93.18266349911055,
-      "crash5d5pctProbabilityPct": 62.64022947281631,
-      "crash5d10pctProbabilityPct": 49.66666922466765,
-      "elsRiskScore": 75.40580864552878,
+      "riskOffProbabilityPct": 91.96093163122588,
+      "crash5d5pctProbabilityPct": 65.8751011792408,
+      "crash5d10pctProbabilityPct": 52.70401934605131,
+      "elsRiskScore": 75.11505585564053,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5383,10 +5397,10 @@
       "kospiReturn20dPct": -32.635387148171645,
       "realizedVol20dPct": 82.28411847566505,
       "drawdownFrom60dHighPct": -38.630431562721135,
-      "riskOffProbabilityPct": 92.18828815510724,
-      "crash5d5pctProbabilityPct": 62.53591222043055,
-      "crash5d10pctProbabilityPct": 43.022238207821566,
-      "elsRiskScore": 73.63408114737695,
+      "riskOffProbabilityPct": 92.93950132249614,
+      "crash5d5pctProbabilityPct": 53.59558472541131,
+      "crash5d10pctProbabilityPct": 48.77908240750571,
+      "elsRiskScore": 74.0663237123425,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5395,10 +5409,10 @@
       "kospiReturn20dPct": -13.763436361235293,
       "realizedVol20dPct": 101.805724404743,
       "drawdownFrom60dHighPct": -27.638226791229403,
-      "riskOffProbabilityPct": 88.76607173370701,
-      "crash5d5pctProbabilityPct": 74.27210460589677,
-      "crash5d10pctProbabilityPct": 62.53239441271512,
-      "elsRiskScore": 69.05758387066346,
+      "riskOffProbabilityPct": 90.3893530275048,
+      "crash5d5pctProbabilityPct": 78.90554221344655,
+      "crash5d10pctProbabilityPct": 53.231757770821055,
+      "elsRiskScore": 69.2417775139667,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5407,10 +5421,10 @@
       "kospiReturn20dPct": -22.6361651463712,
       "realizedVol20dPct": 100.12294016450474,
       "drawdownFrom60dHighPct": -31.346583210361455,
-      "riskOffProbabilityPct": 87.68562812395724,
-      "crash5d5pctProbabilityPct": 64.15989151450849,
-      "crash5d10pctProbabilityPct": 47.9826135309725,
-      "elsRiskScore": 69.72970134717747,
+      "riskOffProbabilityPct": 89.48113721278054,
+      "crash5d5pctProbabilityPct": 61.59670885815146,
+      "crash5d10pctProbabilityPct": 48.93770365639137,
+      "elsRiskScore": 69.9313023495783,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5419,10 +5433,10 @@
       "kospiReturn20dPct": -21.01988118733178,
       "realizedVol20dPct": 100.61660307444053,
       "drawdownFrom60dHighPct": -30.23297913775227,
-      "riskOffProbabilityPct": 86.82311668929037,
-      "crash5d5pctProbabilityPct": 63.0241919655292,
-      "crash5d10pctProbabilityPct": 33.15441681493554,
-      "elsRiskScore": 63.212601100024926,
+      "riskOffProbabilityPct": 89.16165174218528,
+      "crash5d5pctProbabilityPct": 59.522016858575235,
+      "crash5d10pctProbabilityPct": 31.999204734807517,
+      "elsRiskScore": 63.89216279180535,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5431,10 +5445,10 @@
       "kospiReturn20dPct": -13.819320273081948,
       "realizedVol20dPct": 100.9536248559814,
       "drawdownFrom60dHighPct": -27.607396964194606,
-      "riskOffProbabilityPct": 87.56104030924068,
-      "crash5d5pctProbabilityPct": 70.53960627072131,
-      "crash5d10pctProbabilityPct": 25.349447046348615,
-      "elsRiskScore": 63.008039273452,
+      "riskOffProbabilityPct": 86.28180154207934,
+      "crash5d5pctProbabilityPct": 72.18871958591895,
+      "crash5d10pctProbabilityPct": 25.691944006297255,
+      "elsRiskScore": 62.65976558396394,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5443,10 +5457,10 @@
       "kospiReturn20dPct": -13.114910187821094,
       "realizedVol20dPct": 100.48551328459932,
       "drawdownFrom60dHighPct": -30.919463934039527,
-      "riskOffProbabilityPct": 87.57512830736708,
-      "crash5d5pctProbabilityPct": 63.28278961152228,
-      "crash5d10pctProbabilityPct": 31.672224902108958,
-      "elsRiskScore": 63.24450977051463,
+      "riskOffProbabilityPct": 88.19936002424143,
+      "crash5d5pctProbabilityPct": 64.2485916445889,
+      "crash5d10pctProbabilityPct": 30.798570059322888,
+      "elsRiskScore": 63.51528295924177,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5455,10 +5469,10 @@
       "kospiReturn20dPct": -14.168304326301328,
       "realizedVol20dPct": 100.36562301540579,
       "drawdownFrom60dHighPct": -31.332100871683178,
-      "riskOffProbabilityPct": 88.10425710781963,
-      "crash5d5pctProbabilityPct": 52.56304241242993,
-      "crash5d10pctProbabilityPct": 22.443983167964028,
-      "elsRiskScore": 67.78677897109023,
+      "riskOffProbabilityPct": 89.34277309871904,
+      "crash5d5pctProbabilityPct": 58.457218889669186,
+      "crash5d10pctProbabilityPct": 22.946289018655186,
+      "elsRiskScore": 68.43362067062752,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5467,10 +5481,10 @@
       "kospiReturn20dPct": -15.734208674761962,
       "realizedVol20dPct": 99.78441947932228,
       "drawdownFrom60dHighPct": -30.88347751671777,
-      "riskOffProbabilityPct": 90.79735103166678,
-      "crash5d5pctProbabilityPct": 65.26388655603854,
-      "crash5d10pctProbabilityPct": 37.07033375942194,
-      "elsRiskScore": 64.33087317726557,
+      "riskOffProbabilityPct": 92.33274856081792,
+      "crash5d5pctProbabilityPct": 67.38525791705034,
+      "crash5d10pctProbabilityPct": 32.19665192661664,
+      "elsRiskScore": 64.87506345330455,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5479,10 +5493,10 @@
       "kospiReturn20dPct": -6.778386144708415,
       "realizedVol20dPct": 94.65685609965277,
       "drawdownFrom60dHighPct": -30.380216247647983,
-      "riskOffProbabilityPct": 93.99829293149668,
-      "crash5d5pctProbabilityPct": 63.642261335460724,
-      "crash5d10pctProbabilityPct": 30.690877327894917,
-      "elsRiskScore": 63.95253602926632,
+      "riskOffProbabilityPct": 92.49989290633158,
+      "crash5d5pctProbabilityPct": 60.347527539784174,
+      "crash5d10pctProbabilityPct": 28.009688455321008,
+      "elsRiskScore": 63.51222037651922,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5491,10 +5505,10 @@
       "kospiReturn20dPct": -4.051289006727599,
       "realizedVol20dPct": 95.64197380576609,
       "drawdownFrom60dHighPct": -27.81826859252513,
-      "riskOffProbabilityPct": 93.07751715805317,
-      "crash5d5pctProbabilityPct": 58.20605092375584,
-      "crash5d10pctProbabilityPct": 24.15329649671997,
-      "elsRiskScore": 61.83225237087107,
+      "riskOffProbabilityPct": 91.32543255840972,
+      "crash5d5pctProbabilityPct": 57.10678621538595,
+      "crash5d10pctProbabilityPct": 25.657443446545216,
+      "elsRiskScore": 61.26997302908134,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5503,10 +5517,10 @@
       "kospiReturn20dPct": -6.46682435502669,
       "realizedVol20dPct": 93.8412523623924,
       "drawdownFrom60dHighPct": -25.247653477132715,
-      "riskOffProbabilityPct": 90.01336369510332,
-      "crash5d5pctProbabilityPct": 68.39018676599912,
-      "crash5d10pctProbabilityPct": 21.03782895534821,
-      "elsRiskScore": 61.843188442036784,
+      "riskOffProbabilityPct": 88.81049339423535,
+      "crash5d5pctProbabilityPct": 70.1632040905911,
+      "crash5d10pctProbabilityPct": 24.748655475687126,
+      "elsRiskScore": 61.427263757134604,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5515,10 +5529,10 @@
       "kospiReturn20dPct": 2.3068351757909777,
       "realizedVol20dPct": 91.29016615043737,
       "drawdownFrom60dHighPct": -23.441749729827578,
-      "riskOffProbabilityPct": 83.48901693169364,
-      "crash5d5pctProbabilityPct": 64.67960630312162,
-      "crash5d10pctProbabilityPct": 18.141352847467733,
-      "elsRiskScore": 56.01778816075794,
+      "riskOffProbabilityPct": 84.81840346850908,
+      "crash5d5pctProbabilityPct": 66.74755610364352,
+      "crash5d10pctProbabilityPct": 22.379775083841473,
+      "elsRiskScore": 56.431116661318775,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5527,10 +5541,10 @@
       "kospiReturn20dPct": 5.425803412074681,
       "realizedVol20dPct": 89.86005432982974,
       "drawdownFrom60dHighPct": -24.62787521051505,
-      "riskOffProbabilityPct": 89.68464111390901,
-      "crash5d5pctProbabilityPct": 66.70690375221018,
-      "crash5d10pctProbabilityPct": 25.17391314578691,
-      "elsRiskScore": 58.346969688671315,
+      "riskOffProbabilityPct": 91.35046848392146,
+      "crash5d5pctProbabilityPct": 72.37915749123425,
+      "crash5d10pctProbabilityPct": 26.28086239585381,
+      "elsRiskScore": 58.69201623155816,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5539,10 +5553,10 @@
       "kospiReturn20dPct": -4.1016901429322905,
       "realizedVol20dPct": 91.61791429972345,
       "drawdownFrom60dHighPct": -29.00176092072565,
-      "riskOffProbabilityPct": 91.05650219563847,
-      "crash5d5pctProbabilityPct": 49.77985915357267,
-      "crash5d10pctProbabilityPct": 27.273723867116306,
-      "elsRiskScore": 61.15426692341839,
+      "riskOffProbabilityPct": 89.43304980628464,
+      "crash5d5pctProbabilityPct": 59.234441854753996,
+      "crash5d10pctProbabilityPct": 23.38999157852712,
+      "elsRiskScore": 60.703170459512734,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5551,10 +5565,10 @@
       "kospiReturn20dPct": 0.8073318916692385,
       "realizedVol20dPct": 93.98337922430954,
       "drawdownFrom60dHighPct": -24.817133045515128,
-      "riskOffProbabilityPct": 94.00675796536542,
-      "crash5d5pctProbabilityPct": 53.435290491481524,
-      "crash5d10pctProbabilityPct": 19.191890794844564,
-      "elsRiskScore": 60.57345065414989,
+      "riskOffProbabilityPct": 92.63580023711259,
+      "crash5d5pctProbabilityPct": 55.96321743372401,
+      "crash5d10pctProbabilityPct": 18.007759212752873,
+      "elsRiskScore": 60.395053515377214,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5563,10 +5577,10 @@
       "kospiReturn20dPct": -2.591839524073225,
       "realizedVol20dPct": 92.69775383532807,
       "drawdownFrom60dHighPct": -24.15478548035832,
-      "riskOffProbabilityPct": 92.75460653171183,
-      "crash5d5pctProbabilityPct": 54.96780273105948,
-      "crash5d10pctProbabilityPct": 18.276738947019723,
-      "elsRiskScore": 60.67784614789691,
+      "riskOffProbabilityPct": 94.98947702076637,
+      "crash5d5pctProbabilityPct": 57.16746094605348,
+      "crash5d10pctProbabilityPct": 19.105150257891783,
+      "elsRiskScore": 61.48691363773528,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5575,10 +5589,10 @@
       "kospiReturn20dPct": 0.09475952901225604,
       "realizedVol20dPct": 90.94047873539604,
       "drawdownFrom60dHighPct": -26.52451300393327,
-      "riskOffProbabilityPct": 94.99939213653403,
-      "crash5d5pctProbabilityPct": 53.55774434336625,
-      "crash5d10pctProbabilityPct": 20.96708970242939,
-      "elsRiskScore": 64.13692829564695,
+      "riskOffProbabilityPct": 94.8692060879897,
+      "crash5d5pctProbabilityPct": 56.428344103328435,
+      "crash5d10pctProbabilityPct": 15.192113012972575,
+      "elsRiskScore": 64.16994226840343,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5587,10 +5601,10 @@
       "kospiReturn20dPct": -0.19257669392739318,
       "realizedVol20dPct": 90.9057793786504,
       "drawdownFrom60dHighPct": -26.02223916704609,
-      "riskOffProbabilityPct": 89.70680641044746,
-      "crash5d5pctProbabilityPct": 55.354173036798706,
-      "crash5d10pctProbabilityPct": 21.01953771731036,
-      "elsRiskScore": 60.01170945946599,
+      "riskOffProbabilityPct": 90.79955841263876,
+      "crash5d5pctProbabilityPct": 56.81632270225007,
+      "crash5d10pctProbabilityPct": 14.612780040296972,
+      "elsRiskScore": 60.33421289555439,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5599,10 +5613,10 @@
       "kospiReturn20dPct": 13.024473492859823,
       "realizedVol20dPct": 80.19962685691654,
       "drawdownFrom60dHighPct": -25.30393711154143,
-      "riskOffProbabilityPct": 93.38950563667264,
-      "crash5d5pctProbabilityPct": 59.094559163178495,
-      "crash5d10pctProbabilityPct": 22.16495413452691,
-      "elsRiskScore": 58.2343269015473,
+      "riskOffProbabilityPct": 92.54611124768873,
+      "crash5d5pctProbabilityPct": 64.35622038132347,
+      "crash5d10pctProbabilityPct": 15.375502082287412,
+      "elsRiskScore": 57.901630632114944,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5611,10 +5625,10 @@
       "kospiReturn20dPct": 22.056808470063082,
       "realizedVol20dPct": 76.11580620364852,
       "drawdownFrom60dHighPct": -24.161148932201804,
-      "riskOffProbabilityPct": 89.89922728264837,
-      "crash5d5pctProbabilityPct": 69.49374145087256,
-      "crash5d10pctProbabilityPct": 18.279445798825364,
-      "elsRiskScore": 57.0391695883501,
+      "riskOffProbabilityPct": 92.1542211137274,
+      "crash5d5pctProbabilityPct": 69.55239676010063,
+      "crash5d10pctProbabilityPct": 17.296860930715418,
+      "elsRiskScore": 57.32258472169092,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5623,10 +5637,10 @@
       "kospiReturn20dPct": 21.369575011262953,
       "realizedVol20dPct": 76.36165403705512,
       "drawdownFrom60dHighPct": -25.516015601428478,
-      "riskOffProbabilityPct": 93.71170795050105,
-      "crash5d5pctProbabilityPct": 50.48217648178911,
-      "crash5d10pctProbabilityPct": 20.626131474370606,
-      "elsRiskScore": 61.50457140702559,
+      "riskOffProbabilityPct": 92.98406429644565,
+      "crash5d5pctProbabilityPct": 62.34574106229863,
+      "crash5d10pctProbabilityPct": 21.430174023276223,
+      "elsRiskScore": 61.03510702897437,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5635,10 +5649,10 @@
       "kospiReturn20dPct": 3.4049230909187544,
       "realizedVol20dPct": 49.74542222042796,
       "drawdownFrom60dHighPct": -25.174364066245715,
-      "riskOffProbabilityPct": 90.66309800867191,
-      "crash5d5pctProbabilityPct": 49.73563311663164,
-      "crash5d10pctProbabilityPct": 17.43970191039084,
-      "elsRiskScore": 57.04236851277601,
+      "riskOffProbabilityPct": 90.29057063599092,
+      "crash5d5pctProbabilityPct": 56.41307783845827,
+      "crash5d10pctProbabilityPct": 18.77959209059505,
+      "elsRiskScore": 56.62467203784036,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5647,10 +5661,10 @@
       "kospiReturn20dPct": 9.242582841253233,
       "realizedVol20dPct": 45.42978156792365,
       "drawdownFrom60dHighPct": -25.001234290228258,
-      "riskOffProbabilityPct": 90.42142905687045,
-      "crash5d5pctProbabilityPct": 54.087520628762356,
-      "crash5d10pctProbabilityPct": 17.005057391672533,
-      "elsRiskScore": 58.4749906053566,
+      "riskOffProbabilityPct": 91.86628407898748,
+      "crash5d5pctProbabilityPct": 60.96550841451111,
+      "crash5d10pctProbabilityPct": 15.88108701997329,
+      "elsRiskScore": 58.885233285954385,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5659,10 +5673,10 @@
       "kospiReturn20dPct": 3.2044598557938064,
       "realizedVol20dPct": 47.90817963430093,
       "drawdownFrom60dHighPct": -27.99732296163825,
-      "riskOffProbabilityPct": 94.22619438847029,
-      "crash5d5pctProbabilityPct": 47.32830103124903,
-      "crash5d10pctProbabilityPct": 21.409267726194553,
-      "elsRiskScore": 65.28210554708814,
+      "riskOffProbabilityPct": 94.6375884263864,
+      "crash5d5pctProbabilityPct": 52.84071518217348,
+      "crash5d10pctProbabilityPct": 16.400150174693362,
+      "elsRiskScore": 65.28864151577227,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5671,10 +5685,10 @@
       "kospiReturn20dPct": -0.2846204908566907,
       "realizedVol20dPct": 46.06071587072941,
       "drawdownFrom60dHighPct": -27.813441146299045,
-      "riskOffProbabilityPct": 92.47785901826104,
-      "crash5d5pctProbabilityPct": 40.88667742216225,
-      "crash5d10pctProbabilityPct": 19.236093352771707,
-      "elsRiskScore": 63.71219529754335,
+      "riskOffProbabilityPct": 91.0918675733941,
+      "crash5d5pctProbabilityPct": 50.17911685906399,
+      "crash5d10pctProbabilityPct": 18.551128870780477,
+      "elsRiskScore": 63.45958620382203,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5683,10 +5697,10 @@
       "kospiReturn20dPct": 6.207217480520555,
       "realizedVol20dPct": 42.91498406295184,
       "drawdownFrom60dHighPct": -26.631484823715923,
-      "riskOffProbabilityPct": 93.86313467927211,
-      "crash5d5pctProbabilityPct": 44.99264566937531,
-      "crash5d10pctProbabilityPct": 18.020322135153926,
-      "elsRiskScore": 61.36182490445212,
+      "riskOffProbabilityPct": 93.6630357216883,
+      "crash5d5pctProbabilityPct": 52.974026192574605,
+      "crash5d10pctProbabilityPct": 18.65496174078921,
+      "elsRiskScore": 61.532194402331164,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5695,10 +5709,10 @@
       "kospiReturn20dPct": 11.769405170664516,
       "realizedVol20dPct": 45.256101693870605,
       "drawdownFrom60dHighPct": -23.250297601088366,
-      "riskOffProbabilityPct": 91.30194702600114,
-      "crash5d5pctProbabilityPct": 60.82956311712745,
-      "crash5d10pctProbabilityPct": 29.907196333574365,
-      "elsRiskScore": 59.55082680814925,
+      "riskOffProbabilityPct": 92.4477488897266,
+      "crash5d5pctProbabilityPct": 64.66930126835136,
+      "crash5d10pctProbabilityPct": 25.52010920248491,
+      "elsRiskScore": 59.59997622648328,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5707,10 +5721,10 @@
       "kospiReturn20dPct": 10.39516418346389,
       "realizedVol20dPct": 45.43442118198563,
       "drawdownFrom60dHighPct": -23.698701526679855,
-      "riskOffProbabilityPct": 92.26014299551615,
-      "crash5d5pctProbabilityPct": 59.99687111559802,
-      "crash5d10pctProbabilityPct": 23.42659029511851,
-      "elsRiskScore": 59.06285697710844,
+      "riskOffProbabilityPct": 93.44057980851044,
+      "crash5d5pctProbabilityPct": 63.93632219890949,
+      "crash5d10pctProbabilityPct": 25.08606282862248,
+      "elsRiskScore": 59.22876536618179,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5719,10 +5733,10 @@
       "kospiReturn20dPct": 11.127675702423613,
       "realizedVol20dPct": 45.53954634486569,
       "drawdownFrom60dHighPct": -22.633152486957652,
-      "riskOffProbabilityPct": 92.5719333323219,
-      "crash5d5pctProbabilityPct": 70.63671328664306,
-      "crash5d10pctProbabilityPct": 30.507083544796288,
-      "elsRiskScore": 60.283671752447546,
+      "riskOffProbabilityPct": 93.76365462954418,
+      "crash5d5pctProbabilityPct": 73.92484049272032,
+      "crash5d10pctProbabilityPct": 26.96015193894286,
+      "elsRiskScore": 60.12416928572421,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5731,10 +5745,10 @@
       "kospiReturn20dPct": 6.914078649772604,
       "realizedVol20dPct": 44.109645536990584,
       "drawdownFrom60dHighPct": -22.827566912244702,
-      "riskOffProbabilityPct": 94.39295637973795,
-      "crash5d5pctProbabilityPct": 69.89846771236505,
-      "crash5d10pctProbabilityPct": 21.098895362889188,
-      "elsRiskScore": 63.439611381373666,
+      "riskOffProbabilityPct": 94.89303956002695,
+      "crash5d5pctProbabilityPct": 70.92407645253111,
+      "crash5d10pctProbabilityPct": 20.965140820823365,
+      "elsRiskScore": 63.262686684100565,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5743,10 +5757,10 @@
       "kospiReturn20dPct": 1.4173665192108276,
       "realizedVol20dPct": 43.052732194630906,
       "drawdownFrom60dHighPct": -24.188138745193122,
-      "riskOffProbabilityPct": 91.90191089472955,
-      "crash5d5pctProbabilityPct": 49.26532582506482,
-      "crash5d10pctProbabilityPct": 13.874115954890406,
-      "elsRiskScore": 62.81665456373176,
+      "riskOffProbabilityPct": 93.35783405126821,
+      "crash5d5pctProbabilityPct": 58.07163603926927,
+      "crash5d10pctProbabilityPct": 15.875158783568343,
+      "elsRiskScore": 62.99040566137616,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5755,10 +5769,10 @@
       "kospiReturn20dPct": -4.207115567058473,
       "realizedVol20dPct": 43.738747500161075,
       "drawdownFrom60dHighPct": -26.66264379481159,
-      "riskOffProbabilityPct": 91.98428429017243,
-      "crash5d5pctProbabilityPct": 61.277513784327894,
-      "crash5d10pctProbabilityPct": 22.548349892611977,
-      "elsRiskScore": 72.85170176341087,
+      "riskOffProbabilityPct": 91.43121950637341,
+      "crash5d5pctProbabilityPct": 57.71277031946733,
+      "crash5d10pctProbabilityPct": 19.787202128691202,
+      "elsRiskScore": 72.56928102888239,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5767,10 +5781,10 @@
       "kospiReturn20dPct": -3.5309461806187326,
       "realizedVol20dPct": 43.52227050778229,
       "drawdownFrom60dHighPct": -27.28922437202055,
-      "riskOffProbabilityPct": 87.50680643155991,
-      "crash5d5pctProbabilityPct": 61.29725253519823,
-      "crash5d10pctProbabilityPct": 19.96787587329985,
-      "elsRiskScore": 72.1372514139578,
+      "riskOffProbabilityPct": 90.2185508775331,
+      "crash5d5pctProbabilityPct": 56.579628194681966,
+      "crash5d10pctProbabilityPct": 22.58266008393503,
+      "elsRiskScore": 72.95596594295135,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5779,10 +5793,10 @@
       "kospiReturn20dPct": 3.81383891939171,
       "realizedVol20dPct": 37.999500512852805,
       "drawdownFrom60dHighPct": -24.773299889141455,
-      "riskOffProbabilityPct": 88.60465369214069,
-      "crash5d5pctProbabilityPct": 56.12781330097102,
-      "crash5d10pctProbabilityPct": 16.43802887175352,
-      "elsRiskScore": 70.91375678455069,
+      "riskOffProbabilityPct": 91.85847626964032,
+      "crash5d5pctProbabilityPct": 62.68339884446217,
+      "crash5d10pctProbabilityPct": 13.853676062592863,
+      "elsRiskScore": 71.52272963587531,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5791,10 +5805,10 @@
       "kospiReturn20dPct": -2.001727816384491,
       "realizedVol20dPct": 31.8680739268085,
       "drawdownFrom60dHighPct": -24.801966339316706,
-      "riskOffProbabilityPct": 82.92401115489263,
-      "crash5d5pctProbabilityPct": 50.327520544116425,
-      "crash5d10pctProbabilityPct": 21.198608138526883,
-      "elsRiskScore": 68.35126941195875,
+      "riskOffProbabilityPct": 87.37753822516898,
+      "crash5d5pctProbabilityPct": 50.34007330331737,
+      "crash5d10pctProbabilityPct": 18.766257586752953,
+      "elsRiskScore": 69.64194546584447,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5803,10 +5817,10 @@
       "kospiReturn20dPct": -0.2707961145386628,
       "realizedVol20dPct": 33.160712959205114,
       "drawdownFrom60dHighPct": -22.79957000324737,
-      "riskOffProbabilityPct": 87.93463575339025,
-      "crash5d5pctProbabilityPct": 53.05656007964066,
-      "crash5d10pctProbabilityPct": 31.972399571743214,
-      "elsRiskScore": 64.47782993966794,
+      "riskOffProbabilityPct": 89.76236672810487,
+      "crash5d5pctProbabilityPct": 54.99177566858269,
+      "crash5d10pctProbabilityPct": 40.018908518258236,
+      "elsRiskScore": 65.1951836089809,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5815,10 +5829,10 @@
       "kospiReturn20dPct": 4.640314411314983,
       "realizedVol20dPct": 31.42858390078206,
       "drawdownFrom60dHighPct": -17.327475555891112,
-      "riskOffProbabilityPct": 78.69685042028277,
-      "crash5d5pctProbabilityPct": 43.92775499650236,
-      "crash5d10pctProbabilityPct": 18.573700613022602,
-      "elsRiskScore": 60.19633701946288,
+      "riskOffProbabilityPct": 78.9065093517518,
+      "crash5d5pctProbabilityPct": 42.19816671170095,
+      "crash5d10pctProbabilityPct": 17.51986031984298,
+      "elsRiskScore": 60.01730993206898,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5827,10 +5841,10 @@
       "kospiReturn20dPct": 4.0809819153637905,
       "realizedVol20dPct": 31.383339488800814,
       "drawdownFrom60dHighPct": -17.20726056098758,
-      "riskOffProbabilityPct": 78.68449181186993,
-      "crash5d5pctProbabilityPct": 44.266117342260294,
-      "crash5d10pctProbabilityPct": 16.237553446946283,
-      "elsRiskScore": 58.01244476881007,
+      "riskOffProbabilityPct": 76.26150673355795,
+      "crash5d5pctProbabilityPct": 45.19047003971721,
+      "crash5d10pctProbabilityPct": 18.507501793629306,
+      "elsRiskScore": 57.35979354842598,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5839,10 +5853,10 @@
       "kospiReturn20dPct": 4.005604997495671,
       "realizedVol20dPct": 31.36092306845244,
       "drawdownFrom60dHighPct": -16.46390954735928,
-      "riskOffProbabilityPct": 74.73826278334941,
-      "crash5d5pctProbabilityPct": 46.91494059186384,
-      "crash5d10pctProbabilityPct": 22.78890864352258,
-      "elsRiskScore": 57.33738407663942,
+      "riskOffProbabilityPct": 77.07021725220264,
+      "crash5d5pctProbabilityPct": 51.007278008142634,
+      "crash5d10pctProbabilityPct": 20.588723020084167,
+      "elsRiskScore": 57.99632467953318,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5851,10 +5865,10 @@
       "kospiReturn20dPct": -0.3273840954694296,
       "realizedVol20dPct": 32.595237529435316,
       "drawdownFrom60dHighPct": -17.025173994780463,
-      "riskOffProbabilityPct": 85.84091257880259,
-      "crash5d5pctProbabilityPct": 58.68837945481157,
-      "crash5d10pctProbabilityPct": 29.984329255617787,
-      "elsRiskScore": 61.674194256553726,
+      "riskOffProbabilityPct": 88.90028670386727,
+      "crash5d5pctProbabilityPct": 60.329593746784774,
+      "crash5d10pctProbabilityPct": 29.585860517001013,
+      "elsRiskScore": 62.30800339518236,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5863,10 +5877,10 @@
       "kospiReturn20dPct": 1.2068264573832588,
       "realizedVol20dPct": 31.92915396403619,
       "drawdownFrom60dHighPct": -15.05290331514253,
-      "riskOffProbabilityPct": 81.94371517949885,
-      "crash5d5pctProbabilityPct": 59.14234565596992,
-      "crash5d10pctProbabilityPct": 32.07399563270192,
-      "elsRiskScore": 60.8449561823406,
+      "riskOffProbabilityPct": 83.31435103380814,
+      "crash5d5pctProbabilityPct": 59.910495529558204,
+      "crash5d10pctProbabilityPct": 36.72547701229714,
+      "elsRiskScore": 61.09906759897976,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5875,10 +5889,10 @@
       "kospiReturn20dPct": 0.26422209905541116,
       "realizedVol20dPct": 31.947343141721845,
       "drawdownFrom60dHighPct": -15.458054433913516,
-      "riskOffProbabilityPct": 81.27732276169723,
-      "crash5d5pctProbabilityPct": 59.026775510701036,
-      "crash5d10pctProbabilityPct": 41.413665764939175,
-      "elsRiskScore": 64.16248286267154,
+      "riskOffProbabilityPct": 82.87327102693382,
+      "crash5d5pctProbabilityPct": 60.55346372586883,
+      "crash5d10pctProbabilityPct": 40.950089560659656,
+      "elsRiskScore": 64.6231201205606,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5887,10 +5901,10 @@
       "kospiReturn20dPct": 1.9829427426197421,
       "realizedVol20dPct": 32.662782133460716,
       "drawdownFrom60dHighPct": -13.413684447165863,
-      "riskOffProbabilityPct": 86.10802269513806,
-      "crash5d5pctProbabilityPct": 73.2477503614897,
-      "crash5d10pctProbabilityPct": 41.8006176959428,
-      "elsRiskScore": 63.192843012090094,
+      "riskOffProbabilityPct": 87.59177662767877,
+      "crash5d5pctProbabilityPct": 76.9765309739903,
+      "crash5d10pctProbabilityPct": 41.74247997789176,
+      "elsRiskScore": 63.34870753171882,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5899,10 +5913,10 @@
       "kospiReturn20dPct": 6.720079479240315,
       "realizedVol20dPct": 28.701398964268055,
       "drawdownFrom60dHighPct": -8.52329647049297,
-      "riskOffProbabilityPct": 84.93212579628506,
-      "crash5d5pctProbabilityPct": 74.38988855042045,
-      "crash5d10pctProbabilityPct": 72.2495031318667,
-      "elsRiskScore": 60.03699847686404,
+      "riskOffProbabilityPct": 81.5474385825778,
+      "crash5d5pctProbabilityPct": 75.33911471031954,
+      "crash5d10pctProbabilityPct": 75.24629231099436,
+      "elsRiskScore": 58.924790904891545,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5911,10 +5925,10 @@
       "kospiReturn20dPct": 5.500586672503016,
       "realizedVol20dPct": 29.026733595366288,
       "drawdownFrom60dHighPct": -7.150271403997344,
-      "riskOffProbabilityPct": 79.07910738225097,
-      "crash5d5pctProbabilityPct": 72.41588315994844,
-      "crash5d10pctProbabilityPct": 66.51457835198636,
-      "elsRiskScore": 55.71802662135111,
+      "riskOffProbabilityPct": 78.1856757498257,
+      "crash5d5pctProbabilityPct": 70.71276604306671,
+      "crash5d10pctProbabilityPct": 67.80074337749171,
+      "elsRiskScore": 54.969982451638856,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5923,10 +5937,10 @@
       "kospiReturn20dPct": 1.7449728661130592,
       "realizedVol20dPct": 29.62568538012676,
       "drawdownFrom60dHighPct": -8.989371236259258,
-      "riskOffProbabilityPct": 80.62736152294043,
-      "crash5d5pctProbabilityPct": 79.95233940200109,
-      "crash5d10pctProbabilityPct": 83.53089095836906,
-      "elsRiskScore": 58.93111028892142,
+      "riskOffProbabilityPct": 85.17145754244112,
+      "crash5d5pctProbabilityPct": 76.45746524000589,
+      "crash5d10pctProbabilityPct": 81.80633333197237,
+      "elsRiskScore": 60.06839023334483,
       "baselineRiskOffSignal": 0
     },
     {
@@ -5935,10 +5949,10 @@
       "kospiReturn20dPct": -5.281478230663339,
       "realizedVol20dPct": 26.155059115976442,
       "drawdownFrom60dHighPct": -11.369941438802334,
-      "riskOffProbabilityPct": 78.75110421635,
-      "crash5d5pctProbabilityPct": 76.30419225128747,
-      "crash5d10pctProbabilityPct": 75.22585991885326,
-      "elsRiskScore": 65.9730899785943,
+      "riskOffProbabilityPct": 81.18513679751715,
+      "crash5d5pctProbabilityPct": 77.53365507949954,
+      "crash5d10pctProbabilityPct": 77.01646037946621,
+      "elsRiskScore": 66.45367600599118,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5947,10 +5961,10 @@
       "kospiReturn20dPct": -8.200134588727915,
       "realizedVol20dPct": 28.872854894236806,
       "drawdownFrom60dHighPct": -12.357486742234446,
-      "riskOffProbabilityPct": 82.44360286446518,
-      "crash5d5pctProbabilityPct": 78.9708561203689,
-      "crash5d10pctProbabilityPct": 79.72304627106875,
-      "elsRiskScore": 69.25262260667489,
+      "riskOffProbabilityPct": 86.16795817037325,
+      "crash5d5pctProbabilityPct": 81.04947727425188,
+      "crash5d10pctProbabilityPct": 81.223191917082,
+      "elsRiskScore": 70.15335281481605,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5959,10 +5973,10 @@
       "kospiReturn20dPct": -14.412108388970513,
       "realizedVol20dPct": 33.39090185670823,
       "drawdownFrom60dHighPct": -17.147030438978582,
-      "riskOffProbabilityPct": 88.95404749767708,
-      "crash5d5pctProbabilityPct": 77.09346535315629,
-      "crash5d10pctProbabilityPct": 48.74269843089408,
-      "elsRiskScore": 71.0436441147948,
+      "riskOffProbabilityPct": 88.64551041926752,
+      "crash5d5pctProbabilityPct": 78.99686608591739,
+      "crash5d10pctProbabilityPct": 41.22502362564664,
+      "elsRiskScore": 71.01145344932796,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5971,10 +5985,10 @@
       "kospiReturn20dPct": -14.573808061507664,
       "realizedVol20dPct": 33.35808299049605,
       "drawdownFrom60dHighPct": -17.51137017273876,
-      "riskOffProbabilityPct": 89.1446012160519,
-      "crash5d5pctProbabilityPct": 78.90205907665433,
-      "crash5d10pctProbabilityPct": 43.31054061482082,
-      "elsRiskScore": 71.36769882946344,
+      "riskOffProbabilityPct": 88.65419434649857,
+      "crash5d5pctProbabilityPct": 80.31443430687474,
+      "crash5d10pctProbabilityPct": 33.05687956148524,
+      "elsRiskScore": 71.00578814696124,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5983,10 +5997,10 @@
       "kospiReturn20dPct": -19.61950300365706,
       "realizedVol20dPct": 41.71153203000341,
       "drawdownFrom60dHighPct": -21.737268014581034,
-      "riskOffProbabilityPct": 93.44779817067652,
-      "crash5d5pctProbabilityPct": 69.1233931246054,
-      "crash5d10pctProbabilityPct": 43.17196744568146,
-      "elsRiskScore": 72.6366707842104,
+      "riskOffProbabilityPct": 94.62509296734082,
+      "crash5d5pctProbabilityPct": 69.59972949626565,
+      "crash5d10pctProbabilityPct": 39.64342092680075,
+      "elsRiskScore": 72.88601559638768,
       "baselineRiskOffSignal": 1
     },
     {
@@ -5995,10 +6009,10 @@
       "kospiReturn20dPct": -15.20442465034102,
       "realizedVol20dPct": 42.241097396105644,
       "drawdownFrom60dHighPct": -20.133326006180173,
-      "riskOffProbabilityPct": 96.65407338693814,
-      "crash5d5pctProbabilityPct": 68.73849291844147,
-      "crash5d10pctProbabilityPct": 40.07604323655768,
-      "elsRiskScore": 73.04651197953574,
+      "riskOffProbabilityPct": 95.15306818969312,
+      "crash5d5pctProbabilityPct": 68.78445679080399,
+      "crash5d10pctProbabilityPct": 33.158296968932255,
+      "elsRiskScore": 72.57922093332176,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6007,10 +6021,10 @@
       "kospiReturn20dPct": -12.965388410896805,
       "realizedVol20dPct": 43.21557647248302,
       "drawdownFrom60dHighPct": -18.724821717681973,
-      "riskOffProbabilityPct": 94.71631788463124,
-      "crash5d5pctProbabilityPct": 73.52579483316963,
-      "crash5d10pctProbabilityPct": 41.50006885547792,
-      "elsRiskScore": 71.93937895054252,
+      "riskOffProbabilityPct": 95.78291736269391,
+      "crash5d5pctProbabilityPct": 75.13259761035957,
+      "crash5d10pctProbabilityPct": 31.787441525565807,
+      "elsRiskScore": 72.34535591562262,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6019,10 +6033,10 @@
       "kospiReturn20dPct": -17.344971769745932,
       "realizedVol20dPct": 43.84272235022237,
       "drawdownFrom60dHighPct": -21.75812221973288,
-      "riskOffProbabilityPct": 95.25374075907133,
-      "crash5d5pctProbabilityPct": 70.29315489025696,
-      "crash5d10pctProbabilityPct": 40.30322195272966,
-      "elsRiskScore": 72.01419043161634,
+      "riskOffProbabilityPct": 94.9370371569013,
+      "crash5d5pctProbabilityPct": 69.02580308863962,
+      "crash5d10pctProbabilityPct": 33.24624591571609,
+      "elsRiskScore": 71.95565437377381,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6031,10 +6045,10 @@
       "kospiReturn20dPct": -14.589578298272187,
       "realizedVol20dPct": 46.230018301097644,
       "drawdownFrom60dHighPct": -19.18065518839943,
-      "riskOffProbabilityPct": 93.40355854425209,
-      "crash5d5pctProbabilityPct": 72.25839474273619,
-      "crash5d10pctProbabilityPct": 56.22081093041583,
-      "elsRiskScore": 71.47933320001968,
+      "riskOffProbabilityPct": 95.91595193973303,
+      "crash5d5pctProbabilityPct": 73.43882527917984,
+      "crash5d10pctProbabilityPct": 41.62443250591304,
+      "elsRiskScore": 72.1874952074204,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6043,10 +6057,10 @@
       "kospiReturn20dPct": -19.733313219895464,
       "realizedVol20dPct": 45.39179931608031,
       "drawdownFrom60dHighPct": -21.84956192133225,
-      "riskOffProbabilityPct": 94.5350107005077,
-      "crash5d5pctProbabilityPct": 69.55102806825117,
-      "crash5d10pctProbabilityPct": 59.7123650131427,
-      "elsRiskScore": 70.17371364724357,
+      "riskOffProbabilityPct": 94.31178419227999,
+      "crash5d5pctProbabilityPct": 74.58827115896803,
+      "crash5d10pctProbabilityPct": 57.52717372120222,
+      "elsRiskScore": 70.05474827033922,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6055,10 +6069,10 @@
       "kospiReturn20dPct": -20.7973492091579,
       "realizedVol20dPct": 44.56624068275276,
       "drawdownFrom60dHighPct": -21.61611767962355,
-      "riskOffProbabilityPct": 94.25916766952454,
-      "crash5d5pctProbabilityPct": 67.41590113080235,
-      "crash5d10pctProbabilityPct": 55.27636990082663,
-      "elsRiskScore": 74.60410480136156,
+      "riskOffProbabilityPct": 95.97894359055613,
+      "crash5d5pctProbabilityPct": 67.65799699781897,
+      "crash5d10pctProbabilityPct": 52.61925966692631,
+      "elsRiskScore": 75.18544669638239,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6067,10 +6081,10 @@
       "kospiReturn20dPct": -22.064118804601364,
       "realizedVol20dPct": 44.30383608097165,
       "drawdownFrom60dHighPct": -22.757636013399384,
-      "riskOffProbabilityPct": 95.1251017961346,
-      "crash5d5pctProbabilityPct": 66.90925862898315,
-      "crash5d10pctProbabilityPct": 47.36361916492073,
-      "elsRiskScore": 75.43835511279023,
+      "riskOffProbabilityPct": 95.86041280343262,
+      "crash5d5pctProbabilityPct": 65.87114990690577,
+      "crash5d10pctProbabilityPct": 49.76507458882583,
+      "elsRiskScore": 75.86439692662906,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6079,10 +6093,10 @@
       "kospiReturn20dPct": -20.37277641888342,
       "realizedVol20dPct": 46.29036977413938,
       "drawdownFrom60dHighPct": -20.37277641888342,
-      "riskOffProbabilityPct": 92.64839198168126,
-      "crash5d5pctProbabilityPct": 73.3412517011764,
-      "crash5d10pctProbabilityPct": 59.799931444323875,
-      "elsRiskScore": 67.96174329330861,
+      "riskOffProbabilityPct": 95.40563460446909,
+      "crash5d5pctProbabilityPct": 71.25011593004065,
+      "crash5d10pctProbabilityPct": 56.13637967026561,
+      "elsRiskScore": 68.66079804144533,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6091,10 +6105,10 @@
       "kospiReturn20dPct": -12.733426805655945,
       "realizedVol20dPct": 53.027787223695576,
       "drawdownFrom60dHighPct": -15.089564632844322,
-      "riskOffProbabilityPct": 91.23811318961653,
-      "crash5d5pctProbabilityPct": 84.77670768957951,
-      "crash5d10pctProbabilityPct": 58.111180032004484,
-      "elsRiskScore": 67.1945408697283,
+      "riskOffProbabilityPct": 94.59718025304589,
+      "crash5d5pctProbabilityPct": 82.03699283001549,
+      "crash5d10pctProbabilityPct": 60.35658461537725,
+      "elsRiskScore": 67.74550195235746,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6103,10 +6117,10 @@
       "kospiReturn20dPct": -13.581368135634674,
       "realizedVol20dPct": 53.04193058989307,
       "drawdownFrom60dHighPct": -16.145642091705604,
-      "riskOffProbabilityPct": 89.10502733139943,
-      "crash5d5pctProbabilityPct": 86.92785483933602,
-      "crash5d10pctProbabilityPct": 56.61105737401413,
-      "elsRiskScore": 68.78672154546125,
+      "riskOffProbabilityPct": 93.14007936085369,
+      "crash5d5pctProbabilityPct": 86.28652662051616,
+      "crash5d10pctProbabilityPct": 60.56667108101992,
+      "elsRiskScore": 69.90403433090405,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6115,10 +6129,10 @@
       "kospiReturn20dPct": -16.19323665845769,
       "realizedVol20dPct": 53.95947770364214,
       "drawdownFrom60dHighPct": -19.067861238370153,
-      "riskOffProbabilityPct": 91.04690883602143,
-      "crash5d5pctProbabilityPct": 87.93538437171404,
-      "crash5d10pctProbabilityPct": 89.03679631961214,
-      "elsRiskScore": 72.32016721905079,
+      "riskOffProbabilityPct": 92.41454315941411,
+      "crash5d5pctProbabilityPct": 86.90801524330432,
+      "crash5d10pctProbabilityPct": 87.76892673041074,
+      "elsRiskScore": 72.44780681281723,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6127,10 +6141,10 @@
       "kospiReturn20dPct": -15.954872442209911,
       "realizedVol20dPct": 54.164956942319144,
       "drawdownFrom60dHighPct": -17.255384893488422,
-      "riskOffProbabilityPct": 88.43567816393532,
-      "crash5d5pctProbabilityPct": 84.1132954606808,
-      "crash5d10pctProbabilityPct": 84.17419753345816,
-      "elsRiskScore": 70.91262297472727,
+      "riskOffProbabilityPct": 88.2977283863245,
+      "crash5d5pctProbabilityPct": 86.03342745384197,
+      "crash5d10pctProbabilityPct": 83.08994287194686,
+      "elsRiskScore": 70.94037322311291,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6139,10 +6153,10 @@
       "kospiReturn20dPct": -19.346092230722444,
       "realizedVol20dPct": 54.790404183513544,
       "drawdownFrom60dHighPct": -20.22519672584918,
-      "riskOffProbabilityPct": 91.30184917101782,
-      "crash5d5pctProbabilityPct": 85.05286580956808,
-      "crash5d10pctProbabilityPct": 81.27845947235788,
-      "elsRiskScore": 73.1274878121833,
+      "riskOffProbabilityPct": 92.77850197772179,
+      "crash5d5pctProbabilityPct": 82.16515498882939,
+      "crash5d10pctProbabilityPct": 82.87819332936157,
+      "elsRiskScore": 73.35393737309849,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6151,10 +6165,10 @@
       "kospiReturn20dPct": -18.117264697704638,
       "realizedVol20dPct": 55.11849764427822,
       "drawdownFrom60dHighPct": -19.730769448037822,
-      "riskOffProbabilityPct": 90.54317349997866,
-      "crash5d5pctProbabilityPct": 86.1195079675572,
-      "crash5d10pctProbabilityPct": 85.75604175801456,
-      "elsRiskScore": 77.29263337442319,
+      "riskOffProbabilityPct": 93.3736735758766,
+      "crash5d5pctProbabilityPct": 87.74035187666011,
+      "crash5d10pctProbabilityPct": 90.99836425256868,
+      "elsRiskScore": 77.98623847705916,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6163,10 +6177,10 @@
       "kospiReturn20dPct": -20.871852907891054,
       "realizedVol20dPct": 57.240475253362156,
       "drawdownFrom60dHighPct": -23.967507047106874,
-      "riskOffProbabilityPct": 86.18147450966643,
-      "crash5d5pctProbabilityPct": 83.02105208244205,
-      "crash5d10pctProbabilityPct": 47.67365993465776,
-      "elsRiskScore": 77.0998429820254,
+      "riskOffProbabilityPct": 91.05323149536788,
+      "crash5d5pctProbabilityPct": 83.62815582458343,
+      "crash5d10pctProbabilityPct": 48.611082327031404,
+      "elsRiskScore": 78.3667221313933,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6175,10 +6189,10 @@
       "kospiReturn20dPct": -23.63804024491657,
       "realizedVol20dPct": 59.79729335722188,
       "drawdownFrom60dHighPct": -28.54473712455444,
-      "riskOffProbabilityPct": 84.55317663747329,
-      "crash5d5pctProbabilityPct": 69.07190562875391,
-      "crash5d10pctProbabilityPct": 42.36785464502197,
-      "elsRiskScore": 77.25075331883251,
+      "riskOffProbabilityPct": 88.86194729394109,
+      "crash5d5pctProbabilityPct": 69.29552951667719,
+      "crash5d10pctProbabilityPct": 38.2955886083496,
+      "elsRiskScore": 78.26443656614885,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6187,10 +6201,10 @@
       "kospiReturn20dPct": -21.38688395173113,
       "realizedVol20dPct": 59.15760841983919,
       "drawdownFrom60dHighPct": -29.121498336374362,
-      "riskOffProbabilityPct": 85.14733651755813,
-      "crash5d5pctProbabilityPct": 66.61333068084484,
-      "crash5d10pctProbabilityPct": 39.72059219542407,
-      "elsRiskScore": 77.23632171394897,
+      "riskOffProbabilityPct": 89.80867482504618,
+      "crash5d5pctProbabilityPct": 67.17839218435377,
+      "crash5d10pctProbabilityPct": 35.53483828601933,
+      "elsRiskScore": 78.56739872786541,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6199,10 +6213,10 @@
       "kospiReturn20dPct": -13.192606891066806,
       "realizedVol20dPct": 59.80557400988309,
       "drawdownFrom60dHighPct": -26.010603141964605,
-      "riskOffProbabilityPct": 85.28326556762079,
-      "crash5d5pctProbabilityPct": 84.45374884063479,
-      "crash5d10pctProbabilityPct": 40.268092668811455,
-      "elsRiskScore": 74.03553029774672,
+      "riskOffProbabilityPct": 84.98889285836745,
+      "crash5d5pctProbabilityPct": 86.11261020604749,
+      "crash5d10pctProbabilityPct": 36.667187399193566,
+      "elsRiskScore": 73.7553318956076,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6211,10 +6225,10 @@
       "kospiReturn20dPct": -10.542020799459472,
       "realizedVol20dPct": 60.92592148897258,
       "drawdownFrom60dHighPct": -24.086700598227353,
-      "riskOffProbabilityPct": 83.37925948048957,
-      "crash5d5pctProbabilityPct": 81.71303473674521,
-      "crash5d10pctProbabilityPct": 43.971190827962026,
-      "elsRiskScore": 70.72294603910765,
+      "riskOffProbabilityPct": 83.62328103592453,
+      "crash5d5pctProbabilityPct": 80.90116834884815,
+      "crash5d10pctProbabilityPct": 44.57212840951276,
+      "elsRiskScore": 70.57496285142062,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6223,10 +6237,10 @@
       "kospiReturn20dPct": -3.807735379585264,
       "realizedVol20dPct": 54.482693205507104,
       "drawdownFrom60dHighPct": -24.547516424419435,
-      "riskOffProbabilityPct": 86.89592161184022,
-      "crash5d5pctProbabilityPct": 80.26194704980576,
-      "crash5d10pctProbabilityPct": 18.92424901116101,
-      "elsRiskScore": 66.5027386667932,
+      "riskOffProbabilityPct": 83.72924608140224,
+      "crash5d5pctProbabilityPct": 86.98311067388893,
+      "crash5d10pctProbabilityPct": 24.265063840546848,
+      "elsRiskScore": 65.44415556371939,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6235,10 +6249,10 @@
       "kospiReturn20dPct": -6.660491703495919,
       "realizedVol20dPct": 53.89852510293864,
       "drawdownFrom60dHighPct": -25.28470876665745,
-      "riskOffProbabilityPct": 86.62010761259623,
-      "crash5d5pctProbabilityPct": 83.79439317633597,
-      "crash5d10pctProbabilityPct": 28.5573476004649,
-      "elsRiskScore": 65.9882064979885,
+      "riskOffProbabilityPct": 81.29363649169615,
+      "crash5d5pctProbabilityPct": 87.73683614798283,
+      "crash5d10pctProbabilityPct": 30.76240243611371,
+      "elsRiskScore": 64.10186197714444,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6247,10 +6261,10 @@
       "kospiReturn20dPct": -11.572622100169728,
       "realizedVol20dPct": 54.526910824165455,
       "drawdownFrom60dHighPct": -27.968399586494407,
-      "riskOffProbabilityPct": 84.76131287344289,
-      "crash5d5pctProbabilityPct": 89.58955888400253,
-      "crash5d10pctProbabilityPct": 41.64777089992383,
-      "elsRiskScore": 68.91022494720514,
+      "riskOffProbabilityPct": 84.07006291034482,
+      "crash5d5pctProbabilityPct": 89.58279104190143,
+      "crash5d10pctProbabilityPct": 42.67562520396579,
+      "elsRiskScore": 68.48711796231639,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6259,10 +6273,10 @@
       "kospiReturn20dPct": -10.522012555963368,
       "realizedVol20dPct": 53.76672434519636,
       "drawdownFrom60dHighPct": -29.832846579258067,
-      "riskOffProbabilityPct": 82.67817642430003,
-      "crash5d5pctProbabilityPct": 86.18852570724677,
-      "crash5d10pctProbabilityPct": 35.88480338526778,
-      "elsRiskScore": 74.97052533916528,
+      "riskOffProbabilityPct": 83.8851135120362,
+      "crash5d5pctProbabilityPct": 88.7230883482065,
+      "crash5d10pctProbabilityPct": 34.02999325605365,
+      "elsRiskScore": 74.55884128712407,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6271,10 +6285,10 @@
       "kospiReturn20dPct": -11.650272156996754,
       "realizedVol20dPct": 52.757364884341165,
       "drawdownFrom60dHighPct": -28.435288069911824,
-      "riskOffProbabilityPct": 78.65925735889584,
-      "crash5d5pctProbabilityPct": 87.63230319415129,
-      "crash5d10pctProbabilityPct": 31.86460573069587,
-      "elsRiskScore": 74.06172483703679,
+      "riskOffProbabilityPct": 80.4233065533691,
+      "crash5d5pctProbabilityPct": 87.13630018093532,
+      "crash5d10pctProbabilityPct": 30.37895778661282,
+      "elsRiskScore": 74.05694506226165,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6283,10 +6297,10 @@
       "kospiReturn20dPct": -7.153893277096812,
       "realizedVol20dPct": 51.99547497764902,
       "drawdownFrom60dHighPct": -27.440360857063773,
-      "riskOffProbabilityPct": 83.30877213292311,
-      "crash5d5pctProbabilityPct": 89.01433194192762,
-      "crash5d10pctProbabilityPct": 40.88448800487676,
-      "elsRiskScore": 75.99574597789977,
+      "riskOffProbabilityPct": 81.03973933712038,
+      "crash5d5pctProbabilityPct": 87.82690627390805,
+      "crash5d10pctProbabilityPct": 40.63881669984886,
+      "elsRiskScore": 75.13054788568442,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6295,10 +6309,10 @@
       "kospiReturn20dPct": -12.257715799145997,
       "realizedVol20dPct": 54.826261794548294,
       "drawdownFrom60dHighPct": -31.22419120679234,
-      "riskOffProbabilityPct": 73.17279175228887,
-      "crash5d5pctProbabilityPct": 74.44042476522267,
-      "crash5d10pctProbabilityPct": 40.30698553181388,
-      "elsRiskScore": 75.77472344424389,
+      "riskOffProbabilityPct": 78.10952741659348,
+      "crash5d5pctProbabilityPct": 72.39114180735984,
+      "crash5d10pctProbabilityPct": 42.934420236066,
+      "elsRiskScore": 77.30199435288455,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6307,10 +6321,10 @@
       "kospiReturn20dPct": -13.912316915532951,
       "realizedVol20dPct": 55.61161016951658,
       "drawdownFrom60dHighPct": -33.50383848426476,
-      "riskOffProbabilityPct": 70.69862314508549,
-      "crash5d5pctProbabilityPct": 54.38773667592744,
-      "crash5d10pctProbabilityPct": 32.81575988422959,
-      "elsRiskScore": 72.98484439594704,
+      "riskOffProbabilityPct": 74.08805380317538,
+      "crash5d5pctProbabilityPct": 52.27783640765323,
+      "crash5d10pctProbabilityPct": 29.085009186747897,
+      "elsRiskScore": 73.76304840522924,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6319,10 +6333,10 @@
       "kospiReturn20dPct": -11.214470925839882,
       "realizedVol20dPct": 59.35346277065274,
       "drawdownFrom60dHighPct": -29.302548256441263,
-      "riskOffProbabilityPct": 70.65258133121621,
-      "crash5d5pctProbabilityPct": 77.8800190968812,
-      "crash5d10pctProbabilityPct": 34.03788820251591,
-      "elsRiskScore": 69.06182909513483,
+      "riskOffProbabilityPct": 73.73222312394115,
+      "crash5d5pctProbabilityPct": 77.60347284546276,
+      "crash5d10pctProbabilityPct": 36.439714695985664,
+      "elsRiskScore": 69.8534387109738,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6331,10 +6345,10 @@
       "kospiReturn20dPct": -21.87015587681539,
       "realizedVol20dPct": 56.58661614609388,
       "drawdownFrom60dHighPct": -33.65960920332386,
-      "riskOffProbabilityPct": 69.44427099184365,
-      "crash5d5pctProbabilityPct": 64.94024934351273,
-      "crash5d10pctProbabilityPct": 29.392138648636458,
-      "elsRiskScore": 74.08151418235998,
+      "riskOffProbabilityPct": 74.69822779601398,
+      "crash5d5pctProbabilityPct": 63.57372855284924,
+      "crash5d10pctProbabilityPct": 36.09792436801467,
+      "elsRiskScore": 75.84967665080276,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6343,10 +6357,10 @@
       "kospiReturn20dPct": -20.655443390157057,
       "realizedVol20dPct": 56.844667639899185,
       "drawdownFrom60dHighPct": -33.466131519633045,
-      "riskOffProbabilityPct": 69.68957319380142,
-      "crash5d5pctProbabilityPct": 62.553426530513015,
-      "crash5d10pctProbabilityPct": 28.726766512816354,
-      "elsRiskScore": 73.31068124595214,
+      "riskOffProbabilityPct": 75.13069086687821,
+      "crash5d5pctProbabilityPct": 62.547208508966854,
+      "crash5d10pctProbabilityPct": 33.63262652394726,
+      "elsRiskScore": 75.03035720323956,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6355,10 +6369,10 @@
       "kospiReturn20dPct": -14.222596034718016,
       "realizedVol20dPct": 59.184186877263414,
       "drawdownFrom60dHighPct": -30.57851239669421,
-      "riskOffProbabilityPct": 65.07053393388632,
-      "crash5d5pctProbabilityPct": 49.936234295390626,
-      "crash5d10pctProbabilityPct": 11.106496869017898,
-      "elsRiskScore": 63.688224300668935,
+      "riskOffProbabilityPct": 69.6102372265186,
+      "crash5d5pctProbabilityPct": 48.45181844857548,
+      "crash5d10pctProbabilityPct": 17.675564969704325,
+      "elsRiskScore": 64.78340174795025,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6367,10 +6381,10 @@
       "kospiReturn20dPct": -10.887545484956684,
       "realizedVol20dPct": 63.148995884831535,
       "drawdownFrom60dHighPct": -26.264242499562208,
-      "riskOffProbabilityPct": 64.38211211951193,
-      "crash5d5pctProbabilityPct": 60.299524471524556,
-      "crash5d10pctProbabilityPct": 21.75252044387367,
-      "elsRiskScore": 61.15866670387085,
+      "riskOffProbabilityPct": 65.87586959193924,
+      "crash5d5pctProbabilityPct": 60.99100843619317,
+      "crash5d10pctProbabilityPct": 21.845443164369144,
+      "elsRiskScore": 61.53566877520142,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6379,10 +6393,10 @@
       "kospiReturn20dPct": -6.4475754984695826,
       "realizedVol20dPct": 62.35854180922825,
       "drawdownFrom60dHighPct": -25.368737395705644,
-      "riskOffProbabilityPct": 64.44984306511654,
-      "crash5d5pctProbabilityPct": 50.15670696301121,
-      "crash5d10pctProbabilityPct": 6.0300721602671326,
-      "elsRiskScore": 58.80756155704618,
+      "riskOffProbabilityPct": 67.02460224133637,
+      "crash5d5pctProbabilityPct": 51.88376160077045,
+      "crash5d10pctProbabilityPct": 10.040206071016456,
+      "elsRiskScore": 59.20701093156185,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6391,10 +6405,10 @@
       "kospiReturn20dPct": -5.892888560470122,
       "realizedVol20dPct": 62.51324536097107,
       "drawdownFrom60dHighPct": -24.460945752811792,
-      "riskOffProbabilityPct": 65.48989277579895,
-      "crash5d5pctProbabilityPct": 51.84017845229558,
-      "crash5d10pctProbabilityPct": 6.374394866834623,
-      "elsRiskScore": 59.7336809556751,
+      "riskOffProbabilityPct": 68.29498324392252,
+      "crash5d5pctProbabilityPct": 56.66106982715278,
+      "crash5d10pctProbabilityPct": 9.832347532314369,
+      "elsRiskScore": 60.389536586528806,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6403,10 +6417,10 @@
       "kospiReturn20dPct": 2.4976782198447234,
       "realizedVol20dPct": 60.5581775583631,
       "drawdownFrom60dHighPct": -22.068460030617487,
-      "riskOffProbabilityPct": 67.9194893440444,
-      "crash5d5pctProbabilityPct": 61.02657947764932,
-      "crash5d10pctProbabilityPct": 13.093188062655333,
-      "elsRiskScore": 52.528090282032075,
+      "riskOffProbabilityPct": 65.09968045810183,
+      "crash5d5pctProbabilityPct": 65.69823241304789,
+      "crash5d10pctProbabilityPct": 11.007643020518756,
+      "elsRiskScore": 51.707967160786325,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6415,10 +6429,10 @@
       "kospiReturn20dPct": 3.5942913498653306,
       "realizedVol20dPct": 59.18450705029924,
       "drawdownFrom60dHighPct": -25.976426791998776,
-      "riskOffProbabilityPct": 70.62860901540458,
-      "crash5d5pctProbabilityPct": 54.54522901864354,
-      "crash5d10pctProbabilityPct": 16.47789968025895,
-      "elsRiskScore": 55.46915747009893,
+      "riskOffProbabilityPct": 72.48514281761376,
+      "crash5d5pctProbabilityPct": 66.55432238538238,
+      "crash5d10pctProbabilityPct": 21.31471851362987,
+      "elsRiskScore": 55.7686779460258,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6427,10 +6441,10 @@
       "kospiReturn20dPct": 4.086394293513429,
       "realizedVol20dPct": 59.10353748111463,
       "drawdownFrom60dHighPct": -26.225123289064133,
-      "riskOffProbabilityPct": 78.18635796710673,
-      "crash5d5pctProbabilityPct": 62.035764230209566,
-      "crash5d10pctProbabilityPct": 23.75054586129351,
-      "elsRiskScore": 62.63154127364035,
+      "riskOffProbabilityPct": 78.9638891848748,
+      "crash5d5pctProbabilityPct": 74.97289040865371,
+      "crash5d10pctProbabilityPct": 27.232264613542252,
+      "elsRiskScore": 62.67283995557499,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6439,10 +6453,10 @@
       "kospiReturn20dPct": 1.7040997264812896,
       "realizedVol20dPct": 57.5261311676036,
       "drawdownFrom60dHighPct": -24.749750032481654,
-      "riskOffProbabilityPct": 73.79915908856647,
-      "crash5d5pctProbabilityPct": 59.93992770268258,
-      "crash5d10pctProbabilityPct": 16.8904905559267,
-      "elsRiskScore": 59.65115673778742,
+      "riskOffProbabilityPct": 78.41295639911354,
+      "crash5d5pctProbabilityPct": 76.13231979484479,
+      "crash5d10pctProbabilityPct": 24.295696947711328,
+      "elsRiskScore": 61.02940066360657,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6451,10 +6465,10 @@
       "kospiReturn20dPct": -2.1297178235504144,
       "realizedVol20dPct": 56.94079660246677,
       "drawdownFrom60dHighPct": -25.703439666032104,
-      "riskOffProbabilityPct": 73.88185587401416,
-      "crash5d5pctProbabilityPct": 57.7190660420013,
-      "crash5d10pctProbabilityPct": 22.220928821586455,
-      "elsRiskScore": 64.60605503314734,
+      "riskOffProbabilityPct": 79.09631407511945,
+      "crash5d5pctProbabilityPct": 71.4910202662417,
+      "crash5d10pctProbabilityPct": 30.08907728522402,
+      "elsRiskScore": 66.04587761240563,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6463,10 +6477,10 @@
       "kospiReturn20dPct": 0.15647431182186367,
       "realizedVol20dPct": 57.2602271669347,
       "drawdownFrom60dHighPct": -24.429452669992035,
-      "riskOffProbabilityPct": 74.08341982980798,
-      "crash5d5pctProbabilityPct": 64.43154756328698,
-      "crash5d10pctProbabilityPct": 24.37812014911668,
-      "elsRiskScore": 68.15890272167222,
+      "riskOffProbabilityPct": 75.48863399469765,
+      "crash5d5pctProbabilityPct": 75.20002806726977,
+      "crash5d10pctProbabilityPct": 25.85174956420775,
+      "elsRiskScore": 68.69927681788774,
       "baselineRiskOffSignal": 0
     },
     {
@@ -6475,10 +6489,10 @@
       "kospiReturn20dPct": -4.275753090900158,
       "realizedVol20dPct": 60.4622627672779,
       "drawdownFrom60dHighPct": -28.479350140942138,
-      "riskOffProbabilityPct": 74.90919253899688,
-      "crash5d5pctProbabilityPct": 55.055133768747766,
-      "crash5d10pctProbabilityPct": 27.769185730605823,
-      "elsRiskScore": 70.5908584935847,
+      "riskOffProbabilityPct": 73.01089091469741,
+      "crash5d5pctProbabilityPct": 69.8468878633032,
+      "crash5d10pctProbabilityPct": 30.15828966021295,
+      "elsRiskScore": 69.7837886615348,
       "baselineRiskOffSignal": 1
     },
     {
@@ -6487,19 +6501,31 @@
       "kospiReturn20dPct": 0.6026860111753685,
       "realizedVol20dPct": 59.274726780837895,
       "drawdownFrom60dHighPct": -27.534275207176474,
-      "riskOffProbabilityPct": 75.81409048126102,
-      "crash5d5pctProbabilityPct": 64.13133555537772,
-      "crash5d10pctProbabilityPct": 21.00673235746501,
-      "elsRiskScore": 65.46946942244321,
+      "riskOffProbabilityPct": 74.16861884905269,
+      "crash5d5pctProbabilityPct": 71.54960849039932,
+      "crash5d10pctProbabilityPct": 29.030064774522906,
+      "elsRiskScore": 64.85753642132218,
+      "baselineRiskOffSignal": 0
+    },
+    {
+      "date": "2026-12-15",
+      "kospi": 5010.04,
+      "kospiReturn20dPct": 0.8364731265900316,
+      "realizedVol20dPct": 59.142540312043366,
+      "drawdownFrom60dHighPct": -29.245917197200367,
+      "riskOffProbabilityPct": 72.43897468618077,
+      "crash5d5pctProbabilityPct": 71.83941244798358,
+      "crash5d10pctProbabilityPct": 35.830150040162565,
+      "elsRiskScore": 68.12157406230229,
       "baselineRiskOffSignal": 0
     }
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261215T150004-1500-live",
-    "mode": "live",
-    "state": "reused",
-    "startedAt": "2026-12-15 15:00:04 KST",
-    "preparedAt": "2026-12-15 15:01:56 KST"
+    "runId": "20261215T153503-1535-full",
+    "mode": "full",
+    "state": "generated",
+    "startedAt": "2026-12-15 15:35:03 KST",
+    "preparedAt": "2026-12-15 15:39:30 KST"
   }
 }
