@@ -16,8 +16,10 @@ import urllib.parse
 import urllib.request
 
 if __package__:
+    from .issue_claims import flow_event
     from .issue_radar_llm import parsed_time
 else:
+    from issue_claims import flow_event
     from issue_radar_llm import parsed_time
 
 MIN_REPORTS = 3
@@ -85,6 +87,10 @@ def require_same_event(articles: list[dict], keywords: list[str]) -> None:
 def duplicate_event(candidate: dict, existing: dict) -> bool:
     if not candidate.get("title") or not existing.get("themeId") or candidate.get("themeId") != existing.get("themeId"):
         return False
+    flow = flow_event(candidate["title"])
+    prior_flow = flow_event(existing["title"])
+    if flow and prior_flow:
+        return flow == prior_flow
     if similar_headline(candidate, existing):
         return True
     terms = re.findall(r'"([^"]+)"', existing.get("query", ""))

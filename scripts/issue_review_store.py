@@ -227,6 +227,18 @@ class ReviewStore:
             return {row[0]: [state for state in ("active", "watch", "archived") if self._eligible(db, row[0], state, now)]
                     for row in db.execute("SELECT id FROM issues")}
 
+    def recent_rejections(self, now: datetime) -> list[dict]:
+        """개인 반려 시각부터 7일간 제목과 주제만 로컬 탐색에 전달한다."""
+        with self.transaction() as db:
+            rows = db.execute("SELECT payload FROM audit WHERE action='rejected' AND at>? AND at<=? ORDER BY at DESC",
+                              ((now - timedelta(days=7)).isoformat(), now.isoformat()))
+            result = []
+            for record in rows:
+                item = json.loads(record[0]).get("proposal", {})
+                if item.get("action") == "new":
+                    result.append({"themeId": item["themeId"], "title": item["title"]})
+            return result
+
     def add_proposal(self, payload: dict, now: datetime) -> str | None:
         """동일 후보의 반복 알림과 승인 전 내용 변경을 막습니다."""
         require_corroboration(payload["evidence"], now)

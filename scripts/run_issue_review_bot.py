@@ -298,13 +298,16 @@ def handle_update(store: ReviewStore, bot, update: dict, now):
             lines.append(f"{stamp} · {DISCOVERY_LABEL.get(row['status'], row['status'])} · 기사 {row.get('reviewedArticles', 0)}건 · 제안 {row.get('modelCandidates', 0)}건 · 상정 {row.get('proposed', 0)}건")
             if row.get("noCandidateReason"):
                 lines.append(row["noCandidateReason"])
+            for item in row.get("followups", [])[:2]:
+                lines.append(f"후속 · {item['issue']} → {item['headline']}")
             if row.get("status") in {"partial", "failed"}:
                 lines.extend(discovery_diagnostics(row))
             if row.get("eventReviews"):
                 lines.append(f"사건 재검증 {row['eventReviews']}건 · 추가 검색 {row.get('targetedQueries', 0)}회")
             for reason, count in row.get("rejectionReasons", {}).items():
                 lines.append(f"제외: {reason} {count}건")
-        bot.call("sendMessage", chat_id=chat["id"], text="\n".join(lines) if rows else "아직 저장된 탐색 기록 없음")
+        message = "\n".join(lines) if rows else "아직 저장된 탐색 기록 없음"
+        bot.call("sendMessage", chat_id=chat["id"], text=message if len(message) <= 4000 else message[:3970] + "\n이전 기록 일부 생략")
     elif text in {"/status", "/start", "/help"}:
         last = store.get("discovery", {})
         text = (f"시장 이슈 개인 승인함\n탐색: 매일 07:45 · 12:45 · 16:20 KST\n검토 대기 {len(store.pending(now))}건\n"

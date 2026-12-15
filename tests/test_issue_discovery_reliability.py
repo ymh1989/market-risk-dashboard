@@ -16,6 +16,40 @@ from scripts import run_issue_review_bot as bot_module
 from scripts.check_issue_discovery import check
 from scripts import install_issue_review_launchd as installer
 from test_issue_review import NOW, THEME, FakeBot, enroll, news, radar, new_payload, store
+from test_issue_review import callback
+from scripts.issue_claims import verify_claims
+from scripts.issue_evidence import duplicate_event
+
+
+@pytest.mark.parametrize("claim", [
+    "외국인 5일 순매도가 -237조로 기록적 유출", "외국인 237조 순매도",
+    "기관 올해 237조원 순매도", "외국인 올해 237억원 순매도",
+    "외국인 올해 237조원 순매수", "외국인 올해 237조달러 순매도",
+    "코스닥 5%대 급락", "코스피 5%p 폭락", "외국인 5거래일 연속 순매도",
+])
+def test_claims_never_mix_periods_units_or_subjects(claim):
+    articles = [{"title": "외국인, 올해 한국 주식 237조원 '순매도'…역대 최대 규모 - 청년일보"},
+                {"title": "또다시 ‘검은 금요일’...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매도 - 위키리크스한국"}]
+    verify_claims("외국인 올해 237조 순매도. 코스피 5%대 폭락. 외국인 2.7조원 순매도", articles)
+    with pytest.raises(ValueError):
+        verify_claims(claim, articles)
+
+
+def test_flow_direction_and_market_are_distinct():
+    existing = {"themeId": "flow", "title": "코스피 외국인 순매도 2.5조·반도체주 급락"}
+    for title, result in [("외인 3조 팔자에 코스피 하락", True), ("기관 코스피 순매도", False),
+                          ("코스닥 외인 순매도", False), ("코스피 외국인 순매수", False),
+                          ("코스피 외국인 순매수 2.5조·반도체주 급락", False)]:
+        assert duplicate_event({"title": title, "themeId": "flow"}, existing) is result
+
+
+def test_flow_amount_can_reference_one_market_but_not_another_actor():
+    evidence = [{"title": "코스피, 美 기술주 급락에도 2% 상승…외국인 1조원 순매도에 반등 지속성은 미지수"}]
+    verify_claims("코스피 외국인 1조 매도에도 반등 지속성 불명확", evidence)
+    with pytest.raises(ValueError):
+        verify_claims("코스피 기관 1조 매도", evidence)
+    with pytest.raises(ValueError):
+        verify_claims("코스닥 외국인 1조 매도", evidence)
 
 
 def draft():
@@ -42,6 +76,25 @@ class Selector:
 def inspect(articles, now):
     return [{**a, "sourceCheck": {**news(now)[i % 3]["sourceCheck"], "contentHash": a["id"],
                                  "publisher": f"{a['id']}.example"}} for i, a in enumerate(articles)]
+
+
+@pytest.mark.parametrize("choice", ["a", "r"])
+def test_approved_followup_or_private_cooldown_never_creates_proposal(store, choice):
+    enroll(store)
+    payload = new_payload(store)
+    payload["title"] = payload["definition"]["title"] = draft()["title"]
+    assert store.decide(callback(store, payload, action=choice), NOW) in {"approved", "rejected"}
+    snapshot = store.public_snapshot()
+    selector = Selector()
+    result = discovery.discover(store, [THEME], NOW, fetcher=lambda *_: news(), selector=selector, inspector=inspect)
+    assert result["status"] == "ok" and not result["proposed"] and not store.pending(NOW)
+    assert snapshot == store.public_snapshot()
+    if choice == "r":
+        assert not result["targetedQueries"]
+        assert selector.packets[0]["recentlyRejected"] == [{"themeId": "europe", "title": draft()["title"]}]
+        assert not store.recent_rejections(NOW + timedelta(days=7))
+    else:
+        assert result["followups"][0]["issue"] == draft()["title"]
 
 
 def test_single_article_seed_is_enriched_without_relaxing_three_sources(store):

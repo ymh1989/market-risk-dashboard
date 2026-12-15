@@ -17,7 +17,7 @@ SYSTEM = """시장 이슈 후보를 반증 관점에서 검토한다. 모든 후
 후보의 핵심 주장이 과장되거나 틀리면 verdict=unsupported. 별개 사건을 섞었으면 mixed.
 기사 수가 부족하면 insufficient. 제목만으로 지지되는 같은 사건의 기사 3개 이상일 때만 supported.
 같은 사건을 직접 뒷받침하는 기사는 3개에서 멈추지 말고 최대 6개까지 선택한다. 다른 매체·제목을 우선한다.
-evidence에는 기사 ID와 해당 제목에서 그대로 복사한 연속 문구 quote를 넣는다. 해설·의역은 quote가 아니다.
+evidence에는 기사 ID와 매체명 앞까지의 제목 전체를 quote로 넣는다. 숫자·구두점까지 원문 그대로 넣는다.
 독립 매체 여부는 별도 원문 검증에서 판단한다. verdict가 supported라도 자동 승인되지 않는다."""
 
 
@@ -63,7 +63,7 @@ def review_candidate(client, row: dict, action: str, articles: list[dict], regis
                   "evidence": {"type": "array", "minItems": 0, "maxItems": 6, "items": {
                       "type": "object", "additionalProperties": False, "required": ["id", "quote"],
                       "properties": {"id": {"enum": [a["id"] for a in articles]},
-                                     "quote": {"type": "string", "minLength": 4, "maxLength": 160}}}}}}
+                                     "quote": {"enum": [a["title"].split(" - ")[0][:160].strip() for a in articles]}}}}}}
     packet = {"task": "event-evidence-review", "action": action, "candidate": row,
               "articles": [{k: a[k] for k in ("id", "title", "source", "publishedAt")} for a in articles]}
     if action != "new":
