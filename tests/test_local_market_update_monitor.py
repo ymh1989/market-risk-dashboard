@@ -11,6 +11,7 @@ from scripts.send_operations_alert import (
     format_schedule_alert,
     operations_bot_token,
     operations_chat_ids,
+    read_log_tail,
 )
 
 
@@ -197,6 +198,39 @@ def test_alert_copy_prompt_keeps_run_log_directory(tmp_path):
         elapsed_minutes=35, state="실패", log_file=str(log),
     )
     assert f"logs/local-market-update-state/{log.name}" in message
+
+
+def test_duplicate_deployment_errors_are_counted_without_hiding_later_messages(tmp_path, monkeypatch):
+    log = tmp_path / "live.err.log"
+    monkeypatch.setenv("FRED_API_KEY", "secret-key")
+    log.write_text("조회 오류 secret-key\n" + "게시 검증 실패: manifest 불일치 · 기대 1200 · 현재 1100\n" * 60
+                   + "시간 초과\n후보 보관\n")
+    tail = read_log_tail(log)
+    assert tail.count("manifest 불일치") == 1
+    assert "총 60회" in tail
+    assert "secret-key" not in tail
+    assert tail.endswith("시간 초과\n후보 보관")
+    assert read_log_tail(log, lines=2) == "시간 초과\n후보 보관"
+    message = format_schedule_alert(scheduled_at=datetime(2026, 12, 10, 12, 0, tzinfo=KST),
+                                    mode="live", elapsed_minutes=13,
+                                    state="실행 실패 · 단계 GitHub Pages 확인 · 종료코드 1", log_file=str(log))
+    assert "조회 오류" not in message
+    assert "총 60회" in message and "시간 초과" in message
+
+
+@pytest.mark.parametrize("run_id", ["20260826T153500-1535-full", "20260827T150000-1500-live", ""])
+def test_missing_or_wrong_slot_log_never_exposes_unrelated_errors(tmp_path, monkeypatch, capsys, run_id):
+    state = tmp_path / "logs/local-market-update-state"
+    state.mkdir(parents=True)
+    (state / "2026-08-27-15:35.failed").write_text(f"stage=게시 확인\nexitCode=1\nrunId={run_id}\n")
+    (state / f"{run_id}.err.log").write_text("다른 예약의 오류")
+    (tmp_path / "logs/local-market-update.err.log").write_text("이전 실행 오류")
+    monkeypatch.setenv("LOCAL_MARKET_UPDATE_TIMES", "15:35")
+    monkeypatch.setattr("sys.argv", ["monitor", "--root", str(tmp_path), "--now", "2026-08-27T16:20:00+09:00", "--dry-run"])
+    monitor.main()
+    text = capsys.readouterr().out
+    assert "해당 예약의 실행 로그 없음" in text
+    assert "다른 예약의 오류" not in text and "이전 실행 오류" not in text
 
 
 def test_operations_alert_never_falls_back_to_risk_news_credentials():

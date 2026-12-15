@@ -408,7 +408,8 @@ record_schedule_failure() {
 
 cleanup() {
   local exit_code="$?"
-  if (( exit_code != 0 )); then
+  # 잠금을 얻지 못한 중복 실행은 선행 작업의 실행·실패 기록을 건드리지 않습니다.
+  if (( exit_code != 0 && LOCK_ACQUIRED )); then
     record_schedule_failure "$exit_code" || true
   fi
   if (( LOCK_ACQUIRED )); then

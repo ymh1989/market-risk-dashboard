@@ -266,6 +266,42 @@ def test_verify_only_rejects_mixed_files_and_keeps_failure_record(candidate, tmp
     assert not (tmp_path / "runtime/logs/local-market-update-state/delivery").exists()
 
 
+@pytest.mark.parametrize("change", ["start", "finish", "superseded"])
+def test_verify_only_yields_to_scheduled_run_during_remote_check(candidate, tmp_path, monkeypatch, change):
+    record = make_record(candidate, tmp_path)
+    logs = tmp_path / "runtime/logs"
+    lock = logs / ".local-market-update.lock"
+    state = logs / "local-market-update-state"
+    state.mkdir()
+    done = state / "2026-09-23-15:35.done"
+
+    def verify(root, url):
+        assert not lock.exists()
+        if change == "start":
+            lock.mkdir()
+        elif change == "finish":
+            done.write_text("2026-09-23 15:45:30 KST\n")
+        else:
+            record.write_text(json.dumps({**json.loads(record.read_text()), "status": "superseded"}))
+
+    monkeypatch.setattr(recovery, "verify_remote_publication", verify)
+    with pytest.raises(PublicationError, match="정기 갱신이 실행 중|다른 완료 기록|복구 기록이 변경"):
+        recovery.retry_publication(record, verify_only=True, attempts=1)
+    assert lock.exists() == (change == "start")
+    assert (done.read_text() if done.exists() else "") == ("2026-09-23 15:45:30 KST\n" if change == "finish" else "")
+    assert not (state / "delivery").exists()
+    assert json.loads(record.read_text())["status"] == ("superseded" if change == "superseded" else "pending")
+
+
+@pytest.mark.parametrize("mode", ["publish", "verify_only"])
+def test_superseded_record_never_reopens(candidate, tmp_path, monkeypatch, mode):
+    record = make_record(candidate, tmp_path)
+    record.write_text(json.dumps({**json.loads(record.read_text()), "status": "superseded"}))
+    monkeypatch.setattr(recovery, "verify_remote_publication", lambda *a: pytest.fail("과거 게시 재확인 금지"))
+    with pytest.raises(PublicationError, match="후속 게시로 대체"):
+        recovery.retry_publication(record, attempts=1, **{mode: True})
+
+
 def test_recovery_does_not_overwrite_another_attempt_for_same_slot(candidate, tmp_path, monkeypatch):
     record = make_record(candidate, tmp_path)
     mock_remote(monkeypatch, candidate)

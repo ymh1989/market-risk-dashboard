@@ -57,6 +57,18 @@ def validate_recovery_record(record: dict) -> tuple[Path, dict]:
     return root, manifest
 
 
+def _wait_for_publication(root: Path, url: str, attempts: int, interval: float) -> None:
+    """게시 파일이 모두 일치해야 반환하며 마지막 검증 오류를 보존합니다."""
+    for attempt in range(attempts):
+        try:
+            verify_remote_publication(root, url)
+            return
+        except PublicationError:
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(interval)
+
+
 def retry_publication(
     record_path: Path, *, publish: bool = False, verify_only: bool = False,
     url: str = "https://ymh1989.github.io/market-risk-dashboard",
@@ -72,11 +84,20 @@ def retry_publication(
     if not publish and not verify_only:
         return manifest
     lock = Path(record["runtimeRoot"]) / "logs" / ".local-market-update.lock"
+    if record.get("status") == "superseded":
+        raise PublicationError("후속 게시로 대체된 과거 실행은 복구하지 않습니다.")
+    if verify_only:
+        # 감시기의 원격 조회가 다음 예약 작업의 시작을 막지 않도록 기록할 때만 잠급니다.
+        if lock.exists():
+            raise PublicationError("정기 갱신이 실행 중입니다. 종료 후 다시 확인하세요.")
+        _wait_for_publication(root, url, attempts, interval)
     try:
         lock.mkdir()
     except FileExistsError:
         raise PublicationError("정기 갱신이 실행 중입니다. 종료 후 게시를 재시도하세요.") from None
     try:
+        if json.loads(record_path.read_text(encoding="utf-8")) != record:
+            raise PublicationError("복구 기록이 변경되어 이전 상태로 완료 처리하지 않습니다.")
         if publish:
             remote, branch = record["remote"], record["branch"]
             git(root, "fetch", remote, branch)
@@ -95,24 +116,15 @@ def retry_publication(
                         "user.email=local-market-risk-bot@users.noreply.github.com",
                         "commit", "-m", "Recover verified market publication")
                 git(root, "push", remote, f"HEAD:{branch}")
-        last_error = None
-        for attempt in range(attempts):
-            try:
-                verify_remote_publication(root, url)
-                last_error = None
-                break
-            except PublicationError as error:
-                last_error = error
-                if attempt + 1 < attempts:
-                    time.sleep(interval)
-        if last_error is not None:
-            raise last_error
+            _wait_for_publication(root, url, attempts, interval)
         state = Path(record["runtimeRoot"]) / "logs" / "local-market-update-state"
         scheduled = record.get("scheduledTime", "")
         done = None
         if re.fullmatch(r"\d{2}:\d{2}", scheduled):
             day = datetime.fromisoformat(record["startedAt"][:10]).date().isoformat()
             done = state / f"{day}-{scheduled}.done"
+            if done.exists() and record["runId"] not in done.read_text(encoding="utf-8").split():
+                raise PublicationError("같은 예약에 다른 완료 기록이 있어 이전 후보로 덮어쓰지 않습니다.")
             for suffix in ("failed", "running"):
                 marker = state / f"{day}-{scheduled}.{suffix}"
                 if marker.exists():

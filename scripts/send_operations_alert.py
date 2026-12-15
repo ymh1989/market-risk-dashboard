@@ -6,7 +6,9 @@ import json
 import os
 import urllib.parse
 import urllib.request
+from collections import deque
 from datetime import datetime, timedelta, timezone
+from itertools import groupby
 from pathlib import Path
 from typing import Mapping
 
@@ -66,11 +68,23 @@ def _redact(text: str) -> str:
 
 
 def read_log_tail(path: str | Path, lines: int = 8) -> str:
+    """연속으로 같은 오류가 반복되면 횟수를 붙여 마지막 진단 내용을 보존합니다."""
     log_path = Path(path)
-    if not log_path.exists():
+    try:
+        with log_path.open("rb") as handle:
+            size = handle.seek(0, os.SEEK_END)
+            if size > 65536:
+                handle.seek(-65536, os.SEEK_END)
+                handle.readline(65536)
+            else:
+                handle.seek(0)
+            content = handle.read(65536).decode("utf-8", errors="replace")
+    except OSError:
         return "로그 파일 없음"
-    values = [line.strip() for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()]
-    compact = [line for line in values if line][-lines:]
+    compact = deque(maxlen=lines)
+    for line, group in groupby(line.strip() for line in content.splitlines() if line.strip()):
+        count = sum(1 for _ in group)
+        compact.append(f"{line} (총 {count}회)" if count > 1 else line)
     return _redact("\n".join(compact))[-1400:] or "로그 내용 없음"
 
 
@@ -115,18 +129,24 @@ def format_schedule_alert(
     mode: str,
     elapsed_minutes: int,
     state: str,
-    log_file: str,
+    log_file: str | None,
 ) -> str:
     """정기 갱신이 허용 시간을 넘긴 상황을 짧은 운영 알림으로 만든다."""
 
     slot = scheduled_at.astimezone(KST)
-    log_tail = read_log_tail(log_file)
-    display_path = Path(log_file)
-    log_hint = (
-        f"logs/local-market-update-state/{display_path.name}"
-        if display_path.parent.name == "local-market-update-state"
-        else f"logs/{display_path.name}"
-    )
+    if log_file:
+        log_tail = read_log_tail(log_file)
+        if "GitHub Pages 확인" in state and "게시 검증 실패:" in log_tail:
+            log_tail = log_tail[log_tail.index("게시 검증 실패:"):]
+        display_path = Path(log_file)
+        log_hint = (
+            f"logs/local-market-update-state/{display_path.name}"
+            if display_path.parent.name == "local-market-update-state"
+            else f"logs/{display_path.name}"
+        )
+    else:
+        log_tail = "해당 예약의 실행 로그 없음"
+        log_hint = "logs/local-market-update.err.log의 해당 시간대 기록"
     codex_prompt = (
         f"market-lab {slot.strftime('%Y-%m-%d %H:%M')} {mode} 정기 갱신 지연을 점검해줘. "
         f"현재상태={state}, 경과={elapsed_minutes}분. {log_hint}와 "

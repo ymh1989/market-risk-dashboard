@@ -1,6 +1,8 @@
-name: Recover failed Pages deployment
+name: Pages 배포 확인 및 복구
 
 on:
+  push:
+    branches: [main]
   workflow_run:
     workflows: [pages build and deployment]
     types: [completed]
@@ -11,25 +13,29 @@ permissions:
   actions: write
 
 concurrency:
-  group: pages-recovery-${{ github.event.workflow_run.id }}
+  group: pages-recovery-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
   retry-deploy:
+    name: 게시 버전 확인
     if: >-
-      github.event.workflow_run.conclusion == 'failure' &&
+      (github.event_name == 'push' && !github.event.deleted) ||
+      (github.event.workflow_run.conclusion == 'failure' &&
       github.event.workflow_run.run_attempt == 1 &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 9
     steps:
       # 실패한 산출물이나 외부 PR 코드를 실행하지 않고 기본 브랜치의 복구 도구만 사용합니다.
-      - name: Check out trusted recovery code
+      - name: 기본 브랜치에서 확인 도구 준비
         uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - name: Retry only the failed Pages deployment
+          sparse-checkout: scripts/retry_failed_pages_deployment.py
+          sparse-checkout-cone-mode: false
+      - name: 배포 결과 확인 및 실패 시 1회 재시도
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/retry_failed_pages_deployment.py

@@ -71,6 +71,26 @@ def test_regular_scheduled_run_is_unchanged(tmp_path):
     assert "slot=18:30" in result.stdout
 
 
+def test_duplicate_update_cannot_replace_active_run_state(tmp_path):
+    source = SCRIPT.read_text(encoding="utf-8")
+    snippet = source[source.index("record_schedule_failure() {"):source.index("LOCK_ACQUIRED=1\n")]
+    lock = tmp_path / "lock"
+    lock.mkdir()
+    running = tmp_path / "slot.running"
+    running.write_text("runId=existing\n")
+    failure = tmp_path / "slot.failed"
+    result = subprocess.run(
+        ["/bin/bash", "-c", "set -Eeuo pipefail\nkst_now() { echo now; }\n" + snippet],
+        env={**os.environ, "SCHEDULE_RUNNING_FILE": str(running), "SCHEDULE_FAILED_FILE": str(failure),
+             "SCHEDULE_STATE_FILE": str(tmp_path / "slot.done"), "RUN_ID": "duplicate",
+             "LOCK_DIR": str(lock), "LOCK_ACQUIRED": "0", "WORKTREE": ""},
+        text=True, capture_output=True, timeout=5,
+    )
+    assert result.returncode == 1 and "다른 로컬" in result.stderr
+    assert running.read_text() == "runId=existing\n"
+    assert lock.is_dir() and not failure.exists()
+
+
 def test_runtime_uses_calendar_before_query_and_keeps_failure_audit():
     source = SCRIPT.read_text(encoding="utf-8")
     krx = source.split('elif [[ "$UPDATE_MODE" == "krx" ]]; then', 1)[1]

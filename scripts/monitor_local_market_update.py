@@ -154,9 +154,12 @@ def _read_failure_state(path: Path) -> str | None:
 
 def _run_log(state_dir: Path, state_key: str) -> Path | None:
     """실패·실행 중 표식에 연결된 안전한 실행별 로그만 선택한다."""
+    day, slot = state_key.rsplit("-", 1)
+    date_stamp = day.replace("-", "")
+    slot_stamp = slot.replace(":", "")
     for suffix in ("failed", "running"):
         run_id = _read_state(state_dir / f"{state_key}.{suffix}").get("runId", "")
-        if not re.fullmatch(r"\d{8}T\d{6}-(?:\d{4}|manual)-(?:fast|full|live|krx)", run_id):
+        if not re.fullmatch(rf"{date_stamp}T\d{{6}}-{slot_stamp}-(?:fast|full|live|krx)", run_id):
             continue
         log = state_dir / f"{run_id}.err.log"
         if log.is_file() and log.resolve().parent == state_dir.resolve():
@@ -275,6 +278,8 @@ def reconcile_late_publication(root: Path, now: datetime, url: str) -> list[str]
                 lock = root / "logs/.local-market-update.lock"
                 lock.mkdir()
                 try:
+                    if json.loads(path.read_text(encoding="utf-8")) != record:
+                        return []
                     record.update(status="superseded", supersededBy=replacement["runId"],
                                   supersededAt=now.astimezone(KST).isoformat(),
                                   replacementPublishedAt=replacement["publishedAt"])
@@ -310,7 +315,6 @@ def main() -> None:
     load_env_file(root / ".env")
     state_dir = root / "logs" / "local-market-update-state"
     alert_dir = root / "logs" / "local-market-update-alert-state"
-    log_file = root / "logs" / "local-market-update.err.log"
     now = _parse_now(args.now)
     if not args.dry_run:
         reconcile_late_publication(root, now, os.environ.get(
@@ -337,7 +341,7 @@ def main() -> None:
             mode=alert.mode,
             elapsed_minutes=alert.elapsed_minutes,
             state=alert.state,
-            log_file=str(alert.log_file or log_file),
+            log_file=str(alert.log_file) if alert.log_file else None,
         )
         if args.dry_run:
             print(message)

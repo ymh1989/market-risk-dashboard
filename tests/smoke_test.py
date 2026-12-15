@@ -346,8 +346,6 @@ def test_dashboard_contract():
                 for point in item["trajectory"]
             )
 
-    print("Smoke tests passed")
-
 
 def test_watch_badge_keeps_readable_contrast():
     styles = STYLES_FILE.read_text(encoding="utf-8")
@@ -960,7 +958,10 @@ def test_market_breadth_dashboard_contract():
     assert 'loadJson("./data/kb-market-funds.json")' in app_source
     assert "신용잔고와 고객예탁금" in app_source
     assert "레버리지 부담과 완충력" in app_source
-    assert "선택 기간 첫날=100" in app_source
+    balance = app_source.split("function renderFundingBalanceChart", 1)[1].split("function renderFundingPressureChart", 1)[0]
+    assert "기간 첫날=100" in balance and "잔액: 조원" in balance
+    assert "(point.customerDepositsTrillion / firstDeposits) * 100" in balance
+    assert "(point.creditBalanceTrillion / firstCredit) * 100" in balance
     assert ".breadth-funding-panel" in styles
     assert ".breadth-chart__funding-deposits" in styles
     assert ".breadth-chart__funding-score" in styles
@@ -1204,13 +1205,15 @@ def test_pipeline_status_contract():
     assert quality["summary"]["error"] == 0
 
 
+def run_smoke_tests():
+    """정기 게시 환경에서도 이 파일의 모든 점검을 추가 패키지 없이 실행합니다."""
+    if not __debug__:
+        raise RuntimeError("게시 점검에는 assert가 활성화된 Python이 필요합니다.")
+    checks = [func for name, func in globals().items() if name.startswith("test_") and callable(func)]
+    for check in checks:
+        check()
+    print(f"대시보드 게시 점검 {len(checks)}개 통과")
+
+
 if __name__ == "__main__":
-    test_dashboard_contract()
-    test_watch_badge_keeps_readable_contrast()
-    test_ui_hierarchy_and_accessibility_contract()
-    test_korean_copy_uses_structured_lists_and_contextual_wrapping()
-    test_operation_mode_distinguishes_active_and_completed_runs()
-    test_operations_page_exposes_daily_schedule_overview()
-    test_dashboard_data_requests_bypass_stale_cache()
-    test_snow_lab_easter_egg_contract()
-    test_pipeline_status_contract()
+    run_smoke_tests()
