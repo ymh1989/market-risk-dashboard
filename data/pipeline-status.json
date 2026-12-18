@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18 10:01:27 KST",
+  "generatedAt": "2026-12-18 11:01:49 KST",
   "current": {
-    "runId": "20261218T100004-1000-live",
+    "runId": "20261218T110006-1100-live",
     "status": "success",
     "mode": "live",
     "trigger": "scheduled",
-    "scheduledTime": "10:00",
-    "startedAt": "2026-12-18 10:00:04 KST",
-    "completedAt": "2026-12-18 10:01:27 KST",
-    "durationSeconds": 83,
+    "scheduledTime": "11:00",
+    "startedAt": "2026-12-18 11:00:06 KST",
+    "completedAt": "2026-12-18 11:01:49 KST",
+    "durationSeconds": 103,
     "statusScope": "calculation",
-    "calculationCompletedAt": "2026-12-18 10:01:27 KST",
-    "calculationDurationSeconds": 83,
+    "calculationCompletedAt": "2026-12-18 11:01:49 KST",
+    "calculationDurationSeconds": 103,
     "publicationStatus": "awaiting-verification",
     "publishedAt": null,
     "endToEndDurationSeconds": null,
     "dataAsOf": "2026-12-18",
-    "dashboardGeneratedAt": "2026-12-18 10:00:57 KST",
+    "dashboardGeneratedAt": "2026-12-18 11:00:56 KST",
     "mlGeneratedAt": "2026-12-18 07:32 KST",
-    "qualityScore": 97.7,
+    "qualityScore": 97.9,
     "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다."
   },
   "schedule": {
@@ -185,7 +185,7 @@
       "id": "validation",
       "label": "품질검증",
       "status": "success",
-      "durationSeconds": 0,
+      "durationSeconds": 1,
       "detail": "대시보드 계약·정렬·가독성·캐시 검증"
     },
     {
@@ -307,7 +307,7 @@
       "id": "dashboard",
       "label": "시장리스크",
       "status": "ok",
-      "generatedAt": "2026-12-18 10:00:57 KST"
+      "generatedAt": "2026-12-18 11:00:56 KST"
     },
     {
       "id": "ml",
@@ -349,7 +349,7 @@
       "id": "kb-funds",
       "label": "FreeSIS·KB 증시주변자금",
       "status": "ok",
-      "generatedAt": "2026-12-18 10:00:07 KST"
+      "generatedAt": "2026-12-18 11:00:08 KST"
     },
     {
       "id": "breadth",
@@ -361,24 +361,24 @@
       "id": "quality",
       "label": "데이터 완비성",
       "status": "ok",
-      "generatedAt": "2026-12-18 10:01:27 KST"
+      "generatedAt": "2026-12-18 11:01:48 KST"
     }
   ],
   "quality": {
     "status": "warning",
-    "score": 97.7,
+    "score": 97.9,
     "referenceDate": "2026-12-18",
     "summary": {
       "checks": 266,
-      "ok": 254,
-      "warning": 12,
+      "ok": 255,
+      "warning": 11,
       "error": 0,
       "sourceSeriesExpected": 102,
       "sourceSeriesPresent": 102,
       "freshSeries": 101,
       "staleSeries": 1,
       "fallbackSeries": 16,
-      "actionRequired": 12,
+      "actionRequired": 11,
       "information": 13
     },
     "issues": [
@@ -448,20 +448,24 @@
         "detail": "시장지표 2026-12-18 · ML 2026-12-17"
       },
       {
-        "id": "cross:naver-yahoo-domestic-values",
-        "category": "alignment",
-        "label": "국내주식 Yahoo·Naver 가격",
-        "status": "warning",
-        "attention": "action",
-        "detail": "동일 기준일 비교 7개 · 최대 kodex_leverage 2.62% · 장중 시차 감안"
-      },
-      {
         "id": "cache:naver-market-live:coverage",
         "category": "cache",
         "label": "시장지표 최신 스냅샷",
         "status": "warning",
         "attention": "action",
         "detail": "27/28개 · 누락 fr_de_10y_spread"
+      },
+      {
+        "id": "cache:naver-market-live:scfi",
+        "category": "cache",
+        "label": "시장지표 최신값/scfi",
+        "status": "warning",
+        "attention": "action",
+        "detail": "2026-12-04 · 3,606.4400 · 원천표기 실시간 · live",
+        "lastDate": "2026-12-04",
+        "lagBusinessDays": 10,
+        "calendarBasis": "weekdays",
+        "reason": null
       }
     ],
     "notices": [
@@ -624,7 +628,7 @@
       "id": "ai-roi",
       "title": "AI 투자 ROI 회의론",
       "status": "주의",
-      "score": 61.9,
+      "score": 61.8,
       "tone": "caution",
       "decision": "기존 가중지표 유지",
       "operation": "실적 발표 뒤 수요지표와 반도체 가격신호의 동행 여부 재점검"
@@ -651,7 +655,7 @@
       "id": "domestic-funding-leverage",
       "title": "국내 레버리지·대기자금",
       "status": "관찰",
-      "score": 47.8,
+      "score": 47.1,
       "tone": "watch",
       "decision": "직접 시장통계 관찰",
       "operation": "연결일 이후 일별 누적 · 60개 관측과 OOS 검증 전 가중치 0 유지"
@@ -659,9 +663,9 @@
     {
       "id": "flow-deleveraging",
       "title": "옵션 헤지·디레버리징",
-      "status": "관찰",
-      "score": 40.2,
-      "tone": "watch",
+      "status": "확산 미확인",
+      "score": 39.5,
+      "tone": "good",
       "decision": "관찰지표 보강",
       "operation": "신규 2개 카드는 가중치 0 · OOS와 내부 포지션 대조 전 승격 금지"
     },
@@ -677,6 +681,27 @@
   ],
   "history": [
     {
+      "runId": "20261218T110006-1100-live",
+      "status": "success",
+      "mode": "live",
+      "trigger": "scheduled",
+      "scheduledTime": "11:00",
+      "startedAt": "2026-12-18 11:00:06 KST",
+      "completedAt": "2026-12-18 11:01:49 KST",
+      "durationSeconds": 103,
+      "statusScope": "calculation",
+      "calculationCompletedAt": "2026-12-18 11:01:49 KST",
+      "calculationDurationSeconds": 103,
+      "publicationStatus": "awaiting-verification",
+      "publishedAt": null,
+      "endToEndDurationSeconds": null,
+      "dataAsOf": "2026-12-18",
+      "dashboardGeneratedAt": "2026-12-18 11:00:56 KST",
+      "mlGeneratedAt": "2026-12-18 07:32 KST",
+      "qualityScore": 97.9,
+      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다."
+    },
+    {
       "runId": "20261218T100004-1000-live",
       "status": "success",
       "mode": "live",
@@ -688,14 +713,15 @@
       "statusScope": "calculation",
       "calculationCompletedAt": "2026-12-18 10:01:27 KST",
       "calculationDurationSeconds": 83,
-      "publicationStatus": "awaiting-verification",
-      "publishedAt": null,
-      "endToEndDurationSeconds": null,
+      "publicationStatus": "verified",
+      "publishedAt": "2026-12-18 10:02:08 KST",
+      "endToEndDurationSeconds": 125,
       "dataAsOf": "2026-12-18",
       "dashboardGeneratedAt": "2026-12-18 10:00:57 KST",
       "mlGeneratedAt": "2026-12-18 07:32 KST",
       "qualityScore": 97.7,
-      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다."
+      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
+      "deploymentDurationSeconds": 42
     },
     {
       "runId": "20261218T090004-0900-live",
@@ -1318,58 +1344,36 @@
       "qualityScore": 99.4,
       "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
       "deploymentDurationSeconds": 51
-    },
-    {
-      "runId": "20261215T110004-1100-live",
-      "status": "success",
-      "mode": "live",
-      "trigger": "scheduled",
-      "scheduledTime": "11:00",
-      "startedAt": "2026-12-15 11:00:04 KST",
-      "completedAt": "2026-12-15 11:01:24 KST",
-      "durationSeconds": 80,
-      "statusScope": "calculation",
-      "calculationCompletedAt": "2026-12-15 11:01:24 KST",
-      "calculationDurationSeconds": 80,
-      "publicationStatus": "verified",
-      "publishedAt": "2026-12-15 11:02:05 KST",
-      "endToEndDurationSeconds": 122,
-      "dataAsOf": "2026-12-15",
-      "dashboardGeneratedAt": "2026-12-15 11:00:52 KST",
-      "mlGeneratedAt": "2026-12-15 07:32 KST",
-      "qualityScore": 99.1,
-      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
-      "deploymentDurationSeconds": 42
     }
   ],
   "lastVerifiedPublication": {
-    "runId": "20261218T090004-0900-live",
+    "runId": "20261218T100004-1000-live",
     "status": "success",
     "mode": "live",
     "trigger": "scheduled",
-    "scheduledTime": "09:00",
-    "startedAt": "2026-12-18 09:00:04 KST",
-    "completedAt": "2026-12-18 09:01:44 KST",
-    "durationSeconds": 100,
+    "scheduledTime": "10:00",
+    "startedAt": "2026-12-18 10:00:04 KST",
+    "completedAt": "2026-12-18 10:01:27 KST",
+    "durationSeconds": 83,
     "statusScope": "calculation",
-    "calculationCompletedAt": "2026-12-18 09:01:44 KST",
-    "calculationDurationSeconds": 100,
+    "calculationCompletedAt": "2026-12-18 10:01:27 KST",
+    "calculationDurationSeconds": 83,
     "publicationStatus": "verified",
-    "publishedAt": "2026-12-18 09:02:46 KST",
-    "endToEndDurationSeconds": 162,
+    "publishedAt": "2026-12-18 10:02:08 KST",
+    "endToEndDurationSeconds": 125,
     "dataAsOf": "2026-12-18",
-    "dashboardGeneratedAt": "2026-12-18 09:01:08 KST",
+    "dashboardGeneratedAt": "2026-12-18 10:00:57 KST",
     "mlGeneratedAt": "2026-12-18 07:32 KST",
-    "qualityScore": 98.1,
+    "qualityScore": 97.7,
     "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
-    "deploymentDurationSeconds": 62
+    "deploymentDurationSeconds": 42
   },
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261218T100004-1000-live",
+    "runId": "20261218T110006-1100-live",
     "mode": "live",
     "state": "generated",
-    "startedAt": "2026-12-18 10:00:04 KST",
-    "preparedAt": "2026-12-18 10:01:28 KST"
+    "startedAt": "2026-12-18 11:00:06 KST",
+    "preparedAt": "2026-12-18 11:01:49 KST"
   }
 }
