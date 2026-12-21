@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-19 07:32 KST",
+  "generatedAt": "2026-12-21 15:37 KST",
   "methodology": "각 지수별 20일 실현변동성, 252일 변동성 분위수, 20/60/252일 낙폭, 단기 하락 모멘텀, 고변동성 급등 신호를 0~100점으로 합성합니다. Basket 점수는 worst-of ELS 구조를 반영해 가장 높은 리스크 지수에 50% 가중합니다.",
   "basket": {
-    "score": 46.45,
+    "score": 46.87,
     "bucket": "정상",
     "tone": "watch",
     "worstIndex": "KOSPI200",
-    "secondWorstIndex": "NKY",
-    "averageIndexScore": 42.64,
-    "correlationScore": 19.98,
-    "interpretation": "KOSPI200가 basket 리스크를 가장 크게 끌어올리고, NKY가 두 번째 취약 지수입니다."
+    "secondWorstIndex": "SPX",
+    "averageIndexScore": 40.66,
+    "correlationScore": 20.72,
+    "interpretation": "KOSPI200가 basket 리스크를 가장 크게 끌어올리고, SPX가 두 번째 취약 지수입니다."
   },
   "issuanceHedgeMap": {
     "methodology": {
@@ -24,10 +24,10 @@
     },
     "singleStockMethodology": "삼성전자·SK하이닉스는 지수와 같은 공개 종가 기반 좌표계에 참고용으로 표시합니다. 단일종목의 실적·수급 이벤트, 갭 위험, 종목별 발행 재고와 헤지 한도는 별도 확인 대상입니다.",
     "basket": {
-      "opportunityScore": 68.75,
-      "hedgeBurdenScore": 49.66,
-      "stance": "헤지주의",
-      "tone": "caution",
+      "opportunityScore": 64.57,
+      "hedgeBurdenScore": 48.23,
+      "stance": "선별발행",
+      "tone": "watch",
       "topOpportunityIndex": "SPX",
       "topBurdenIndex": "KOSPI200",
       "interpretation": "SPX의 변동성에서 발행 조건 개선 여지가 가장 크고, KOSPI200가 기존 북의 헤지부담을 가장 크게 높입니다."
@@ -43,8 +43,8 @@
         "includedInStressEpisodes": true,
         "lastDate": "2026-12-18",
         "opportunityScore": 78.92,
-        "hedgeBurdenScore": 29.56,
-        "balanceScore": 59.7,
+        "hedgeBurdenScore": 29.61,
+        "balanceScore": 59.67,
         "stance": "발행기회",
         "tone": "good",
         "components": {
@@ -54,7 +54,7 @@
           "downsideMomentumScore": 0.0,
           "drawdownScore": 22.1,
           "gapShockScore": 59.1,
-          "correlationScore": 20.0
+          "correlationScore": 20.4
         },
         "interpretation": "상대적 쿠폰 여력이 높고 현재 낙폭·방향성 부담은 제한적입니다. 신규 발행 후보군으로 우선 검토할 수 있습니다.",
         "metrics": {
@@ -592,574 +592,8 @@
           {
             "date": "2026-12-18",
             "opportunityScore": 78.92,
-            "hedgeBurdenScore": 29.56,
-            "balanceScore": 59.7,
-            "stance": "발행기회",
-            "tone": "good"
-          }
-        ]
-      },
-      {
-        "id": "nky",
-        "label": "NKY",
-        "name": "Nikkei 225",
-        "region": "일본",
-        "assetType": "index",
-        "includedInBasket": true,
-        "includedInStressEpisodes": true,
-        "lastDate": "2026-12-18",
-        "opportunityScore": 71.05,
-        "hedgeBurdenScore": 42.25,
-        "balanceScore": 43.59,
-        "stance": "발행기회",
-        "tone": "good",
-        "components": {
-          "volPercentileScore": 81.0,
-          "volLevelScore": 67.9,
-          "volShockScore": 40.9,
-          "downsideMomentumScore": 0.0,
-          "drawdownScore": 55.2,
-          "gapShockScore": 63.2,
-          "correlationScore": 20.0
-        },
-        "interpretation": "상대적 쿠폰 여력이 높고 현재 낙폭·방향성 부담은 제한적입니다. 신규 발행 후보군으로 우선 검토할 수 있습니다.",
-        "metrics": {
-          "return1dPct": 1.05,
-          "return1wPct": 4.91,
-          "returnMtdPct": 0.53,
-          "returnYtdPct": 19.97,
-          "return3mPct": -7.12,
-          "return6mPct": -15.01,
-          "return20dPct": 1.59,
-          "realizedVol20dPct": 36.51,
-          "drawdown252dPct": -16.55
-        },
-        "trajectory": [
-          {
-            "date": "2026-09-10",
-            "opportunityScore": 22.71,
-            "hedgeBurdenScore": 28.83,
-            "balanceScore": 3.97,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-11",
-            "opportunityScore": 24.44,
-            "hedgeBurdenScore": 33.48,
-            "balanceScore": 2.68,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-14",
-            "opportunityScore": 23.34,
-            "hedgeBurdenScore": 35.68,
-            "balanceScore": 0.14,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-15",
-            "opportunityScore": 18.64,
-            "hedgeBurdenScore": 31.87,
-            "balanceScore": -2.08,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-16",
-            "opportunityScore": 13.68,
-            "hedgeBurdenScore": 24.51,
-            "balanceScore": -2.25,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-17",
-            "opportunityScore": 11.17,
-            "hedgeBurdenScore": 25.07,
-            "balanceScore": -5.12,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-18",
-            "opportunityScore": 13.72,
-            "hedgeBurdenScore": 22.38,
-            "balanceScore": -0.82,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-24",
-            "opportunityScore": 13.76,
-            "hedgeBurdenScore": 20.14,
-            "balanceScore": 0.67,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-25",
-            "opportunityScore": 14.11,
-            "hedgeBurdenScore": 19.23,
-            "balanceScore": 1.61,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-28",
-            "opportunityScore": 14.16,
-            "hedgeBurdenScore": 20.53,
-            "balanceScore": 0.82,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-29",
-            "opportunityScore": 14.23,
-            "hedgeBurdenScore": 21.61,
-            "balanceScore": 0.18,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-09-30",
-            "opportunityScore": 16.81,
-            "hedgeBurdenScore": 19.48,
-            "balanceScore": 4.15,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-01",
-            "opportunityScore": 26.23,
-            "hedgeBurdenScore": 19.53,
-            "balanceScore": 13.53,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-02",
-            "opportunityScore": 27.39,
-            "hedgeBurdenScore": 20.19,
-            "balanceScore": 14.26,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-05",
-            "opportunityScore": 20.72,
-            "hedgeBurdenScore": 17.35,
-            "balanceScore": 9.45,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-06",
-            "opportunityScore": 20.49,
-            "hedgeBurdenScore": 16.49,
-            "balanceScore": 9.77,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-07",
-            "opportunityScore": 22.83,
-            "hedgeBurdenScore": 17.44,
-            "balanceScore": 11.5,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-08",
-            "opportunityScore": 22.21,
-            "hedgeBurdenScore": 18.58,
-            "balanceScore": 10.13,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-09",
-            "opportunityScore": 17.42,
-            "hedgeBurdenScore": 17.99,
-            "balanceScore": 5.72,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-13",
-            "opportunityScore": 22.64,
-            "hedgeBurdenScore": 20.03,
-            "balanceScore": 9.62,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-14",
-            "opportunityScore": 22.69,
-            "hedgeBurdenScore": 20.08,
-            "balanceScore": 9.64,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-15",
-            "opportunityScore": 47.18,
-            "hedgeBurdenScore": 30.19,
-            "balanceScore": 27.56,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-16",
-            "opportunityScore": 48.36,
-            "hedgeBurdenScore": 29.28,
-            "balanceScore": 29.33,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-19",
-            "opportunityScore": 49.79,
-            "hedgeBurdenScore": 29.82,
-            "balanceScore": 30.4,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-20",
-            "opportunityScore": 51.66,
-            "hedgeBurdenScore": 31.01,
-            "balanceScore": 31.51,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-21",
-            "opportunityScore": 52.24,
-            "hedgeBurdenScore": 30.45,
-            "balanceScore": 32.45,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-22",
-            "opportunityScore": 54.92,
-            "hedgeBurdenScore": 37.24,
-            "balanceScore": 30.71,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-23",
-            "opportunityScore": 53.98,
-            "hedgeBurdenScore": 38.59,
-            "balanceScore": 28.89,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-26",
-            "opportunityScore": 52.4,
-            "hedgeBurdenScore": 41.36,
-            "balanceScore": 25.51,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-27",
-            "opportunityScore": 56.59,
-            "hedgeBurdenScore": 37.7,
-            "balanceScore": 32.09,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-28",
-            "opportunityScore": 57.49,
-            "hedgeBurdenScore": 35.22,
-            "balanceScore": 34.6,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-29",
-            "opportunityScore": 54.62,
-            "hedgeBurdenScore": 35.04,
-            "balanceScore": 31.84,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-10-30",
-            "opportunityScore": 45.92,
-            "hedgeBurdenScore": 41.64,
-            "balanceScore": 18.86,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-02",
-            "opportunityScore": 45.66,
-            "hedgeBurdenScore": 41.08,
-            "balanceScore": 18.96,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-04",
-            "opportunityScore": 37.2,
-            "hedgeBurdenScore": 45.25,
-            "balanceScore": 7.79,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-05",
-            "opportunityScore": 35.81,
-            "hedgeBurdenScore": 49.37,
-            "balanceScore": 3.72,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-06",
-            "opportunityScore": 60.1,
-            "hedgeBurdenScore": 64.72,
-            "balanceScore": 18.03,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-09",
-            "opportunityScore": 67.35,
-            "hedgeBurdenScore": 60.5,
-            "balanceScore": 28.02,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-10",
-            "opportunityScore": 74.5,
-            "hedgeBurdenScore": 56.9,
-            "balanceScore": 37.51,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-11",
-            "opportunityScore": 75.13,
-            "hedgeBurdenScore": 52.71,
-            "balanceScore": 40.86,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-12",
-            "opportunityScore": 74.96,
-            "hedgeBurdenScore": 53.93,
-            "balanceScore": 39.91,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-13",
-            "opportunityScore": 62.07,
-            "hedgeBurdenScore": 44.89,
-            "balanceScore": 32.89,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-16",
-            "opportunityScore": 62.21,
-            "hedgeBurdenScore": 51.23,
-            "balanceScore": 28.91,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-17",
-            "opportunityScore": 63.12,
-            "hedgeBurdenScore": 53.26,
-            "balanceScore": 28.5,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-18",
-            "opportunityScore": 63.39,
-            "hedgeBurdenScore": 51.33,
-            "balanceScore": 30.02,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-19",
-            "opportunityScore": 62.95,
-            "hedgeBurdenScore": 50.95,
-            "balanceScore": 29.83,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-11-20",
-            "opportunityScore": 73.23,
-            "hedgeBurdenScore": 60.15,
-            "balanceScore": 34.13,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-24",
-            "opportunityScore": 83.05,
-            "hedgeBurdenScore": 54.59,
-            "balanceScore": 47.57,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-25",
-            "opportunityScore": 84.86,
-            "hedgeBurdenScore": 59.54,
-            "balanceScore": 46.16,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-26",
-            "opportunityScore": 83.05,
-            "hedgeBurdenScore": 59.77,
-            "balanceScore": 44.2,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-27",
-            "opportunityScore": 85.37,
-            "hedgeBurdenScore": 58.01,
-            "balanceScore": 47.66,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-11-30",
-            "opportunityScore": 87.45,
-            "hedgeBurdenScore": 55.65,
-            "balanceScore": 51.28,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-01",
-            "opportunityScore": 86.61,
-            "hedgeBurdenScore": 51.99,
-            "balanceScore": 52.81,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-02",
-            "opportunityScore": 86.67,
-            "hedgeBurdenScore": 50.76,
-            "balanceScore": 53.67,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-03",
-            "opportunityScore": 87.18,
-            "hedgeBurdenScore": 46.0,
-            "balanceScore": 57.28,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-04",
-            "opportunityScore": 88.53,
-            "hedgeBurdenScore": 49.63,
-            "balanceScore": 56.27,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-07",
-            "opportunityScore": 67.36,
-            "hedgeBurdenScore": 42.26,
-            "balanceScore": 39.89,
-            "stance": "발행기회",
-            "tone": "good"
-          },
-          {
-            "date": "2026-12-08",
-            "opportunityScore": 64.25,
-            "hedgeBurdenScore": 41.33,
-            "balanceScore": 37.39,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-12-09",
-            "opportunityScore": 59.96,
-            "hedgeBurdenScore": 43.63,
-            "balanceScore": 31.6,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-12-10",
-            "opportunityScore": 58.51,
-            "hedgeBurdenScore": 43.5,
-            "balanceScore": 30.23,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
-          {
-            "date": "2026-12-11",
-            "opportunityScore": 67.05,
-            "hedgeBurdenScore": 51.23,
-            "balanceScore": 33.75,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-14",
-            "opportunityScore": 69.53,
-            "hedgeBurdenScore": 48.66,
-            "balanceScore": 37.9,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-15",
-            "opportunityScore": 65.74,
-            "hedgeBurdenScore": 46.79,
-            "balanceScore": 35.32,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-16",
-            "opportunityScore": 65.13,
-            "hedgeBurdenScore": 45.42,
-            "balanceScore": 35.6,
-            "stance": "헤지주의",
-            "tone": "caution"
-          },
-          {
-            "date": "2026-12-17",
-            "opportunityScore": 70.54,
-            "hedgeBurdenScore": 42.85,
-            "balanceScore": 42.69,
-            "stance": "발행기회",
-            "tone": "good"
-          },
-          {
-            "date": "2026-12-18",
-            "opportunityScore": 71.05,
-            "hedgeBurdenScore": 42.25,
-            "balanceScore": 43.59,
+            "hedgeBurdenScore": 29.61,
+            "balanceScore": 59.67,
             "stance": "발행기회",
             "tone": "good"
           }
@@ -1175,8 +609,8 @@
         "includedInStressEpisodes": true,
         "lastDate": "2026-12-18",
         "opportunityScore": 50.47,
-        "hedgeBurdenScore": 18.05,
-        "balanceScore": 38.73,
+        "hedgeBurdenScore": 18.1,
+        "balanceScore": 38.71,
         "stance": "선별발행",
         "tone": "watch",
         "components": {
@@ -1186,7 +620,7 @@
           "downsideMomentumScore": 0.0,
           "drawdownScore": 21.9,
           "gapShockScore": 27.9,
-          "correlationScore": 20.0
+          "correlationScore": 20.4
         },
         "interpretation": "헤지부담은 통제 가능하지만 쿠폰 여력이 제한적일 수 있습니다. 구조와 만기를 선별해 상대가치를 확인해야 합니다.",
         "metrics": {
@@ -1724,8 +1158,574 @@
           {
             "date": "2026-12-18",
             "opportunityScore": 50.47,
-            "hedgeBurdenScore": 18.05,
-            "balanceScore": 38.73,
+            "hedgeBurdenScore": 18.1,
+            "balanceScore": 38.71,
+            "stance": "선별발행",
+            "tone": "watch"
+          }
+        ]
+      },
+      {
+        "id": "nky",
+        "label": "NKY",
+        "name": "Nikkei 225",
+        "region": "일본",
+        "assetType": "index",
+        "includedInBasket": true,
+        "includedInStressEpisodes": true,
+        "lastDate": "2026-12-21",
+        "opportunityScore": 49.94,
+        "hedgeBurdenScore": 35.9,
+        "balanceScore": 26.6,
+        "stance": "선별발행",
+        "tone": "watch",
+        "components": {
+          "volPercentileScore": 54.9,
+          "volLevelScore": 55.5,
+          "volShockScore": 20.6,
+          "downsideMomentumScore": 0.0,
+          "drawdownScore": 50.5,
+          "gapShockScore": 48.9,
+          "correlationScore": 20.7
+        },
+        "interpretation": "헤지부담은 통제 가능하지만 쿠폰 여력이 제한적일 수 있습니다. 구조와 만기를 선별해 상대가치를 확인해야 합니다.",
+        "metrics": {
+          "return1dPct": 1.53,
+          "return1wPct": 4.64,
+          "returnMtdPct": 2.22,
+          "returnYtdPct": 21.98,
+          "return3mPct": -5.56,
+          "return6mPct": -13.82,
+          "return20dPct": 8.81,
+          "realizedVol20dPct": 31.31,
+          "drawdown252dPct": -15.14
+        },
+        "trajectory": [
+          {
+            "date": "2026-09-11",
+            "opportunityScore": 24.44,
+            "hedgeBurdenScore": 33.48,
+            "balanceScore": 2.68,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-14",
+            "opportunityScore": 23.34,
+            "hedgeBurdenScore": 35.68,
+            "balanceScore": 0.14,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-15",
+            "opportunityScore": 18.64,
+            "hedgeBurdenScore": 31.87,
+            "balanceScore": -2.08,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-16",
+            "opportunityScore": 13.68,
+            "hedgeBurdenScore": 24.51,
+            "balanceScore": -2.25,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-17",
+            "opportunityScore": 11.17,
+            "hedgeBurdenScore": 25.07,
+            "balanceScore": -5.12,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-18",
+            "opportunityScore": 13.72,
+            "hedgeBurdenScore": 22.38,
+            "balanceScore": -0.82,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-24",
+            "opportunityScore": 13.76,
+            "hedgeBurdenScore": 20.14,
+            "balanceScore": 0.67,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-25",
+            "opportunityScore": 14.11,
+            "hedgeBurdenScore": 19.23,
+            "balanceScore": 1.61,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-28",
+            "opportunityScore": 14.16,
+            "hedgeBurdenScore": 20.53,
+            "balanceScore": 0.82,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-29",
+            "opportunityScore": 14.23,
+            "hedgeBurdenScore": 21.61,
+            "balanceScore": 0.18,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-09-30",
+            "opportunityScore": 16.81,
+            "hedgeBurdenScore": 19.48,
+            "balanceScore": 4.15,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-01",
+            "opportunityScore": 26.23,
+            "hedgeBurdenScore": 19.53,
+            "balanceScore": 13.53,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-02",
+            "opportunityScore": 27.39,
+            "hedgeBurdenScore": 20.19,
+            "balanceScore": 14.26,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-05",
+            "opportunityScore": 20.72,
+            "hedgeBurdenScore": 17.35,
+            "balanceScore": 9.45,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-06",
+            "opportunityScore": 20.49,
+            "hedgeBurdenScore": 16.49,
+            "balanceScore": 9.77,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-07",
+            "opportunityScore": 22.83,
+            "hedgeBurdenScore": 17.44,
+            "balanceScore": 11.5,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-08",
+            "opportunityScore": 22.21,
+            "hedgeBurdenScore": 18.58,
+            "balanceScore": 10.13,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-09",
+            "opportunityScore": 17.42,
+            "hedgeBurdenScore": 17.99,
+            "balanceScore": 5.72,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-13",
+            "opportunityScore": 22.64,
+            "hedgeBurdenScore": 20.03,
+            "balanceScore": 9.62,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-14",
+            "opportunityScore": 22.69,
+            "hedgeBurdenScore": 20.08,
+            "balanceScore": 9.64,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-15",
+            "opportunityScore": 47.18,
+            "hedgeBurdenScore": 30.19,
+            "balanceScore": 27.56,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-16",
+            "opportunityScore": 48.36,
+            "hedgeBurdenScore": 29.28,
+            "balanceScore": 29.33,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-19",
+            "opportunityScore": 49.79,
+            "hedgeBurdenScore": 29.82,
+            "balanceScore": 30.4,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-20",
+            "opportunityScore": 51.66,
+            "hedgeBurdenScore": 31.01,
+            "balanceScore": 31.51,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-21",
+            "opportunityScore": 52.24,
+            "hedgeBurdenScore": 30.45,
+            "balanceScore": 32.45,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-22",
+            "opportunityScore": 54.92,
+            "hedgeBurdenScore": 37.24,
+            "balanceScore": 30.71,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-23",
+            "opportunityScore": 53.98,
+            "hedgeBurdenScore": 38.59,
+            "balanceScore": 28.89,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-26",
+            "opportunityScore": 52.4,
+            "hedgeBurdenScore": 41.36,
+            "balanceScore": 25.51,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-27",
+            "opportunityScore": 56.59,
+            "hedgeBurdenScore": 37.7,
+            "balanceScore": 32.09,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-28",
+            "opportunityScore": 57.49,
+            "hedgeBurdenScore": 35.22,
+            "balanceScore": 34.6,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-29",
+            "opportunityScore": 54.62,
+            "hedgeBurdenScore": 35.04,
+            "balanceScore": 31.84,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-10-30",
+            "opportunityScore": 45.92,
+            "hedgeBurdenScore": 41.64,
+            "balanceScore": 18.86,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-02",
+            "opportunityScore": 45.66,
+            "hedgeBurdenScore": 41.08,
+            "balanceScore": 18.96,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-04",
+            "opportunityScore": 37.2,
+            "hedgeBurdenScore": 45.25,
+            "balanceScore": 7.79,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-05",
+            "opportunityScore": 35.81,
+            "hedgeBurdenScore": 49.37,
+            "balanceScore": 3.72,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-06",
+            "opportunityScore": 60.1,
+            "hedgeBurdenScore": 64.72,
+            "balanceScore": 18.03,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-09",
+            "opportunityScore": 67.35,
+            "hedgeBurdenScore": 60.5,
+            "balanceScore": 28.02,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-10",
+            "opportunityScore": 74.5,
+            "hedgeBurdenScore": 56.9,
+            "balanceScore": 37.51,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-11",
+            "opportunityScore": 75.13,
+            "hedgeBurdenScore": 52.71,
+            "balanceScore": 40.86,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-12",
+            "opportunityScore": 74.96,
+            "hedgeBurdenScore": 53.93,
+            "balanceScore": 39.91,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-13",
+            "opportunityScore": 62.07,
+            "hedgeBurdenScore": 44.89,
+            "balanceScore": 32.89,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-16",
+            "opportunityScore": 62.21,
+            "hedgeBurdenScore": 51.23,
+            "balanceScore": 28.91,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-17",
+            "opportunityScore": 63.12,
+            "hedgeBurdenScore": 53.26,
+            "balanceScore": 28.5,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-18",
+            "opportunityScore": 63.39,
+            "hedgeBurdenScore": 51.33,
+            "balanceScore": 30.02,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-19",
+            "opportunityScore": 62.95,
+            "hedgeBurdenScore": 50.95,
+            "balanceScore": 29.83,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-11-20",
+            "opportunityScore": 73.23,
+            "hedgeBurdenScore": 60.15,
+            "balanceScore": 34.13,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-24",
+            "opportunityScore": 83.05,
+            "hedgeBurdenScore": 54.59,
+            "balanceScore": 47.57,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-25",
+            "opportunityScore": 84.86,
+            "hedgeBurdenScore": 59.54,
+            "balanceScore": 46.16,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-26",
+            "opportunityScore": 83.05,
+            "hedgeBurdenScore": 59.77,
+            "balanceScore": 44.2,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-27",
+            "opportunityScore": 85.37,
+            "hedgeBurdenScore": 58.01,
+            "balanceScore": 47.66,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-11-30",
+            "opportunityScore": 87.45,
+            "hedgeBurdenScore": 55.65,
+            "balanceScore": 51.28,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-01",
+            "opportunityScore": 86.61,
+            "hedgeBurdenScore": 51.99,
+            "balanceScore": 52.81,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-02",
+            "opportunityScore": 86.67,
+            "hedgeBurdenScore": 50.76,
+            "balanceScore": 53.67,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-03",
+            "opportunityScore": 87.18,
+            "hedgeBurdenScore": 46.0,
+            "balanceScore": 57.28,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-04",
+            "opportunityScore": 88.53,
+            "hedgeBurdenScore": 49.63,
+            "balanceScore": 56.27,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-07",
+            "opportunityScore": 67.36,
+            "hedgeBurdenScore": 42.26,
+            "balanceScore": 39.89,
+            "stance": "발행기회",
+            "tone": "good"
+          },
+          {
+            "date": "2026-12-08",
+            "opportunityScore": 64.25,
+            "hedgeBurdenScore": 41.33,
+            "balanceScore": 37.39,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-09",
+            "opportunityScore": 59.96,
+            "hedgeBurdenScore": 43.63,
+            "balanceScore": 31.6,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-10",
+            "opportunityScore": 58.51,
+            "hedgeBurdenScore": 43.5,
+            "balanceScore": 30.23,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-11",
+            "opportunityScore": 67.05,
+            "hedgeBurdenScore": 51.23,
+            "balanceScore": 33.75,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-14",
+            "opportunityScore": 69.53,
+            "hedgeBurdenScore": 48.66,
+            "balanceScore": 37.9,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-15",
+            "opportunityScore": 65.74,
+            "hedgeBurdenScore": 46.79,
+            "balanceScore": 35.32,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-16",
+            "opportunityScore": 65.13,
+            "hedgeBurdenScore": 45.42,
+            "balanceScore": 35.6,
+            "stance": "헤지주의",
+            "tone": "caution"
+          },
+          {
+            "date": "2026-12-17",
+            "opportunityScore": 70.54,
+            "hedgeBurdenScore": 42.85,
+            "balanceScore": 42.69,
+            "stance": "발행기회",
+            "tone": "good"
+          },
+          {
+            "date": "2026-12-18",
+            "opportunityScore": 71.11,
+            "hedgeBurdenScore": 42.22,
+            "balanceScore": 43.66,
+            "stance": "발행기회",
+            "tone": "good"
+          },
+          {
+            "date": "2026-12-21",
+            "opportunityScore": 49.94,
+            "hedgeBurdenScore": 35.9,
+            "balanceScore": 26.6,
             "stance": "선별발행",
             "tone": "watch"
           }
@@ -1739,42 +1739,34 @@
         "assetType": "index",
         "includedInBasket": true,
         "includedInStressEpisodes": true,
-        "lastDate": "2026-12-18",
-        "opportunityScore": 64.61,
-        "hedgeBurdenScore": 65.22,
-        "balanceScore": 22.22,
+        "lastDate": "2026-12-21",
+        "opportunityScore": 62.41,
+        "hedgeBurdenScore": 65.29,
+        "balanceScore": 19.97,
         "stance": "선별발행",
         "tone": "watch",
         "components": {
-          "volPercentileScore": 53.8,
+          "volPercentileScore": 50.6,
           "volLevelScore": 100.0,
-          "volShockScore": 33.5,
+          "volShockScore": 30.5,
           "downsideMomentumScore": 0.0,
           "drawdownScore": 100.0,
           "gapShockScore": 88.1,
-          "correlationScore": 20.0
+          "correlationScore": 20.7
         },
         "interpretation": "헤지부담은 통제 가능하지만 쿠폰 여력이 제한적일 수 있습니다. 구조와 만기를 선별해 상대가치를 확인해야 합니다.",
         "metrics": {
-          "return1dPct": 0.01,
-          "return1wPct": 1.89,
-          "returnMtdPct": -2.36,
-          "returnYtdPct": 30.51,
-          "return3mPct": -27.46,
-          "return6mPct": -45.8,
-          "return20dPct": 4.71,
-          "realizedVol20dPct": 59.33,
-          "drawdown252dPct": -46.46
+          "return1dPct": 2.92,
+          "return1wPct": 3.63,
+          "returnMtdPct": 0.49,
+          "returnYtdPct": 34.32,
+          "return3mPct": -26.81,
+          "return6mPct": -44.23,
+          "return20dPct": 11.37,
+          "realizedVol20dPct": 58.47,
+          "drawdown252dPct": -44.9
         },
         "trajectory": [
-          {
-            "date": "2026-09-14",
-            "opportunityScore": 58.41,
-            "hedgeBurdenScore": 66.76,
-            "balanceScore": 15.02,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-09-15",
             "opportunityScore": 58.1,
@@ -2290,8 +2282,16 @@
           {
             "date": "2026-12-18",
             "opportunityScore": 64.61,
-            "hedgeBurdenScore": 65.22,
-            "balanceScore": 22.22,
+            "hedgeBurdenScore": 65.26,
+            "balanceScore": 22.19,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-21",
+            "opportunityScore": 62.41,
+            "hedgeBurdenScore": 65.29,
+            "balanceScore": 19.97,
             "stance": "선별발행",
             "tone": "watch"
           }
@@ -2305,42 +2305,34 @@
         "assetType": "index",
         "includedInBasket": true,
         "includedInStressEpisodes": true,
-        "lastDate": "2026-12-17",
-        "opportunityScore": 12.38,
-        "hedgeBurdenScore": 31.57,
-        "balanceScore": -8.14,
+        "lastDate": "2026-12-18",
+        "opportunityScore": 6.82,
+        "hedgeBurdenScore": 27.77,
+        "balanceScore": -11.23,
         "stance": "선별발행",
         "tone": "watch",
         "components": {
-          "volPercentileScore": 12.3,
-          "volLevelScore": 16.8,
-          "volShockScore": 3.9,
-          "downsideMomentumScore": 14.2,
-          "drawdownScore": 72.6,
+          "volPercentileScore": 4.7,
+          "volLevelScore": 14.1,
+          "volShockScore": 0.0,
+          "downsideMomentumScore": 2.6,
+          "drawdownScore": 71.1,
           "gapShockScore": 25.1,
-          "correlationScore": 19.4
+          "correlationScore": 20.4
         },
         "interpretation": "헤지부담은 통제 가능하지만 쿠폰 여력이 제한적일 수 있습니다. 구조와 만기를 선별해 상대가치를 확인해야 합니다.",
         "metrics": {
-          "return1dPct": -0.2,
-          "return1wPct": -0.91,
-          "returnMtdPct": -3.06,
-          "returnYtdPct": -16.17,
-          "return3mPct": -8.59,
-          "return6mPct": -8.24,
-          "return20dPct": -2.83,
-          "realizedVol20dPct": 15.04,
-          "drawdown252dPct": -21.77
+          "return1dPct": 0.56,
+          "return1wPct": -0.25,
+          "returnMtdPct": -2.51,
+          "returnYtdPct": -15.69,
+          "return3mPct": -8.64,
+          "return6mPct": -5.78,
+          "return20dPct": -0.52,
+          "realizedVol20dPct": 13.93,
+          "drawdown252dPct": -21.33
         },
         "trajectory": [
-          {
-            "date": "2026-09-15",
-            "opportunityScore": 6.85,
-            "hedgeBurdenScore": 25.17,
-            "balanceScore": -9.51,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-09-16",
             "opportunityScore": 6.82,
@@ -2860,6 +2852,14 @@
             "balanceScore": -8.14,
             "stance": "선별발행",
             "tone": "watch"
+          },
+          {
+            "date": "2026-12-18",
+            "opportunityScore": 6.82,
+            "hedgeBurdenScore": 27.77,
+            "balanceScore": -11.23,
+            "stance": "선별발행",
+            "tone": "watch"
           }
         ]
       }
@@ -2873,42 +2873,34 @@
         "assetType": "single-stock",
         "includedInBasket": false,
         "includedInStressEpisodes": false,
-        "lastDate": "2026-12-18",
-        "opportunityScore": 56.6,
-        "hedgeBurdenScore": 67.0,
-        "balanceScore": 13.05,
+        "lastDate": "2026-12-21",
+        "opportunityScore": 55.96,
+        "hedgeBurdenScore": 67.07,
+        "balanceScore": 12.37,
         "stance": "선별발행",
         "tone": "watch",
         "components": {
-          "volPercentileScore": 41.1,
+          "volPercentileScore": 40.3,
           "volLevelScore": 100.0,
-          "volShockScore": 26.6,
+          "volShockScore": 25.3,
           "downsideMomentumScore": 0.0,
           "drawdownScore": 100.0,
           "gapShockScore": 100.0,
-          "correlationScore": 20.0
+          "correlationScore": 20.7
         },
         "interpretation": "현재 쿠폰 여력은 제한적입니다. 단일종목 특유의 갭·집중 위험을 감안해 구조와 만기를 선별할 구간입니다.",
         "metrics": {
-          "return1dPct": 0.08,
-          "return1wPct": 5.15,
-          "returnMtdPct": -0.97,
-          "returnYtdPct": 88.17,
-          "return3mPct": -34.03,
-          "return6mPct": -54.38,
-          "return20dPct": 10.06,
-          "realizedVol20dPct": 83.41,
-          "drawdown252dPct": -58.03
+          "return1dPct": 1.71,
+          "return1wPct": 4.62,
+          "returnMtdPct": 0.73,
+          "returnYtdPct": 91.4,
+          "return3mPct": -33.3,
+          "return6mPct": -54.92,
+          "return20dPct": 14.84,
+          "realizedVol20dPct": 82.65,
+          "drawdown252dPct": -57.31
         },
         "trajectory": [
-          {
-            "date": "2026-09-14",
-            "opportunityScore": 58.27,
-            "hedgeBurdenScore": 65.62,
-            "balanceScore": 15.62,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-09-15",
             "opportunityScore": 58.05,
@@ -3424,8 +3416,16 @@
           {
             "date": "2026-12-18",
             "opportunityScore": 56.6,
-            "hedgeBurdenScore": 67.0,
-            "balanceScore": 13.05,
+            "hedgeBurdenScore": 67.04,
+            "balanceScore": 13.02,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-21",
+            "opportunityScore": 55.96,
+            "hedgeBurdenScore": 67.07,
+            "balanceScore": 12.37,
             "stance": "선별발행",
             "tone": "watch"
           }
@@ -3439,42 +3439,34 @@
         "assetType": "single-stock",
         "includedInBasket": false,
         "includedInStressEpisodes": false,
-        "lastDate": "2026-12-18",
-        "opportunityScore": 54.86,
-        "hedgeBurdenScore": 70.41,
-        "balanceScore": 9.09,
+        "lastDate": "2026-12-21",
+        "opportunityScore": 55.46,
+        "hedgeBurdenScore": 67.07,
+        "balanceScore": 11.87,
         "stance": "선별발행",
         "tone": "watch",
         "components": {
-          "volPercentileScore": 37.2,
+          "volPercentileScore": 38.3,
           "volLevelScore": 100.0,
           "volShockScore": 29.3,
-          "downsideMomentumScore": 13.7,
+          "downsideMomentumScore": 0.0,
           "drawdownScore": 100.0,
           "gapShockScore": 100.0,
-          "correlationScore": 20.0
+          "correlationScore": 20.7
         },
         "interpretation": "현재 쿠폰 여력은 제한적입니다. 단일종목 특유의 갭·집중 위험을 감안해 구조와 만기를 선별할 구간입니다.",
         "metrics": {
-          "return1dPct": -0.5,
-          "return1wPct": 1.25,
-          "returnMtdPct": -7.09,
-          "returnYtdPct": 48.54,
-          "return3mPct": -31.76,
-          "return6mPct": -50.87,
-          "return20dPct": -2.73,
-          "realizedVol20dPct": 66.6,
-          "drawdown252dPct": -50.87
+          "return1dPct": 4.38,
+          "return1wPct": 5.93,
+          "returnMtdPct": -3.03,
+          "returnYtdPct": 55.05,
+          "return3mPct": -32.15,
+          "return6mPct": -47.49,
+          "return20dPct": 4.73,
+          "realizedVol20dPct": 67.37,
+          "drawdown252dPct": -48.72
         },
         "trajectory": [
-          {
-            "date": "2026-09-14",
-            "opportunityScore": 58.71,
-            "hedgeBurdenScore": 77.23,
-            "balanceScore": 8.51,
-            "stance": "선별발행",
-            "tone": "watch"
-          },
           {
             "date": "2026-09-15",
             "opportunityScore": 58.49,
@@ -3990,8 +3982,16 @@
           {
             "date": "2026-12-18",
             "opportunityScore": 54.86,
-            "hedgeBurdenScore": 70.41,
-            "balanceScore": 9.09,
+            "hedgeBurdenScore": 70.45,
+            "balanceScore": 9.06,
+            "stance": "선별발행",
+            "tone": "watch"
+          },
+          {
+            "date": "2026-12-21",
+            "opportunityScore": 55.46,
+            "hedgeBurdenScore": 67.07,
+            "balanceScore": 11.87,
             "stance": "선별발행",
             "tone": "watch"
           }
@@ -4003,11 +4003,11 @@
       "defaultEpisodeId": "2020-03-26_2020-05-15",
       "items": [
         {
-          "id": "2026-07-13_2026-12-18",
+          "id": "2026-07-13_2026-12-10",
           "label": "모델 스트레스 구간 2026-07",
           "startDate": "2026-07-13",
           "peakDate": "2026-07-13",
-          "endDate": "2026-12-18",
+          "endDate": "2026-12-10",
           "marketPeakScore": 68.1,
           "peakBurdenIndex": "KOSPI200",
           "peakBurdenScore": 90.14,
@@ -4029,9 +4029,9 @@
                 "hedgeBurdenScore": 9.65
               },
               "end": {
-                "date": "2026-12-18",
-                "opportunityScore": 78.92,
-                "hedgeBurdenScore": 29.56
+                "date": "2026-12-10",
+                "opportunityScore": 76.43,
+                "hedgeBurdenScore": 40.18
               },
               "maxOpportunityScore": 86.73,
               "maxHedgeBurdenScore": 41.69,
@@ -4217,19 +4217,9 @@
                   "hedgeBurdenScore": 32.34
                 },
                 {
-                  "date": "2026-12-14",
-                  "opportunityScore": 77.11,
-                  "hedgeBurdenScore": 40.96
-                },
-                {
-                  "date": "2026-12-17",
-                  "opportunityScore": 80.1,
-                  "hedgeBurdenScore": 33.05
-                },
-                {
-                  "date": "2026-12-18",
-                  "opportunityScore": 78.92,
-                  "hedgeBurdenScore": 29.56
+                  "date": "2026-12-10",
+                  "opportunityScore": 76.43,
+                  "hedgeBurdenScore": 40.18
                 }
               ]
             },
@@ -4247,9 +4237,9 @@
                 "hedgeBurdenScore": 11.76
               },
               "end": {
-                "date": "2026-12-18",
-                "opportunityScore": 50.47,
-                "hedgeBurdenScore": 18.05
+                "date": "2026-12-10",
+                "opportunityScore": 62.11,
+                "hedgeBurdenScore": 25.8
               },
               "maxOpportunityScore": 70.49,
               "maxHedgeBurdenScore": 25.8,
@@ -4438,16 +4428,6 @@
                   "date": "2026-12-10",
                   "opportunityScore": 62.11,
                   "hedgeBurdenScore": 25.8
-                },
-                {
-                  "date": "2026-12-15",
-                  "opportunityScore": 58.45,
-                  "hedgeBurdenScore": 25.27
-                },
-                {
-                  "date": "2026-12-18",
-                  "opportunityScore": 50.47,
-                  "hedgeBurdenScore": 18.05
                 }
               ]
             },
@@ -4465,9 +4445,9 @@
                 "hedgeBurdenScore": 35.89
               },
               "end": {
-                "date": "2026-12-18",
-                "opportunityScore": 71.05,
-                "hedgeBurdenScore": 42.25
+                "date": "2026-12-10",
+                "opportunityScore": 58.51,
+                "hedgeBurdenScore": 43.5
               },
               "maxOpportunityScore": 88.53,
               "maxHedgeBurdenScore": 60.5,
@@ -4643,19 +4623,9 @@
                   "hedgeBurdenScore": 43.63
                 },
                 {
-                  "date": "2026-12-14",
-                  "opportunityScore": 69.53,
-                  "hedgeBurdenScore": 48.66
-                },
-                {
-                  "date": "2026-12-17",
-                  "opportunityScore": 70.54,
-                  "hedgeBurdenScore": 42.85
-                },
-                {
-                  "date": "2026-12-18",
-                  "opportunityScore": 71.05,
-                  "hedgeBurdenScore": 42.25
+                  "date": "2026-12-10",
+                  "opportunityScore": 58.51,
+                  "hedgeBurdenScore": 43.5
                 }
               ]
             },
@@ -4673,9 +4643,9 @@
                 "hedgeBurdenScore": 37.36
               },
               "end": {
-                "date": "2026-12-17",
-                "opportunityScore": 12.38,
-                "hedgeBurdenScore": 31.57
+                "date": "2026-12-10",
+                "opportunityScore": 26.03,
+                "hedgeBurdenScore": 36.5
               },
               "maxOpportunityScore": 76.37,
               "maxHedgeBurdenScore": 41.35,
@@ -4861,14 +4831,9 @@
                   "hedgeBurdenScore": 38.93
                 },
                 {
-                  "date": "2026-12-14",
-                  "opportunityScore": 23.3,
-                  "hedgeBurdenScore": 33.85
-                },
-                {
-                  "date": "2026-12-17",
-                  "opportunityScore": 12.38,
-                  "hedgeBurdenScore": 31.57
+                  "date": "2026-12-10",
+                  "opportunityScore": 26.03,
+                  "hedgeBurdenScore": 36.5
                 }
               ]
             },
@@ -4886,9 +4851,9 @@
                 "hedgeBurdenScore": 90.14
               },
               "end": {
-                "date": "2026-12-18",
-                "opportunityScore": 64.61,
-                "hedgeBurdenScore": 65.22
+                "date": "2026-12-10",
+                "opportunityScore": 68.19,
+                "hedgeBurdenScore": 66.57
               },
               "maxOpportunityScore": 93.69,
               "maxHedgeBurdenScore": 90.79,
@@ -5067,16 +5032,6 @@
                   "date": "2026-12-10",
                   "opportunityScore": 68.19,
                   "hedgeBurdenScore": 66.57
-                },
-                {
-                  "date": "2026-12-15",
-                  "opportunityScore": 68.5,
-                  "hedgeBurdenScore": 65.8
-                },
-                {
-                  "date": "2026-12-18",
-                  "opportunityScore": 64.61,
-                  "hedgeBurdenScore": 65.22
                 }
               ]
             }
@@ -8068,7 +8023,7 @@
           "startDate": "2020-03-26",
           "peakDate": "2020-03-26",
           "endDate": "2020-05-15",
-          "marketPeakScore": 81.1,
+          "marketPeakScore": 80.8,
           "peakBurdenIndex": "SX5E",
           "peakBurdenScore": 90.34,
           "peakOpportunityIndex": "SPX",
@@ -13401,28 +13356,28 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2517,
-      "lastDate": "2026-12-18",
-      "lastClose": 60390.93,
-      "score": 50.34,
-      "bucket": "주의",
-      "tone": "caution",
-      "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
+      "historyObservations": 2518,
+      "lastDate": "2026-12-21",
+      "lastClose": 61406.59,
+      "score": 43.37,
+      "bucket": "정상",
+      "tone": "watch",
+      "reading": "상승 모멘텀은 강하지만 변동성이 높아 발행 조건은 좋아질 수 있고, 동시에 헤지 비용 관리가 중요합니다.",
       "metrics": {
-        "return1dPct": 1.05,
-        "return1wPct": 4.91,
-        "returnMtdPct": 0.53,
-        "returnYtdPct": 19.97,
-        "return3mPct": -7.12,
-        "return6mPct": -15.01,
-        "return20dPct": 1.59,
-        "return60dPct": -5.84,
-        "realizedVol20dPct": 36.51,
-        "realizedVol60dPct": 32.39,
-        "volPercentile252d": 81.0,
-        "drawdown60dPct": -14.56,
-        "drawdown252dPct": -16.55,
-        "maxAbsDailyMove20dPct": 5.06
+        "return1dPct": 1.53,
+        "return1wPct": 4.64,
+        "returnMtdPct": 2.22,
+        "returnYtdPct": 21.98,
+        "return3mPct": -5.56,
+        "return6mPct": -13.82,
+        "return20dPct": 8.81,
+        "return60dPct": -5.56,
+        "realizedVol20dPct": 31.31,
+        "realizedVol60dPct": 32.45,
+        "volPercentile252d": 54.9,
+        "drawdown60dPct": -13.13,
+        "drawdown252dPct": -15.14,
+        "maxAbsDailyMove20dPct": 3.91
       },
       "ytdPriceSeries": [
         {
@@ -14359,18 +14314,14 @@
         },
         {
           "date": "2026-12-18",
-          "close": 60390.93
+          "close": 60482.35
+        },
+        {
+          "date": "2026-12-21",
+          "close": 61406.59
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-18",
-          "close": 71053.49
-        },
-        {
-          "date": "2026-06-19",
-          "close": 71250.06
-        },
         {
           "date": "2026-06-22",
           "close": 72353.96
@@ -14857,18 +14808,14 @@
         },
         {
           "date": "2026-12-18",
-          "close": 60390.93
+          "close": 60482.35
+        },
+        {
+          "date": "2026-12-21",
+          "close": 61406.59
         }
       ],
       "series": [
-        {
-          "date": "2026-08-21",
-          "close": 66016.36,
-          "score": 38.79,
-          "return20dPct": -0.61,
-          "realizedVol20dPct": 33.23,
-          "drawdown252dPct": -8.77
-        },
         {
           "date": "2026-08-24",
           "close": 65528.09,
@@ -15495,11 +15442,19 @@
         },
         {
           "date": "2026-12-18",
-          "close": 60390.93,
-          "score": 50.34,
-          "return20dPct": 1.59,
-          "realizedVol20dPct": 36.51,
-          "drawdown252dPct": -16.55
+          "close": 60482.35,
+          "score": 50.36,
+          "return20dPct": 1.75,
+          "realizedVol20dPct": 36.57,
+          "drawdown252dPct": -16.42
+        },
+        {
+          "date": "2026-12-21",
+          "close": 61406.59,
+          "score": 43.37,
+          "return20dPct": 8.81,
+          "realizedVol20dPct": 31.31,
+          "drawdown252dPct": -15.14
         }
       ]
     },
@@ -15512,27 +15467,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2537,
-      "lastDate": "2026-12-17",
-      "lastClose": 7472.74,
-      "score": 28.56,
+      "historyObservations": 2538,
+      "lastDate": "2026-12-18",
+      "lastClose": 7514.94,
+      "score": 22.67,
       "bucket": "낮음",
       "tone": "good",
       "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
       "metrics": {
-        "return1dPct": -0.2,
-        "return1wPct": -0.91,
-        "returnMtdPct": -3.06,
-        "returnYtdPct": -16.17,
-        "return3mPct": -8.59,
-        "return6mPct": -8.24,
-        "return20dPct": -2.83,
-        "return60dPct": -10.64,
-        "realizedVol20dPct": 15.04,
-        "realizedVol60dPct": 18.09,
-        "volPercentile252d": 12.3,
-        "drawdown60dPct": -10.71,
-        "drawdown252dPct": -21.77,
+        "return1dPct": 0.56,
+        "return1wPct": -0.25,
+        "returnMtdPct": -2.51,
+        "returnYtdPct": -15.69,
+        "return3mPct": -8.64,
+        "return6mPct": -5.78,
+        "return20dPct": -0.52,
+        "return60dPct": -9.17,
+        "realizedVol20dPct": 13.93,
+        "realizedVol60dPct": 18.06,
+        "volPercentile252d": 4.7,
+        "drawdown60dPct": -10.21,
+        "drawdown252dPct": -21.33,
         "maxAbsDailyMove20dPct": 2.01
       },
       "ytdPriceSeries": [
@@ -16487,13 +16442,13 @@
         {
           "date": "2026-12-17",
           "close": 7472.74
+        },
+        {
+          "date": "2026-12-18",
+          "close": 7514.94
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-17",
-          "close": 8144.03
-        },
         {
           "date": "2026-06-18",
           "close": 7976.04
@@ -17001,17 +16956,13 @@
         {
           "date": "2026-12-17",
           "close": 7472.74
+        },
+        {
+          "date": "2026-12-18",
+          "close": 7514.94
         }
       ],
       "series": [
-        {
-          "date": "2026-08-26",
-          "close": 8533.84,
-          "score": 12.49,
-          "return20dPct": -1.04,
-          "realizedVol20dPct": 14.26,
-          "drawdown252dPct": -12.24
-        },
         {
           "date": "2026-08-27",
           "close": 8490.31,
@@ -17643,6 +17594,14 @@
           "return20dPct": -2.83,
           "realizedVol20dPct": 15.04,
           "drawdown252dPct": -21.77
+        },
+        {
+          "date": "2026-12-18",
+          "close": 7514.94,
+          "score": 22.67,
+          "return20dPct": -0.52,
+          "realizedVol20dPct": 13.93,
+          "drawdown252dPct": -21.33
         }
       ]
     },
@@ -17655,27 +17614,27 @@
       "priceSource": "Naver KPI200",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-07-11",
-      "historyObservations": 2562,
-      "lastDate": "2026-12-18",
-      "lastClose": 790.88,
-      "score": 53.98,
+      "historyObservations": 2563,
+      "lastDate": "2026-12-21",
+      "lastClose": 813.95,
+      "score": 56.9,
       "bucket": "주의",
       "tone": "caution",
-      "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
+      "reading": "상승 모멘텀은 강하지만 변동성이 높아 발행 조건은 좋아질 수 있고, 동시에 헤지 비용 관리가 중요합니다.",
       "metrics": {
-        "return1dPct": 0.01,
-        "return1wPct": 1.89,
-        "returnMtdPct": -2.36,
-        "returnYtdPct": 30.51,
-        "return3mPct": -27.46,
-        "return6mPct": -45.8,
-        "return20dPct": 4.71,
-        "return60dPct": -28.89,
-        "realizedVol20dPct": 59.33,
-        "realizedVol60dPct": 55.56,
-        "volPercentile252d": 53.8,
-        "drawdown60dPct": -29.77,
-        "drawdown252dPct": -46.46,
+        "return1dPct": 2.92,
+        "return1wPct": 3.63,
+        "returnMtdPct": 0.49,
+        "returnYtdPct": 34.32,
+        "return3mPct": -26.81,
+        "return6mPct": -44.23,
+        "return20dPct": 11.37,
+        "return60dPct": -26.89,
+        "realizedVol20dPct": 58.47,
+        "realizedVol60dPct": 55.99,
+        "volPercentile252d": 50.6,
+        "drawdown60dPct": -27.72,
+        "drawdown252dPct": -44.9,
         "maxAbsDailyMove20dPct": 7.05
       },
       "ytdPriceSeries": [
@@ -18626,17 +18585,13 @@
         {
           "date": "2026-12-18",
           "close": 790.88
+        },
+        {
+          "date": "2026-12-21",
+          "close": 813.95
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-18",
-          "close": 1459.23
-        },
-        {
-          "date": "2026-06-19",
-          "close": 1459.48
-        },
         {
           "date": "2026-06-22",
           "close": 1477.22
@@ -19132,17 +19087,13 @@
         {
           "date": "2026-12-18",
           "close": 790.88
+        },
+        {
+          "date": "2026-12-21",
+          "close": 813.95
         }
       ],
       "series": [
-        {
-          "date": "2026-08-25",
-          "close": 1060.68,
-          "score": 64.89,
-          "return20dPct": -0.84,
-          "realizedVol20dPct": 104.81,
-          "drawdown252dPct": -28.2
-        },
         {
           "date": "2026-08-26",
           "close": 1071.16,
@@ -19774,6 +19725,14 @@
           "return20dPct": 4.71,
           "realizedVol20dPct": 59.33,
           "drawdown252dPct": -46.46
+        },
+        {
+          "date": "2026-12-21",
+          "close": 813.95,
+          "score": 56.9,
+          "return20dPct": 11.37,
+          "realizedVol20dPct": 58.47,
+          "drawdown252dPct": -44.9
         }
       ]
     }
@@ -19789,27 +19748,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2523,
-      "lastDate": "2026-12-18",
-      "lastClose": 178100.0,
-      "score": 48.28,
+      "historyObservations": 2524,
+      "lastDate": "2026-12-21",
+      "lastClose": 185900.0,
+      "score": 47.69,
       "bucket": "정상",
       "tone": "watch",
       "reading": "고점 대비 낙폭이 커져 쿠폰 매력도는 높아질 수 있지만, 순연 가능성과 헤지 비용 증가를 우선 점검해야 합니다.",
       "metrics": {
-        "return1dPct": -0.5,
-        "return1wPct": 1.25,
-        "returnMtdPct": -7.09,
-        "returnYtdPct": 48.54,
-        "return3mPct": -31.76,
-        "return6mPct": -50.87,
-        "return20dPct": -2.73,
-        "return60dPct": -35.0,
-        "realizedVol20dPct": 66.6,
-        "realizedVol60dPct": 64.37,
-        "volPercentile252d": 37.2,
-        "drawdown60dPct": -37.62,
-        "drawdown252dPct": -50.87,
+        "return1dPct": 4.38,
+        "return1wPct": 5.93,
+        "returnMtdPct": -3.03,
+        "returnYtdPct": 55.05,
+        "return3mPct": -32.15,
+        "return6mPct": -47.49,
+        "return20dPct": 4.73,
+        "return60dPct": -32.77,
+        "realizedVol20dPct": 67.37,
+        "realizedVol60dPct": 65.12,
+        "volPercentile252d": 38.3,
+        "drawdown60dPct": -34.89,
+        "drawdown252dPct": -48.72,
         "maxAbsDailyMove20dPct": 9.87
       },
       "ytdPriceSeries": [
@@ -20760,17 +20719,13 @@
         {
           "date": "2026-12-18",
           "close": 178100.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 185900.0
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-18",
-          "close": 362500.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 354000.0
-        },
         {
           "date": "2026-06-22",
           "close": 353500.0
@@ -21266,17 +21221,13 @@
         {
           "date": "2026-12-18",
           "close": 178100.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 185900.0
         }
       ],
       "series": [
-        {
-          "date": "2026-08-25",
-          "close": 257000.0,
-          "score": 66.67,
-          "return20dPct": 1.18,
-          "realizedVol20dPct": 135.5,
-          "drawdown252dPct": -29.1
-        },
         {
           "date": "2026-08-26",
           "close": 261500.0,
@@ -21908,6 +21859,14 @@
           "return20dPct": -2.73,
           "realizedVol20dPct": 66.6,
           "drawdown252dPct": -50.87
+        },
+        {
+          "date": "2026-12-21",
+          "close": 185900.0,
+          "score": 47.69,
+          "return20dPct": 4.73,
+          "realizedVol20dPct": 67.37,
+          "drawdown252dPct": -48.72
         }
       ]
     },
@@ -21921,27 +21880,27 @@
       "priceSource": "Yahoo Finance",
       "historyCacheStatus": "incremental",
       "historyStartDate": "2016-08-29",
-      "historyObservations": 2523,
-      "lastDate": "2026-12-18",
-      "lastClose": 1225000.0,
-      "score": 51.56,
+      "historyObservations": 2524,
+      "lastDate": "2026-12-21",
+      "lastClose": 1246000.0,
+      "score": 52.16,
       "bucket": "주의",
       "tone": "caution",
       "reading": "상승 모멘텀은 강하지만 변동성이 높아 발행 조건은 좋아질 수 있고, 동시에 헤지 비용 관리가 중요합니다.",
       "metrics": {
-        "return1dPct": 0.08,
-        "return1wPct": 5.15,
-        "returnMtdPct": -0.97,
-        "returnYtdPct": 88.17,
-        "return3mPct": -34.03,
-        "return6mPct": -54.38,
-        "return20dPct": 10.06,
-        "return60dPct": -34.42,
-        "realizedVol20dPct": 83.41,
-        "realizedVol60dPct": 82.33,
-        "volPercentile252d": 41.1,
-        "drawdown60dPct": -34.21,
-        "drawdown252dPct": -58.03,
+        "return1dPct": 1.71,
+        "return1wPct": 4.62,
+        "returnMtdPct": 0.73,
+        "returnYtdPct": 91.4,
+        "return3mPct": -33.3,
+        "return6mPct": -54.92,
+        "return20dPct": 14.84,
+        "return60dPct": -32.28,
+        "realizedVol20dPct": 82.65,
+        "realizedVol60dPct": 82.44,
+        "volPercentile252d": 40.3,
+        "drawdown60dPct": -33.08,
+        "drawdown252dPct": -57.31,
         "maxAbsDailyMove20dPct": 11.44
       },
       "ytdPriceSeries": [
@@ -22892,17 +22851,13 @@
         {
           "date": "2026-12-18",
           "close": 1225000.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1246000.0
         }
       ],
       "sixMonthPriceSeries": [
-        {
-          "date": "2026-06-18",
-          "close": 2685000.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 2764000.0
-        },
         {
           "date": "2026-06-22",
           "close": 2919000.0
@@ -23398,17 +23353,13 @@
         {
           "date": "2026-12-18",
           "close": 1225000.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1246000.0
         }
       ],
       "series": [
-        {
-          "date": "2026-08-25",
-          "close": 1678000.0,
-          "score": 74.6,
-          "return20dPct": -7.6,
-          "realizedVol20dPct": 155.81,
-          "drawdown252dPct": -42.51
-        },
         {
           "date": "2026-08-26",
           "close": 1688000.0,
@@ -24040,16 +23991,24 @@
           "return20dPct": 10.06,
           "realizedVol20dPct": 83.41,
           "drawdown252dPct": -58.03
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1246000.0,
+          "score": 52.16,
+          "return20dPct": 14.84,
+          "realizedVol20dPct": 82.65,
+          "drawdown252dPct": -57.31
         }
       ]
     }
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261221T150004-1500-live",
-    "mode": "live",
-    "state": "reused",
-    "startedAt": "2026-12-21 15:00:04 KST",
-    "preparedAt": "2026-12-21 15:02:17 KST"
+    "runId": "20261221T153504-1535-full",
+    "mode": "full",
+    "state": "generated",
+    "startedAt": "2026-12-21 15:35:04 KST",
+    "preparedAt": "2026-12-21 15:39:37 KST"
   }
 }
