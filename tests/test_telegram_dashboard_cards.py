@@ -110,6 +110,15 @@ def test_sentiment_movers_rank_absolute_daily_and_weekly_changes():
     assert all(item["name"] for item in daily + weekly)
 
 
+def test_sentiment_uses_published_close_and_does_not_duplicate_today():
+    market = {"indicators": [{"id": "a", "name": "가", "weight": 1, "value": 60}]}
+    timeseries = {"series": {"a": [{"date": "2026-12-21", "value": 40}, {"date": "2026-12-22", "value": 80}]},
+                  "previousClose": {"indicators": {"a": {"value": 65}}}}
+    points = renderer.build_sentiment_series(market, timeseries, "2026-12-22")
+    assert len(points) == 2 and points[-1]["value"] == 40
+    assert renderer.top_indicator_sentiment_moves(market, timeseries, 1)[0]["change"] == 5
+
+
 def test_sentiment_axis_zooms_with_padding_without_clipping():
     lower, upper = renderer.sentiment_axis_bounds([22.4, 31.0, 54.2])
 

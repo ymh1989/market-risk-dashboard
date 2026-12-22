@@ -220,7 +220,9 @@ def build_sentiment_series(market, timeseries, as_of):
         if date_weights[date] > 0.7
     ]
     current_sentiment = 100 - weighted_score(market.get("indicators", []))
-    if not series or abs(series[-1]["value"] - current_sentiment) > 0.05:
+    if series and series[-1]["date"] == as_of:
+        series[-1]["value"] = current_sentiment
+    elif not series or series[-1]["date"] < as_of:
         series.append({"date": as_of, "value": current_sentiment})
     return series
 
@@ -267,13 +269,17 @@ def sentiment_context(points, window=120):
 def top_indicator_sentiment_moves(market, timeseries, offset, limit=3):
     moves = []
     series_by_id = timeseries.get("series", {})
+    previous = (timeseries.get("previousClose") or {}).get("indicators", {}) if offset == 1 else {}
     for indicator in market.get("indicators", []):
         if float(indicator.get("weight", 0)) <= 0 or indicator.get("role") == "observation":
             continue
         points = series_by_id.get(indicator["id"], [])
-        if len(points) <= offset:
+        if indicator["id"] in previous:
+            base_risk = previous[indicator["id"]]["value"]
+        elif len(points) > offset:
+            base_risk = clamp_score(points[-1 - offset]["value"])
+        else:
             continue
-        base_risk = clamp_score(points[-1 - offset]["value"])
         current_risk = clamp_score(indicator["value"])
         moves.append(
             {
@@ -1158,7 +1164,8 @@ def render_sentiment_card(
     add_text(fig, 0.425, 0.648, "= 시장 심리 악화(Risk-off)", 12.5, "muted", "bold")
     changes = (("1D", 1), ("1W", 5), ("1M", 20))
     for index, (label, offset) in enumerate(changes):
-        value = point_change(points, offset)
+        value = (-timeseries["changeFromClose"] if offset == 1 and "changeFromClose" in timeseries
+                 else point_change(points, offset))
         change_color = signed_value_tone(value, threshold=0.05)
         x = 0.69 + index * 0.08
         add_text(fig, x, 0.683, label, 13.5, "muted", "bold", ha="center")

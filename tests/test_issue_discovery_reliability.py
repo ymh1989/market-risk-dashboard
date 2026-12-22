@@ -95,6 +95,53 @@ def test_approved_followup_or_private_cooldown_never_creates_proposal(store, cho
         assert not store.recent_rejections(NOW + timedelta(days=7))
     else:
         assert result["followups"][0]["issue"] == draft()["title"]
+        assert result["followups"][0]["corroboration"]["sourceGroups"] == 3
+        assert result["followups"][0]["evidenceId"]
+
+
+@pytest.mark.parametrize("headline", [
+    "호르무즈 유조선 피격에 유가 상승", "홍해 통과 선박 폭발", "중동 원유 수출 급감",
+    "미국 국채금리 5일 연속 상승", "유럽 세무당국·은행 해킹 확산",
+])
+def test_contextual_risk_is_only_a_seed(headline):
+    assert discovery.risk_evidence(headline)
+    for ordinary in ("프로야구 공격 폭발", "주가 5일 연속 상승", "미국 국채금리 보합",
+                     "국제 유가 상승", "축구 공격 성공 - 은행일보"):
+        assert not discovery.risk_evidence(ordinary)
+
+
+def test_claim_bounds_require_actual_subject_direction_period_and_precision():
+    facts = [{"title": "브렌트유 3.64%↑"}, {"title": "WTI 2.5% 하락"}]
+    verify_claims("브렌트유 3% 이상 상승", facts)
+    verify_claims("브렌트유 약 3.6% 상승", facts)
+    for invalid in ("브렌트유 3.6% 상승", "브렌트유 약 4% 상승", "브렌트유 4% 이상 상승",
+                    "브렌트유 3% 이하 상승", "브렌트유 3% 이상 하락", "WTI 3% 이상 상승",
+                    "브렌트유 5일 3% 이상 상승", "브렌트유 3%p 이상 상승"):
+        with pytest.raises(ValueError):
+            verify_claims(invalid, facts)
+    with pytest.raises(ValueError):
+        verify_claims("브렌트유 3% 상승", [{"title": "브렌트유 3% 이상 상승"}])
+
+
+@pytest.mark.parametrize("amount", ["2억 2천만", "2억 2000만", "2억 2,000만"])
+def test_compound_currencies_remain_one_amount(amount):
+    evidence = [{"title": f"佛 은행 해킹 피해액 {amount} 유로"}]
+    verify_claims("프랑스 은행 해킹 피해 2.2억 유로", evidence)
+    for invalid in ("프랑스 2억 유로", "프랑스 2억 원", "프랑스 2000만 유로",
+                    "프랑스 2.2억 달러", "독일 2.2억 유로"):
+        with pytest.raises(ValueError):
+            verify_claims(invalid, evidence)
+
+
+def test_streak_requires_same_market_actor_side_and_calendar():
+    facts = [{"title": "외인 코스피 9거래일째 순매도"}, {"title": "코스닥 기관 19거래일 연속 매수"}]
+    verify_claims("코스피 외국인 9거래일 연속 매도", facts)
+    for invalid in ("외인 코스피 9일 연속 매도", "기관 코스피 9거래일 연속 매도",
+                    "코스닥 기관 9거래일째 매수", "외인 9거래일 연속 순매수"):
+        with pytest.raises(ValueError):
+            verify_claims(invalid, facts)
+    with pytest.raises(ValueError):
+        verify_claims("외인 9거래일째 순매도", [{"title": "외인 9거래일 연속 팔자"}])
 
 
 def test_single_article_seed_is_enriched_without_relaxing_three_sources(store):

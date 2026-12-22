@@ -41,6 +41,62 @@ def baseline(store):
     return bot
 
 
+def followup(now=NOW):
+    return {"status": "ok", "attemptedAt": now.isoformat(), "followups": [
+        {"issueId": "europe", "issue": "유럽 재정", "headline": "검증은행 회사채 급락",
+         "evidenceId": "original", "newsAt": now.isoformat(),
+         "corroboration": {"sourceGroups": 3, "spanHours": 5.5, "policyVersion": 1}}]}
+
+
+def test_verified_followup_only_once_and_private_even_after_retry(store):
+    bot = baseline(store)
+    before = store.public_snapshot()
+    notice = followup()
+    store.put("discovery", notice)
+    alerts.notify_verified_followups(store, bot, NOW)
+    alerts.notify_verified_followups(store, bot, NOW)
+    notice["followups"][0]["evidenceId"] = "next"
+    store.put("discovery", notice)
+    alerts.notify_verified_followups(store, bot, NOW + timedelta(hours=1))
+    assert len(bot.calls) == 1
+    assert bot.calls[0][1]["chat_id"] == 123
+    assert "독립 출처 3개" in bot.calls[0][1]["text"]
+    assert store.public_snapshot() == before and not store.pending(NOW)
+
+
+@pytest.mark.parametrize("case", ["owner", "stale", "partial", "archived", "lower", "sources",
+                                  "missing", "transition", "old_news", "old_format"])
+def test_no_followup_when_unverified_or_already_reported(store, case):
+    bot = baseline(store)
+    notice = followup()
+    item = notice["followups"][0]
+    data = published(NOW + timedelta(minutes=5))
+    if case == "owner":
+        store.put("ownerId", -1)
+    if case == "stale":
+        notice["attemptedAt"] = (NOW - timedelta(hours=3)).isoformat()
+    if case == "partial":
+        data["issues"][0]["reading"]["partial"] = True
+    if case == "archived":
+        data["issues"][0]["lifecycle"]["state"] = "archived"
+    if case == "lower":
+        data["issues"][0]["reading"]["level"] = "주의"
+    if case == "sources":
+        item["corroboration"]["sourceGroups"] = 2
+    if case == "missing":
+        data["issues"] = []
+    if case == "transition":
+        tick(store, bot, published(NOW + timedelta(minutes=5), direction="혼조"), NOW + timedelta(minutes=5))
+        data = published(NOW + timedelta(minutes=10))
+    if case == "old_news":
+        item["newsAt"] = (NOW - timedelta(days=2)).isoformat()
+    if case == "old_format":
+        item.pop("evidenceId")
+    store.put("discovery", notice)
+    tick(store, bot, data, NOW + timedelta(minutes=10))
+    assert all("후속 보도" not in params["text"] for _, params in bot.calls)
+
+
 def test_first_snapshot_and_new_issue_are_silent_baselines(store):
     bot = baseline(store)
     later = NOW + timedelta(minutes=5)

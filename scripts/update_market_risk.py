@@ -2694,9 +2694,15 @@ def rolling_average(values, window):
     return averages
 
 
-def volume_pressure_score(series):
+VOLUME_KEYS = ("samsung", "hynix", "hanmi", "kodex200", "kodex_leverage")
+
+
+def volume_pressure_score(series, same_hour_average=None):
     volumes = [point["volume"] for point in series if point.get("volume") is not None]
     averages = rolling_average(volumes, 60)
+    # 오늘의 괴리율만 동시간대 기준으로 대체하고 일별 분포와 원거래량은 보존한다.
+    if same_hour_average is not None:
+        averages[-1] = same_hour_average
     pressure = []
     for volume, average in zip(volumes, averages):
         if average is None or average <= 0:
@@ -2734,8 +2740,8 @@ def volume_pressure_score_at(series, end_index):
     return hybrid_standard_score([value for value in pressure[-252:] if value is not None], pressure[-1])
 
 
-def basket_volume_pressure_score(naver_map, keys):
-    scored = [volume_pressure_score(naver_map[key]) for key in keys]
+def basket_volume_pressure_score(naver_map, keys, references=None):
+    scored = [volume_pressure_score(naver_map[key], (references or {}).get(key)) for key in keys]
     score = round_score(sum(item["score"] for item in scored) / len(scored))
     prior_proxy = round_score(
         sum(item["score"] - (4 if item["trend"] == "down" else -4 if item["trend"] == "up" else 0) for item in scored)
@@ -2749,6 +2755,28 @@ def basket_volume_pressure_score(naver_map, keys):
             "avgVolumeVs60dAvgPct": round(statistics.fmean(item["metrics"]["volumeVs60dAvgPct"] for item in scored), 2),
         },
     }
+
+
+def current_volume_pressure(naver_map, context, previous_close):
+    if not context or context["basis"] == "sameHour":
+        result = basket_volume_pressure_score(naver_map, VOLUME_KEYS, (context or {}).get("averages"))
+        metrics = result["metrics"]
+        basis = (f"{context['hour']}시 누적량 · 동시간대 {context['sampleCount']}일" if context else "60일")
+        result["detail"] = (
+            f"주요 반도체·KODEX ETF 거래량의 {basis} 평균 대비 평균 괴리 "
+            f"{fmt_pct(metrics['avgVolumeVs60dAvgPct'])}, 최대 괴리 {fmt_pct(metrics['maxVolumeVs60dAvgPct'])}"
+        )
+        return result
+
+    if previous_close:
+        score = previous_close["indicators"]["trading_activity_heat"]["value"]
+        basis = "게시 마감 점수 유지"
+    else:
+        daily = {key: [p for p in naver_map[key] if p["date"] < context["date"]] for key in VOLUME_KEYS}
+        score = basket_volume_pressure_score(daily, VOLUME_KEYS)["score"]
+        basis = "직전 일봉 재계산"
+    return {"score": score, "trend": trend_from_scores(score, score),
+            "detail": f"동시간대 거래량 비교 보류 · {context['referenceDate']} {basis}"}
 
 
 def basket_volume_timeseries(naver_map, keys, limit=120, step=1):
@@ -3785,7 +3813,7 @@ def build_timeseries(
         ),
         "trading_activity_heat": basket_volume_timeseries(
             naver_map,
-            ("samsung", "hynix", "hanmi", "kodex200", "kodex_leverage"),
+            VOLUME_KEYS,
             limit=limit,
             step=step,
         ),
@@ -4172,6 +4200,8 @@ def build_indicators(
     m7_credit_proxy=None,
     kb_market_funds=None,
     dram_spot_prices=None,
+    volume_context=None,
+    previous_close=None,
 ):
     kospi = equity_stress_score(series_map["kospi"])
     kosdaq = equity_stress_score(series_map["kosdaq"])
@@ -4193,10 +4223,7 @@ def build_indicators(
     bigtech_demand = bigtech_ai_demand_pressure_score(series_map)
     korea_ai = korean_ai_semiconductor_score(series_map)
     foreign_ownership = foreign_ownership_pressure_score(naver_map, ("samsung", "hynix", "hanmi"))
-    trading_activity = basket_volume_pressure_score(
-        naver_map,
-        ("samsung", "hynix", "hanmi", "kodex200", "kodex_leverage"),
-    )
+    trading_activity = current_volume_pressure(naver_map, volume_context, previous_close)
     single_name_leverage = single_name_semiconductor_leverage_score(series_map)
     global_credit = equity_stress_score(make_ratio_series(series_map["hyg"], series_map["lqd"]))
     emerging_market = equity_stress_score(series_map["eem"])
@@ -4567,11 +4594,8 @@ def build_indicators(
             "unit": "score",
             "weight": 0.07,
             "trend": trading_activity["trend"],
-            "detail": (
-                f"주요 반도체·KODEX ETF 거래량의 60일 평균 대비 평균 괴리 "
-                f"{fmt_pct(trading_activity['metrics']['avgVolumeVs60dAvgPct'])}, 최대 괴리 "
-                f"{fmt_pct(trading_activity['metrics']['maxVolumeVs60dAvgPct'])}"
-            ),
+            "detail": trading_activity["detail"],
+            **({"volumeBasis": volume_context} if volume_context else {}),
             "source": "Naver Finance chart: 005930, 000660, 042700, 069500, 122630",
         },
         {
@@ -5006,6 +5030,26 @@ def write_snapshot(
     SNAPSHOT_FILE.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def attach_published_comparison(timeseries, indicators, previous_close):
+    """가중 구성이 일치할 때만 전일 게시값을 쓰고 과거 일봉은 다시 쓰지 않는다."""
+    if previous_close:
+        weights = {i["id"]: i["weight"] for i in indicators if i["weight"] > 0}
+        prior = previous_close["indicators"]
+        if weights == {key: item["weight"] for key, item in prior.items()}:
+            timeseries["previousClose"] = previous_close
+            current, _ = enrich_indicators(indicators)
+            timeseries["changeFromClose"] = round(sum(i["contribution"] for i in current) - previous_close["score"], 2)
+    activity = next(i for i in indicators if i["id"] == "trading_activity_heat")
+    basis = activity.get("volumeBasis")
+    if basis and basis.get("date"):
+        points = timeseries["series"][activity["id"]]
+        latest = {"date": basis["date"], "value": activity["value"]}
+        if points and points[-1]["date"] == latest["date"]:
+            points[-1] = latest
+        elif not points or points[-1]["date"] < latest["date"]:
+            points.append(latest)
+
+
 def write_timeseries(
     series_map,
     naver_map,
@@ -5014,6 +5058,8 @@ def write_timeseries(
     m7_credit_proxy=None,
     kb_market_funds=None,
     dram_spot_prices=None,
+    indicators=None,
+    previous_close=None,
 ):
     timeseries = {
         "generatedAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST"),
@@ -5030,10 +5076,16 @@ def write_timeseries(
             dram_spot_prices=dram_spot_prices,
         ),
     }
+    if indicators:
+        attach_published_comparison(timeseries, indicators, previous_close)
     TIMESERIES_FILE.write_text(json.dumps(timeseries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
+    if __package__:
+        from .market_publication_history import volume_context
+    else:
+        from market_publication_history import volume_context
     m7_credit_proxy = load_m7_credit_proxy()
     kb_market_funds = load_kb_market_funds()
     dram_spot_prices = load_dram_spot_prices()
@@ -5056,6 +5108,7 @@ def main():
     series_map, domestic_index_statuses = supplement_domestic_index_series(series_map)
     yahoo_fetch_statuses.update(domestic_index_statuses)
     print("Naver 주식·시장지표 시계열을 조회합니다.", flush=True)
+    volume_time = datetime.now(KST)
     naver_map = fetch_configured_series(
         NAVER_SYMBOLS, lambda config: fetch_naver_chart(config["symbol"]), max_workers=4
     )
@@ -5071,6 +5124,7 @@ def main():
         yahoo_fetch_statuses,
     )
     update_market_history_cache(series_map, naver_map, fred_map)
+    previous_close, volume_basis = volume_context(ROOT, naver_map, volume_time, VOLUME_KEYS)
     indicators = build_indicators(
         series_map,
         naver_map,
@@ -5079,6 +5133,8 @@ def main():
         m7_credit_proxy=m7_credit_proxy,
         kb_market_funds=kb_market_funds,
         dram_spot_prices=dram_spot_prices,
+        volume_context=volume_basis,
+        previous_close=previous_close,
     )
     update_dashboard(
         series_map,
@@ -5110,6 +5166,8 @@ def main():
         m7_credit_proxy=m7_credit_proxy,
         kb_market_funds=kb_market_funds,
         dram_spot_prices=dram_spot_prices,
+        indicators=indicators,
+        previous_close=previous_close,
     )
     refresh_market_observations()
 

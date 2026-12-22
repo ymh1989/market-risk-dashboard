@@ -44,6 +44,7 @@ Node.js 18 이상에서 실행하는 화면 회귀검사는 누락값 정렬, �
 - 기존 점수·가중치 변경 없음. 사내 뉴스 전문 미게시, 공개 RSS 제목·링크만 사용
 - 로컬 Qwen 모델로 기사 관련성·우선 점검 근거 선별. 수치·판독 방향은 코드가 계산하고, 모델 장애 시 키워드 방식 유지
 - 별도 `시장 이슈` 탭에서 활성·관찰·보관 관리. 신규·전환 후보는 개인 Telegram 승인 후 게시. [인증·상태 기준·설치](docs/issue-review-workflow.md)
+- 기존 이슈의 후속 보도: 24시간 내 독립 출처 3곳 이상 확인과 공개 판독 ‘경계·악화’가 겹치면 개인방에만 안내. 이슈별 하루 1회 이내, 직전 상태 변화 알림과 중복 제외
 - 정기 배치에 포함. 수동 갱신 `make update-issue-radar`, 보관 기사만 사용 `python3 scripts/update_issue_radar.py --offline`
 - 설정: `config/market_issues.json` / [데이터·판독·제약 상세](docs/market-issue-radar.md)
 
@@ -72,7 +73,9 @@ python3 scripts/update_market_risk.py --check-fred-api
 
 - 한국 시장: KOSPI, KOSDAQ, USD/KRW
 - 글로벌 스트레스: VIX, 미국 10년 금리 proxy
-- 수급·거래량: 삼성전자, SK하이닉스, 한미반도체, KODEX 200의 거래량 및 외국인소진율
+- 외국인소진율: 삼성전자, SK하이닉스, 한미반도체. 거래량은 KODEX 200·KODEX 레버리지를 포함한 5종목
+- 거래량 압력(7%): 장중에는 최근 60거래일 중 5종목 모두 유효한 같은 시각의 누적량 평균 대비 괴리율을 기존 일별 분포로 환산. 20일 미만·개장 직후·특별 거래일에는 직전 마감점수 유지(게시 이력이 없으면 직전 일봉 재계산). 장 마감은 기존 60일 평균 기준
+- 종합점수·가중카드 1D: 직전 국내 거래일 마감 게시본의 점수·기여도와 비교. Git 이력이 없거나 가중 구성이 다르면 재계산 시계열 사용. 3D·1W·1M 및 연구용 시계열은 기존 산식 유지
 - AI 반도체 공급망: SOX, NVIDIA, TSMC ADR, Broadcom, AMD, Micron, ASML, 삼성전자, SK하이닉스, 한미반도체, DB하이텍, 리노공업
 - 빅테크 AI 수요: Apple, Microsoft, Alphabet, Meta, Amazon의 가격 스트레스와 메모리 공급사 대비 수익률 격차
 - 단일종목 레버리지: 삼성전자·SK하이닉스의 KOSPI 대비 상대 변동성과 단기 가격 스트레스

@@ -9,12 +9,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-try:
+if __package__:
+    from .publication_delivery import git, publication_files, record_delivery_receipt, verify_remote_publication, verify_staged_publication
+    from .prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
+else:
     from publication_delivery import git, publication_files, record_delivery_receipt, verify_remote_publication, verify_staged_publication
     from prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
-except ModuleNotFoundError:
-    from scripts.publication_delivery import git, publication_files, record_delivery_receipt, verify_remote_publication, verify_staged_publication
-    from scripts.prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
 
 
 KST = timezone(timedelta(hours=9))

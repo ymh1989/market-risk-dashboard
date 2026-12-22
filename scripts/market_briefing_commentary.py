@@ -804,9 +804,21 @@ def _profile_candidate_ids(profile_id, candidates):
     return selected[:7]
 
 
+def _core_driver_ids(packet):
+    profile_id = packet["profile"]["id"]
+    allowed = set(packet.get("profileCandidateIds") or [row["id"] for row in packet["candidates"]])
+    return allowed & {
+        "morning": {"us-equities", "global-vol-rates", "fx-energy"},
+        "midday": {"domestic-index", "breadth", "direct-flow", "domestic-fx"},
+        "close": {"domestic-index", "breadth", "direct-flow"},
+    }[profile_id]
+
+
 def _mandatory_driver_ids(packet):
     profile_id = packet["profile"]["id"]
-    available = set(packet.get("profileCandidateIds") or [])
+    available = _core_driver_ids(packet)
+    if len(available) == 2:
+        return available
     if profile_id in {"midday", "close"} and "domestic-index" in available:
         return {"domestic-index"}
     return set()
@@ -913,7 +925,8 @@ def _market_context(movers, moves, section, source, profile, els, morning, prior
     changed = sorted((row for row in movers if abs(row["contributionDelta1d"] or 0) >= 0.01),
                      key=lambda row: abs(row["contributionDelta1d"]), reverse=True)
     if changed:
-        notes.append("1일 가중 기여 변화 · " + " / ".join(
+        basis = f"{source['comparisonClose']} 마감 게시본" if source.get("comparisonClose") else "재계산 시계열"
+        notes.append(f"1일 가중 기여 변화 ({basis}) · " + " / ".join(
             f"{row['name']} {row['contributionDelta1d']:+.2f}점" for row in changed[:2]))
     previous = max(movers, key=lambda row: abs(row["previousDelta"] or 0))
     delta, prior = previous["contributionDelta1d"], previous["previousDelta"]
@@ -955,8 +968,10 @@ def build_evidence_packet(dashboard, timeseries, breadth, target_at, market_hist
     current_label = _risk_label(current_score, thresholds)
     as_of = str(metadata.get("asOf") or "")
     history = _score_history(indicators, timeseries, as_of, current_score)
+    close = timeseries.get("previousClose") or {}
+    published = close.get("indicators") or {}
     changes = {
-        "1d": _change_from_offset(history, 1),
+        "1d": timeseries.get("changeFromClose", _change_from_offset(history, 1)),
         "1w": _change_from_offset(history, 5),
         "1m": _change_from_offset(history, 20),
     }
@@ -967,6 +982,13 @@ def build_evidence_packet(dashboard, timeseries, breadth, target_at, market_hist
     for row in indicators:
         points = series_map.get(row["id"], [])
         previous = _latest_on_or_before(points, history[-2]["date"]) if len(history) > 1 else None
+        published_item = published.get(row["id"])
+        daily_contribution = None
+        if published_item:
+            previous = published_item["value"]
+            daily_contribution = round(row["contribution"] - published_item["contribution"], 2)
+        elif previous is not None:
+            daily_contribution = round((row["value"] - previous) * row["weight"], 3)
         earlier = _latest_on_or_before(points, history[-3]["date"]) if len(history) > 2 else None
         past = _latest_on_or_before(points, cutoff_5d) if len(history) > 5 else None
         score_delta = None if past is None else round(row["value"] - past, 2)
@@ -974,7 +996,7 @@ def build_evidence_packet(dashboard, timeseries, breadth, target_at, market_hist
         movers.append(
             {
                 **row,
-                "contributionDelta1d": None if previous is None else round((row["value"] - previous) * row["weight"], 3),
+                "contributionDelta1d": daily_contribution,
                 "previousDelta": None if earlier is None or previous is None else round((previous - earlier) * row["weight"], 3),
                 "scoreDelta5d": score_delta,
                 "contributionDelta5d": contribution_delta,
@@ -1117,6 +1139,7 @@ def build_evidence_packet(dashboard, timeseries, breadth, target_at, market_hist
     profile_watch_ids = _profile_watch_ids(profile["id"], watch_candidates)
     source = {
         "dataAsOf": as_of,
+        "comparisonClose": close.get("date"),
         "runId": (dashboard.get("publication") or {}).get("runId"),
         "currentDomesticPrice": bool(current and kospi_date == today),
         "dashboardGeneratedAt": str(metadata.get("generatedAt") or ""),
@@ -1266,15 +1289,15 @@ def _validate_llm_result(payload, packet):
         raise MarketCommentaryError("확인 항목은 1~2개여야 합니다.")
     if len(set(driver_ids)) != len(driver_ids) or not set(driver_ids) <= allowed_drivers:
         raise MarketCommentaryError("입력에 없는 핵심 근거가 선택됐습니다.")
-    missing_mandatory = _mandatory_driver_ids(packet) - set(driver_ids)
-    if missing_mandatory:
+    mandatory = _mandatory_driver_ids(packet)
+    if "domestic-index" in mandatory and "domestic-index" not in driver_ids:
         raise MarketCommentaryError("국내 가격 근거가 선택되지 않았습니다.")
-    profile_required = {
-        "morning": {"us-equities", "global-vol-rates", "fx-energy"},
-        "midday": {"domestic-index", "breadth", "direct-flow", "domestic-fx"},
-        "close": {"domestic-index", "breadth", "direct-flow"},
-    }[packet["profile"]["id"]]
-    available_required = profile_required & allowed_drivers
+    available_required = _core_driver_ids(packet)
+    # 장중에는 확정 수급이 없어 시간대 필수 근거가 두 개뿐일 수 있다.
+    # 먼저 입력 위반을 검사한 뒤, 선택 여지가 없는 두 항목만 검증된 목록에서 고정한다.
+    if len(mandatory) == 2 and not mandatory <= set(driver_ids):
+        core = [key for key in PROFILE_DRIVER_ORDER[packet["profile"]["id"]] if key in mandatory]
+        driver_ids = (core + [key for key in driver_ids if key not in mandatory])[:3]
     if (
         len(available_required) >= 2
         and len(set(driver_ids) & available_required) < 2

@@ -180,6 +180,26 @@ def test_evidence_packet_calculates_score_and_verified_candidates():
     assert len(packet["evidenceHash"]) == 16
 
 
+def test_published_close_anchors_only_daily_and_fills_missing_midday_core():
+    data = fixture_payloads()
+    data["breadth"]["latest"]["date"] = "2026-08-27"
+    data["timeseries"].update(changeFromClose=2.33, previousClose={
+        "date": "2026-08-27", "score": 57.67, "indicators": {
+            "kospi_price_stress": {"value": 75.34, "contribution": 37.67},
+            "rates_pressure": {"value": 40, "contribution": 20},
+        }})
+    packet = commentary.build_evidence_packet(data["dashboard"], data["timeseries"], data["breadth"],
+                                             kst(12, 30), data["marketHistory"], data["marketIndexes"])
+    assert packet["overall"]["changes"]["1d"] == 2.33 and packet["overall"]["changes"]["1w"] == 20
+    assert any("KOSPI 가격 스트레스 +2.33점" in note for note in packet["notes"])
+    assert commentary._mandatory_driver_ids(packet) == {"domestic-index", "domestic-fx"}
+    reply = {"driver_ids": ["domestic-index", "overall"], "watch_ids": ["watch:fx"]}
+    result = commentary._validate_llm_result(reply, packet)
+    assert result["driver_ids"] == ["domestic-index", "domestic-fx", "overall"]
+    with pytest.raises(commentary.MarketCommentaryError):
+        commentary._validate_llm_result({**reply, "driver_ids": ["domestic-index", "invented"]}, packet)
+
+
 def test_prior_domestic_close_matching_us_date_does_not_drive_midday_commentary():
     data = fixture_payloads()
     data["breadth"]["latest"].update(date="2026-08-27", vkospi=48.38, up=622, down=246)

@@ -19,7 +19,7 @@ from scripts.issue_evidence import duplicate_event, inspect_articles, require_co
 from scripts.issue_candidate_review import review_candidate, candidate_query, related_articles
 from scripts.issue_claims import verify_claims
 
-DISCOVERY_VERSION = "discovery-v6"
+DISCOVERY_VERSION = "discovery-v7"
 SCHEDULE = ((7, 45), (12, 45), (16, 20))
 MAX_ARTICLES = 96
 BATCH_SIZE = 24
@@ -152,6 +152,20 @@ RISK_EVIDENCE = re.compile(
     r"\b(risk|crisis|debt|default|stress|selloff|tariff|sanction|recession)\b", re.I)
 
 
+def risk_evidence(title: str) -> bool:
+    """일반적인 상승이나 공격은 제외하고 시장 전이 대상과 사건을 함께 확인한다."""
+    headline = title.split(" - ")[0]
+    if RISK_EVIDENCE.search(headline):
+        return True
+    return any(re.search(subject, headline, re.I) and re.search(event, headline, re.I)
+               for subject, event in (
+                   (r"호르무즈|홍해|유조선|컨테이너선|정유소|송유관|원유|가스관|LNG|반도체\s*공장",
+                    r"피격|폭발|공격|공습|급감|긴장\s*(?:재)?고조|공급\s*중단"),
+                   (r"은행|금융기관|결제망|거래소|금융망", r"해킹|사이버\s*공격|전산\s*마비|정보\s*유출"),
+                   (r"국채\s*금리|국고채\s*금리|국채\s*수익률", r"연속\s*상승|연일\s*상승|고점\s*경신|최고치"),
+               ))
+
+
 def string_schema(limit: int) -> dict:
     return {"type": "string", "minLength": 2, "maxLength": limit}
 
@@ -217,7 +231,7 @@ def proposal_fields(row, action, *, themes, articles, metrics, registry, eligibl
     allowed = {m["id"] for m in metrics} & set((theme or {}).get("metricIds", []))
     if not theme or not isinstance(metric_ids, list) or not 2 <= len(metric_ids) <= 3 or any(not isinstance(m, str) or m not in allowed for m in metric_ids) or len(set(metric_ids)) != len(metric_ids):
         raise ValueError("추적 지표 부족 또는 허용되지 않은 지표")
-    if sum(bool(RISK_EVIDENCE.search(a["title"].split(" - ")[0])) for a in evidence) < (1 if draft else 2):
+    if sum(risk_evidence(a["title"]) for a in evidence) < (1 if draft else 2):
         raise ValueError("기사 제목에 직접 확인되는 위험 근거 부족")
     keywords = row["keywords"]
     if not isinstance(keywords, list) or len(keywords) != 2 or any(not isinstance(k, str) or not re.fullmatch(r"[가-힣A-Za-z0-9 .%·-]{2,24}", k) for k in keywords):
@@ -415,7 +429,12 @@ def discover(store, themes: list[dict], now: datetime, *, fetcher=fetch_articles
                 if existing:
                     # 별도 승인 없는 등록부·판정 변경 없이 검증된 후속 보도만 비공개 이력에 연결한다.
                     decision.update(status="followup", existingIssueId=existing["id"])
-                    state.setdefault("followups", []).append({"issue": existing["title"], "headline": evidence[0]["title"][:80]})
+                    latest = max(proposal["evidence"], key=lambda a: parsed_time(a["publishedAt"]))
+                    state.setdefault("followups", []).append({
+                        "issue": existing["title"], "issueId": existing["id"], "headline": latest["title"][:100],
+                        "newsAt": latest["publishedAt"], "corroboration": proposal["corroboration"],
+                        "evidenceId": fingerprint(sorted(a["sourceCheck"]["contentHash"] for a in proposal["evidence"])),
+                    })
                 elif identifier:
                     state["proposed"] += 1
                     accepted[action] += 1

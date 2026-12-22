@@ -184,6 +184,19 @@ def test_dashboard_contract():
         item for item in market["observationJournal"] if item["score"] is not None
     ]
     indicators_by_id = {indicator["id"]: indicator for indicator in market["indicators"]}
+    if "previousClose" in timeseries:
+        previous = timeseries["previousClose"]
+        weighted = {key: row for key, row in indicators_by_id.items() if row["weight"] > 0}
+        assert weighted.keys() == previous["indicators"].keys()
+        assert previous["date"] < dashboard["metadata"]["generatedAt"][:10]
+        delta = sum(row["contribution"] - previous["indicators"][key]["contribution"]
+                    for key, row in weighted.items())
+        assert round(delta, 2) == timeseries["changeFromClose"]
+    activity = indicators_by_id["trading_activity_heat"]
+    if activity.get("volumeBasis", {}).get("date"):
+        assert timeseries["series"]["trading_activity_heat"][-1] == {
+            "date": activity["volumeBasis"]["date"], "value": activity["value"]
+        }
     for item in scored_journal_items:
         assert_observation_journal_scores(item, indicators_by_id)
         assert all(component["id"] in timeseries_ids for component in item["components"])
@@ -824,7 +837,7 @@ def test_dashboard_data_requests_bypass_stale_cache():
     assert 'key: "change3d"' in app_source
     assert 'label: "3D"' in app_source
     assert 'offset: 3' in app_source
-    assert '["3D", valueChange(currentValue, points, 3)]' in app_source
+    assert '["3D", indicatorChange(indicator, timeseries, 3)]' in app_source
     assert "grid-template-columns: repeat(4, minmax(0, 1fr));" in styles
 
 

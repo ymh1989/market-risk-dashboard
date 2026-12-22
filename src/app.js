@@ -2,7 +2,7 @@ import { clampScore, evaluateDashboard, isScoredIndicator } from "./risk-model.j
 
 const app = document.querySelector("#app");
 const THEME_STORAGE_KEY = "risk-dashboard-theme";
-const ASSET_VERSION = "20261028-funding-trading-days";
+const ASSET_VERSION = "20261222-published-close";
 const DATA_REQUEST_VERSION = Date.now().toString(36);
 const IS_OFFLINE_SNAPSHOT =
   document.querySelector('meta[name="offline-snapshot"]')?.content === "true";
@@ -367,11 +367,17 @@ function valueChange(currentValue, points, offset) {
   return clampScore(currentValue) - clampScore(base.value);
 }
 
+function indicatorChange(indicator, timeseries, offset) {
+  const previous = timeseries?.previousClose?.indicators?.[indicator.id];
+  if (offset === 1 && Number.isFinite(previous?.value)) return indicator.value - previous.value;
+  return valueChange(indicator.value, timeseries?.series?.[indicator.id] ?? [], offset);
+}
+
 function indicatorSortValue(indicator, timeseries, sortKey) {
   if (sortKey === "score") return clampScore(indicator.value);
   const option = indicatorSortOptions.find((item) => item.key === sortKey);
   if (!option?.offset) return clampScore(indicator.value);
-  return valueChange(indicator.value, timeseries?.series?.[indicator.id] ?? [], option.offset);
+  return indicatorChange(indicator, timeseries, option.offset);
 }
 
 function sortOptionLabel(option, active = false, direction = "desc") {
@@ -403,12 +409,12 @@ function changeTone(value) {
   return value > 0 ? "up" : "down";
 }
 
-function renderChangePills(currentValue, points) {
+function renderChangePills(indicator, timeseries) {
   const changes = [
-    ["1D", valueChange(currentValue, points, 1)],
-    ["3D", valueChange(currentValue, points, 3)],
-    ["1W", valueChange(currentValue, points, 5)],
-    ["1M", valueChange(currentValue, points, 20)]
+    ["1D", indicatorChange(indicator, timeseries, 1)],
+    ["3D", indicatorChange(indicator, timeseries, 3)],
+    ["1W", indicatorChange(indicator, timeseries, 5)],
+    ["1M", indicatorChange(indicator, timeseries, 20)]
   ];
 
   return `
@@ -560,13 +566,15 @@ function buildScoreAttribution(section, timeseries, offset) {
 
   return indicators
     .map((indicator) => {
-      const points = timeseries?.series?.[indicator.id] ?? [];
-      const scoreChange = valueChange(indicator.value, points, offset);
-      if (!Number.isFinite(Number(scoreChange))) return null;
+      const scoreChange = indicatorChange(indicator, timeseries, offset);
+      if (!Number.isFinite(scoreChange)) return null;
+      const previous = offset === 1 && timeseries?.previousClose?.indicators?.[indicator.id];
       return {
         ...indicator,
         scoreChange,
-        weightedChange: (scoreChange * Number(indicator.weight || 0)) / totalWeight
+        weightedChange: previous && Number.isFinite(indicator.contribution)
+          ? indicator.contribution - previous.contribution
+          : (scoreChange * Number(indicator.weight || 0)) / totalWeight
       };
     })
     .filter(Boolean);
@@ -3078,7 +3086,7 @@ function renderCompositeTrend(section, timeseries) {
   if (points.length < 2) return "";
 
   const latest = points[points.length - 1];
-  const change1d = valueChange(latest.value, points, 1);
+  const change1d = timeseries?.changeFromClose ?? valueChange(latest.value, points, 1);
   const change1w = valueChange(latest.value, points, 5);
   const change1m = valueChange(latest.value, points, 20);
   const minPoint = points.reduce((min, point) => (point.value < min.value ? point : min), points[0]);
@@ -4041,7 +4049,7 @@ const indicatorDirectionMeanings = {
     down: "외국인 보유비중 이탈 진정 또는 수급 회복"
   },
   trading_activity_heat: {
-    up: "거래량이 60일 평균에서 크게 벗어난 과열·위축 이상 신호 확대",
+    up: "거래량이 평소보다 크게 늘거나 감소 · 장중은 동시간대, 마감은 60일 평균 기준",
     down: "거래량이 평시 범위로 돌아오며 유동성 이상 신호 완화"
   },
   single_name_semiconductor_leverage: {
@@ -4169,7 +4177,6 @@ function renderIndicatorSourceDetail(indicator, provenance) {
 function renderIndicator(indicator, thresholds, timeseries, provenance = null) {
   const level = thresholds.find((threshold) => indicator.value >= threshold.min && indicator.value < threshold.max);
   const tone = level?.tone ?? "muted";
-  const indicatorPoints = timeseries?.series?.[indicator.id] ?? [];
   const isObservation = indicator.role === "observation";
   const group = riskGroupDefinitions[indicator.group] ?? {
     label: indicator.group ?? "리스크",
@@ -4198,7 +4205,7 @@ function renderIndicator(indicator, thresholds, timeseries, provenance = null) {
         </span>
         <strong>${isObservation ? "종합점수 미반영" : `기여도 +${Number(indicator.contribution ?? 0).toFixed(2)}점`}</strong>
       </div>
-      ${renderChangePills(indicator.value, indicatorPoints)}
+      ${renderChangePills(indicator, timeseries)}
       <div class="mini-bar" aria-hidden="true">
         <span style="width:${clampScore(indicator.value)}%"></span>
       </div>
@@ -4464,7 +4471,7 @@ function renderSentimentPage(data, timeseries, mlRisk, elsRisk, hmmRegime) {
         .join("")
     : "";
   const changes = [
-    ["1D", valueChange(latest.value, points, 1)],
+    ["1D", Number.isFinite(timeseries?.changeFromClose) ? -timeseries.changeFromClose : valueChange(latest.value, points, 1)],
     ["1W", valueChange(latest.value, points, 5)],
     ["1M", valueChange(latest.value, points, 20)]
   ];
@@ -4834,7 +4841,7 @@ function renderDecisionCockpit(data, timeseries, mlRisk, hmmRegime, participatio
 
   const composite = buildCompositeSeries(market, timeseries);
   const latestComposite = composite[composite.length - 1];
-  const change1d = latestComposite ? valueChange(latestComposite.value, composite, 1) : null;
+  const change1d = timeseries?.changeFromClose ?? valueChange(latestComposite?.value, composite, 1);
   const change1w = latestComposite ? valueChange(latestComposite.value, composite, 5) : null;
   const crashProbability = Number(mlRisk?.latest?.crash5d5pctProbabilityPct);
   const crashMetrics = mlRisk?.metrics?.crash5d5pct ?? {};
@@ -4926,7 +4933,9 @@ function renderAttributionPeriod(market, timeseries, offset, id, active = false)
   const totalChange = items.reduce((sum, item) => sum + item.weightedChange, 0);
   const maxMagnitude = Math.max(...items.map((item) => Math.abs(item.weightedChange)), 0);
   const periodLabel = id === "1w" ? "1W 종합점수 변화" : "1D 종합점수 변화";
-  const comparisonLabel = id === "1w" ? "5거래일 전 대비" : "전 거래일 대비";
+  const comparisonLabel = id === "1w" ? "5거래일 전 대비 · 개별 점수 변화 × 가중치"
+    : timeseries?.previousClose ? `${timeseries.previousClose.date} 마감 게시본 대비 · 기여도 차이`
+    : "전일 게시본 없음 · 시계열 재계산 기준";
 
   return `
     <div
@@ -4938,7 +4947,7 @@ function renderAttributionPeriod(market, timeseries, offset, id, active = false)
       <div class="attribution-period__summary">
         <span>${periodLabel}</span>
         <strong class="change-pill change-pill--${changeTone(totalChange)}">${formatAttributionDelta(totalChange)}</strong>
-        <small>${comparisonLabel} · 개별 점수 변화 × 종합모델 가중치</small>
+        <small>${comparisonLabel}</small>
       </div>
       <div class="attribution-columns">
         <section>

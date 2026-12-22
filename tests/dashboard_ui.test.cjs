@@ -664,6 +664,28 @@ test("변화값 누락은 상승·하락 정렬 모두 마지막, 실제 0 변�
   assert.equal(JSON.stringify(section), original);
 });
 
+test("가중카드 1D와 기여도만 마감 게시본으로 비교하고 주간 비교는 일봉 유지", () => {
+  const { context } = harness();
+  const market = { indicators: [
+    { id: "a", weight: 0.07, value: 86.6, contribution: 6.06 },
+    { id: "b", weight: 0.93, value: 63.2, contribution: 58.8 }
+  ] };
+  const timeseries = {
+    series: { a: [20, 30, 40, 50, 37.4, 86.6].map((value) => ({ value })) },
+    previousClose: { date: "2026-12-16", indicators: {
+      a: { value: 43.1, contribution: 3.02 }, b: { value: 64, contribution: 59.51 }
+    } },
+    changeFromClose: 2.33
+  };
+  assert.equal(context.indicatorSortValue(market.indicators[0], timeseries, "change1d").toFixed(1), "43.5");
+  const attribution = context.buildScoreAttribution(market, timeseries, 1);
+  assert.equal(attribution[0].weightedChange.toFixed(2), "3.04");
+  assert.equal(attribution.reduce((sum, row) => sum + row.weightedChange, 0).toFixed(2), "2.33");
+  assert.equal(context.buildScoreAttribution(market, timeseries, 5)[0].scoreChange.toFixed(1), "66.6");
+  assert.match(context.renderChangePills(market.indicators[0], timeseries), /43\.5/);
+  assert.equal(context.indicatorChange(market.indicators[0], { series: timeseries.series }, 1).toFixed(1), "49.2");
+});
+
 test("점수 없는 메모리도 가격·범위·공식 누적 수를 표시하고 원본 점수는 유지", () => {
   const { context } = harness();
   const section = { id: "market", indicators: [{ id: "other", value: 30 }] };

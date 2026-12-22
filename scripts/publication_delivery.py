@@ -15,10 +15,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
-try:
+if __package__:
+    from .prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
+else:
     from prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
-except ModuleNotFoundError:
-    from scripts.prepare_atomic_publication import MANIFEST_PATH, PublicationError, verify_publication
 
 
 ROOT = Path(__file__).resolve().parents[1]

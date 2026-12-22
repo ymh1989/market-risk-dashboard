@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 
 from scripts.issue_radar_llm import KST, fingerprint, parsed_time
+from scripts.issue_evidence import MAX_SPAN_HOURS, MIN_REPORTS, POLICY_VERSION
 from scripts.issue_review_store import ReviewStore
 
 PUBLIC_URL = "https://ymh1989.github.io/market-risk-dashboard/data/risk-dashboard.json"
@@ -163,9 +164,61 @@ def record_snapshot(store: ReviewStore, radar: dict, etag: str | None, now: date
                 outbox.append(event)
             baseline[identifier] = current
         # 목록에서 사라진 이슈는 해결·보관으로 추측하지 않고 마지막 기준을 보존합니다.
-        state.update(publishedAt=stamp.isoformat(), checkedAt=now.isoformat(), etag=etag, heldIssues=skipped)
+        state.update(publishedAt=stamp.isoformat(), checkedAt=now.isoformat(), etag=etag,
+                     heldIssues=skipped, publishedIds=ids)
         state.setdefault("initializedAt", now.isoformat())
         store._put(db, KEY, state)
+
+
+def notify_verified_followups(store: ReviewStore, bot, now: datetime) -> None:
+    """독립 보도 검증과 최신 공개 판독을 모두 통과한 기존 이슈만 개인방에 전달한다."""
+    owner = store.get("ownerId")
+    discovery = store.get("discovery", {})
+    if (type(owner) is not int or owner <= 0 or not discovery.get("followups")
+            or discovery.get("status") not in {"ok", "partial"}):
+        return
+    state = store.get(KEY, {})
+    published = parsed_time(state.get("publishedAt"))
+    attempted = parsed_time(discovery.get("attemptedAt"))
+    if (not attempted or not timedelta(0) <= now - attempted <= timedelta(hours=2)
+            or not published or not timedelta(0) <= now - published <= timedelta(hours=26)):
+        return
+    active = {item["definition"]["id"] for item in store.registry()
+              if item["lifecycle"]["state"] in {"active", "watch"}}
+    sent = store.get("privateFollowupAlerts", {})
+    for item in discovery["followups"]:
+        key = item.get("issueId")
+        evidence_id = item.get("evidenceId")
+        proof = item.get("corroboration", {})
+        news_at = parsed_time(item.get("newsAt"))
+        if (key not in active or key not in state.get("publishedIds", []) or not evidence_id
+                or key in state.get("heldIssues", [])
+                or proof.get("policyVersion") != POLICY_VERSION or proof.get("sourceGroups", 0) < MIN_REPORTS
+                or proof.get("spanHours", 99) > MAX_SPAN_HOURS
+                or not news_at or not timedelta(0) <= now - news_at <= timedelta(hours=24)):
+            continue
+        current = state.get("baseline", {}).get(key, {})
+        reading = current.get("reading") or {}
+        if (current.get("lifecycle") not in {"active", "watch"} or reading.get("level") != "경계"
+                or reading.get("direction") != "악화" or not fresh_date(reading.get("asOf"), now)):
+            continue
+        last = sent.get(key, {})
+        last_at = parsed_time(last.get("sentAt"))
+        if last.get("evidenceId") == evidence_id or (last_at and now - last_at < timedelta(days=1)):
+            continue
+        # 직전에 같은 이슈의 상태 변화가 발송됐거나 대기 중이면 한 번만 알린다.
+        if any(event["issueId"] == key and (parsed_time(event.get("sentAt")) or now) >= attempted - timedelta(hours=2)
+               for event in state.get("history", []) + state.get("outbox", [])):
+            continue
+        text = (f"[시장 이슈 후속 보도] {item['issue']}\n"
+                f"시장 판독: 경계 · 악화 ({reading['asOf']})\n"
+                f"독립 출처 {proof['sourceGroups']}개 · {proof['spanHours']:g}시간 이내 집중 보도\n"
+                f"최근 기사: {item['headline']}\n기존 이슈 · 별도 승인 불필요\n{DASHBOARD_URL}")
+        result = bot.call("sendMessage", chat_id=owner, text=text, disable_web_page_preview=True)
+        if not isinstance(result, dict) or not result.get("message_id"):
+            raise RuntimeError("후속 보도 알림 발송 확인 실패")
+        sent[key] = {"sentAt": now.isoformat(), "evidenceId": evidence_id}
+        store.put("privateFollowupAlerts", sent)
 
 
 def notify_published_issue_changes(store: ReviewStore, bot, now: datetime,
@@ -205,6 +258,7 @@ def notify_published_issue_changes(store: ReviewStore, bot, now: datetime,
             store._put(db, KEY, state)
     if fetch_error is not None:
         raise fetch_error
+    notify_verified_followups(store, bot, now)
 
 
 def status_text(store: ReviewStore) -> str:
