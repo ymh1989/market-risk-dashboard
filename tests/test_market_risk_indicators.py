@@ -116,6 +116,74 @@ def test_naver_history_without_cache_does_not_invent_missing_dates(monkeypatch):
     assert result["scfi"] == fresh
 
 
+@pytest.mark.parametrize("symbol,last_day,quote,provisional", [
+    ("TIOc1", "2026-12-22T16:00:00-06:00", "89.00", False),
+    ("HGcv1", "2026-12-23T15:05:00-06:00", "5.4945", True),
+    ("GCcv1", "2026-12-23T15:05:00-06:00", "3,639.80", True),
+])
+def test_metal_history_uses_dated_previous_close_only(monkeypatch, tmp_path, symbol, last_day, quote, provisional):
+    key = next(k for k, v in NAVER_MARKET_INDEXES.items() if v["symbol"] == symbol)
+    config = {**NAVER_MARKET_INDEXES[key], "min_observations": 2, "target_observations": 3}
+    previous = {"TIOc1": "89.00", "HGcv1": "5.4540", "GCcv1": "3,607.30"}[symbol]
+    detail = {"reutersCode": symbol, "localTradedAt": last_day, "closePrice": quote,
+              "marketIndexTotalInfos": [{"code": "lastClosePrice", "value": previous, "keyDesc": "2026.12.22."}]}
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 24, 6, 40, tzinfo=market_risk.KST).astimezone(tz)
+
+    def get(request, timeout):
+        import io
+        import urllib.error
+
+        if "/prices?" in request.full_url:
+            raise urllib.error.HTTPError(request.full_url, 401, "Unauthorized", {}, None)
+        return io.BytesIO(json.dumps(detail).encode())
+
+    path = tmp_path / "history.json"
+    cache = {"schemaVersion": 1, "metadata": {key: config}, "series": {key: [
+        {"date": "2026-12-15", "close": 1}, {"date": "2026-12-16", "close": 2}]}}
+    path.write_text(json.dumps(cache))
+    monkeypatch.setattr(market_risk, "datetime", Clock)
+    monkeypatch.setattr(market_risk, "NAVER_MARKET_INDEX_CACHE_FILE", path)
+    monkeypatch.setattr(market_risk, "NAVER_MARKET_INDEXES", {key: config})
+    monkeypatch.setattr(market_risk, "NAVER_LATEST_INDEX_IDS", (key,))
+    monkeypatch.setattr(market_risk.urllib.request, "urlopen", get)
+    for _ in range(2):
+        results, statuses = market_risk.fetch_naver_market_indexes()
+        assert statuses[key].startswith("detail_fallback")
+        assert [row["date"] for row in results[key]] == ["2026-12-15", "2026-12-16", "2026-12-22"]
+        assert results[key][-1]["close"] == float(previous.replace(",", ""))
+        snap = json.loads(path.read_text())["liveSnapshots"][key]
+        assert snap["confirmedDate"] == "2026-12-22" and snap["isProvisional"] is provisional
+
+    for field, value in [("symbol", "OTHER"), ("frequency", "weekly")]:
+        bad = json.loads(json.dumps(cache))
+        bad["metadata"][key][field] = value
+        path.write_text(json.dumps(bad))
+        with pytest.raises(RuntimeError, match=symbol):
+            market_risk.fetch_naver_market_indexes()
+        assert json.loads(path.read_text()) == bad
+    path.write_text(json.dumps(cache))
+    detail["marketIndexTotalInfos"][0].pop("keyDesc")
+    with pytest.raises(RuntimeError, match="2026-12-16"):
+        market_risk.fetch_naver_market_indexes()
+    assert json.loads(path.read_text()) == cache
+
+
+@pytest.mark.parametrize("code,date_text,value", [
+    ("OTHER", "2025.12.22.", "89"), ("TIOc1", "2025.12.23.", "89"),
+    ("TIOc1", "2025.12.22.", "91"), ("TIOc1", "2025.12.21.", "NaN"),
+    ("TIOc1", "어제", "89"), ("TIOc1", "2025.12.21.", "-"),
+])
+def test_metal_close_requires_direct_value_and_unambiguous_date(code, date_text, value):
+    payload = {"reutersCode": code, "localTradedAt": "2025-12-22T16:00:00-06:00",
+               "closePrice": "89", "fluctuations": "0",
+               "marketIndexTotalInfos": [{"code": "lastClosePrice", "value": value, "keyDesc": date_text}]}
+    assert market_risk._naver_metal_close_date(payload, "TIOc1", 89) is None
+
+
 def test_rate_spreads_use_only_common_observation_dates():
     long_series = [
         {"date": "2026-08-20", "close": 4.6},

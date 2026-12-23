@@ -1198,6 +1198,26 @@ def _naver_previous_close(payload, current_value):
     return current_value - fluctuations if fluctuations is not None else None
 
 
+def _naver_metal_close_date(payload, symbol, previous_close):
+    """금속 상세 시세에서 전일 종가에 직접 붙은 현지 기준일만 인정한다."""
+    if payload.get("reutersCode") != symbol or not math.isfinite(previous_close) or previous_close <= 0:
+        return None
+    quotes = [row for row in payload.get("marketIndexTotalInfos") or [] if row.get("code") == "lastClosePrice"]
+    if len(quotes) != 1 or parse_naver_number(quotes[0].get("value")) != previous_close:
+        return None
+    try:
+        day = datetime.strptime(str(quotes[0].get("keyDesc")), "%Y.%m.%d.").date()
+        traded = datetime.fromisoformat(payload["localTradedAt"].replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+    if not traded.tzinfo or day > traded.date() or day > datetime.now(traded.tzinfo).date():
+        return None
+    # 거래가 드문 철광석은 종가와 마지막 체결일이 같을 수 있다.
+    if day == traded.date() and parse_naver_number(payload.get("closePrice")) != previous_close:
+        return None
+    return day.isoformat()
+
+
 def _naver_snapshot_display_status(payload):
     delay_name = str(payload.get("delayTimeName") or "").strip()
     if delay_name:
@@ -1249,11 +1269,13 @@ def fetch_naver_market_index_latest_snapshot(config):
         raise RuntimeError(f"{symbol}: Naver 최신값 응답에 필수값이 없습니다.")
 
     change = current_value - previous_close
+    close_date = _naver_metal_close_date(payload, symbol, previous_close) if category == "metals" else None
     return {
         "date": traded_at[:10],
         "observedAt": traded_at,
         "close": current_value,
         "previousClose": previous_close,
+        **({"previousCloseDate": close_date} if close_date else {}),
         "change": round(change, 6),
         "changeBps": round(change * 100, 2) if category == "bond" else None,
         "marketStatus": payload.get("marketStatus"),
@@ -1286,7 +1308,7 @@ def _is_recent_market_index_cache(series, max_age_days):
         last_date = datetime.strptime(series[-1]["date"], "%Y-%m-%d").date()
     except (IndexError, KeyError, TypeError, ValueError):
         return False
-    return (datetime.now(KST).date() - last_date).days <= max_age_days
+    return 0 <= (datetime.now(KST).date() - last_date).days <= max_age_days
 
 
 def _is_recent_live_snapshot(snapshot, max_age_hours=36):
@@ -1711,6 +1733,7 @@ def fetch_naver_market_indexes(max_workers=5):
     cached = cached_payload.get("series") or {}
     results = {}
     fetch_statuses = {}
+    failures = {}
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = {
@@ -1720,11 +1743,13 @@ def fetch_naver_market_indexes(max_workers=5):
         for future in as_completed(futures):
             key = futures[future]
             config = NAVER_MARKET_INDEXES[key]
+            cached_metadata = (cached_payload.get("metadata") or {}).get(key) or {}
+            same_source = all(cached_metadata.get(field) == config.get(field)
+                              for field in ("category", "symbol", "frequency"))
             try:
                 fresh_series = future.result()
-                cached_metadata = (cached_payload.get("metadata") or {}).get(key) or {}
                 history = {}
-                if all(cached_metadata.get(field) == config.get(field) for field in ("category", "symbol", "frequency")):
+                if same_source:
                     # 원천의 조회 시작일이 밀려도, 같은 출처에서 이미 수집한 앞쪽 이력은 보존합니다.
                     history = {
                         point["date"]: point for point in cached.get(key, [])
@@ -1737,18 +1762,41 @@ def fetch_naver_market_indexes(max_workers=5):
                 if results[key][0]["date"] < fresh_series[0]["date"]:
                     fetch_statuses[key] = "live+history_preserved"
             except Exception as exc:
-                cached_series = cached.get(key) or []
-                if not _is_recent_market_index_cache(cached_series, config["max_cache_age_days"]):
-                    raise RuntimeError(f"{config['symbol']}: Naver 조회와 최근 캐시 사용이 모두 실패했습니다.") from exc
-                results[key] = cached_series
+                failures[key] = exc
+                results[key] = (cached.get(key) or []) if same_source else []
                 fetch_statuses[key] = f"cache_fallback: {exc}"
 
     ordered_results = {key: results[key] for key in NAVER_MARKET_INDEXES}
-    ordered_statuses = {key: fetch_statuses[key] for key in NAVER_MARKET_INDEXES}
     live_snapshots, live_statuses = fetch_naver_market_index_latest_snapshots(
         ordered_results,
         cached_payload.get("liveSnapshots") or {},
     )
+    errors = []
+    for key, exc in failures.items():
+        config = NAVER_MARKET_INDEXES[key]
+        rows = ordered_results[key]
+        snapshot = live_snapshots.get(key) or {}
+        day = snapshot.get("previousCloseDate")
+        # 일별 이력이 로그인 전용으로 바뀌어도, 공개 상세의 명시된 전일 종가만 증분 보강한다.
+        # 장중 체결가, 등락폭 역산값, 휴장일 추정값은 확정 시계열에 넣지 않는다.
+        if (config["category"] == "metals" and live_statuses.get(key) == "live"
+                and day and rows and day > rows[-1]["date"]):
+            point = {"date": day, "close": snapshot["previousClose"], "source": "naver_detail_lastClosePrice",
+                     "open": None, "high": None, "low": None, "volume": None}
+            rows = (rows + [point])[-int(config["target_observations"]):]
+            ordered_results[key] = rows
+            snapshot["confirmedDate"] = day
+            snapshot["isProvisional"] = _snapshot_is_newer(snapshot, point) and _is_recent_live_snapshot(snapshot)
+        if (len(rows) < config["min_observations"]
+                or not _is_recent_market_index_cache(rows, config["max_cache_age_days"])):
+            last = rows[-1]["date"] if rows else "없음"
+            errors.append(f"{config['symbol']} (최근 {last}, 허용 {config['max_cache_age_days']}일, {exc})")
+        elif (rows[-1].get("source") == "naver_detail_lastClosePrice" and rows[-1]["date"] == day
+              and rows[-1]["close"] == snapshot["previousClose"] and live_statuses.get(key) == "live"):
+            fetch_statuses[key] = f"detail_fallback: 네이버 전일 종가 {day} · 일별 조회 {exc}"
+    if errors:
+        raise RuntimeError("Naver 일별 조회·종가 보강·최근 캐시 사용 실패: " + "; ".join(errors))
+    ordered_statuses = {key: fetch_statuses[key] for key in NAVER_MARKET_INDEXES}
     write_naver_market_index_cache(ordered_results, ordered_statuses, live_snapshots, live_statuses)
     return ordered_results, ordered_statuses
 
