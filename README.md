@@ -151,7 +151,7 @@ KB_OPENAPI_ENV_FILE=/Users/minhyunyoo/projects/hobby/finance-engineering-telegra
 - 시각화: KOSPI·확산도, KOSPI·VKOSPI, AD Line·20일선, `1M/3M/YTD/1Y/3Y` 공통 범위와 날짜 커서
 - 품질표시: 원천, 마지막 관측일, 최근 종목 수 범위, 실패일, VKOSPI 결합 여부
 
-수집에는 `pykrx`와 KRX 정보데이터시스템 로그인이 필요합니다. 로컬 `.env`의 `KRX_ID`, `KRX_PW`를 사용하며 자격증명은 저장소에 포함하지 않습니다.
+수집에는 `pykrx`를 사용합니다. KOSPI 전 종목·지수·투자자별 수급·프로그램 매매는 KRX 공개 통계로 조회하므로 계정 설정이 필요하지 않습니다. 18:30 확정치 검증에서 기준일 또는 필수 수급 값이 누락되면 게시하지 않습니다.
 
 ```bash
 make update-kospi-breadth

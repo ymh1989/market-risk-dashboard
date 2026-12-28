@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import logging
 import math
-import os
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -14,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from .data_loader import load_frame, save_frame
-from .krx_auth import KrxAuthenticationError, load_authenticated_stock
+from .krx_auth import KrxAuthenticationError, public_stock
 
 
 LOGGER = logging.getLogger(__name__)
@@ -70,58 +69,47 @@ def _date_key(value: str | date | datetime | pd.Timestamp) -> str:
     return _as_timestamp(value).strftime("%Y%m%d")
 
 
-def _load_pykrx_stock():
-    return load_authenticated_stock()
-
-
-def _require_krx_credentials() -> None:
-    missing = [
-        name for name in ["KRX_ID", "KRX_PW"] if not os.environ.get(name, "").strip()
-    ]
-    if missing:
-        raise RuntimeError(
-            "KOSPI 전 종목 KRX 조회에는 환경변수가 필요합니다: "
-            f"{', '.join(missing)}. 저장소 .env에 입력하거나 실행 환경에 설정하세요."
-        )
-
-
 def _default_ohlcv_fetcher(date_key: str) -> pd.DataFrame:
-    stock = _load_pykrx_stock()
-    try:
-        return stock.get_market_ohlcv(date_key, market="KOSPI")
-    except (AttributeError, TypeError):
-        if hasattr(stock, "get_market_ohlcv_by_ticker"):
-            return stock.get_market_ohlcv_by_ticker(date_key, market="KOSPI")
-        raise
+    with public_stock() as stock:
+        try:
+            return stock.get_market_ohlcv(date_key, market="KOSPI")
+        except (AttributeError, TypeError):
+            if hasattr(stock, "get_market_ohlcv_by_ticker"):
+                return stock.get_market_ohlcv_by_ticker(date_key, market="KOSPI")
+            raise
 
 
 def _default_index_fetcher(start_key: str, end_key: str) -> pd.DataFrame:
-    stock = _load_pykrx_stock()
-    if hasattr(stock, "get_index_ohlcv_by_date"):
-        return stock.get_index_ohlcv_by_date(start_key, end_key, KOSPI_INDEX_TICKER)
-    return stock.get_index_ohlcv(start_key, end_key, KOSPI_INDEX_TICKER)
+    with public_stock() as stock:
+        if hasattr(stock, "get_index_ohlcv_by_date"):
+            return stock.get_index_ohlcv_by_date(start_key, end_key, KOSPI_INDEX_TICKER)
+        return stock.get_index_ohlcv(start_key, end_key, KOSPI_INDEX_TICKER)
 
 
 def _default_investor_flow_fetcher(start_key: str, end_key: str) -> pd.DataFrame:
-    stock = _load_pykrx_stock()
-    return stock.get_market_trading_value_by_date(
-        start_key,
-        end_key,
-        "KOSPI",
-        on="순매수",
-        detail=True,
-    )
+    with public_stock() as stock:
+        return stock.get_market_trading_value_by_date(
+            start_key,
+            end_key,
+            "KOSPI",
+            on="순매수",
+            detail=True,
+        )
 
 
 def _default_program_flow_fetcher(date_key: str) -> pd.DataFrame:
-    _load_pykrx_stock()
+    with public_stock():
+        return _query_program_trading(date_key)
+
+
+def _query_program_trading(date_key: str) -> pd.DataFrame:
     try:
         from pykrx.website.krx.krxio import KrxWebIo
     except ImportError as error:
         raise RuntimeError("pykrx KRX 프로그램매매 인터페이스를 불러올 수 없습니다.") from error
     except Exception as error:
         raise RuntimeError(
-            "KRX 프로그램매매 로그인 또는 세션 초기화에 실패했습니다."
+            "KRX 프로그램매매 조회 초기화에 실패했습니다."
         ) from error
 
     class ProgramTradingQuery(KrxWebIo):
@@ -140,7 +128,7 @@ def _default_program_flow_fetcher(date_key: str) -> pd.DataFrame:
         response = ProgramTradingQuery().fetch(date_key)
     except Exception as error:
         raise RuntimeError(
-            "KRX 프로그램매매가 JSON을 반환하지 않았습니다. 세션 또는 호출 제한을 확인하세요."
+            "KRX 프로그램매매가 JSON을 반환하지 않았습니다. 원천 상태 또는 호출 제한을 확인하세요."
         ) from error
     if not isinstance(response, dict):
         raise RuntimeError("KRX 프로그램매매 응답 형식이 올바르지 않습니다.")
@@ -201,9 +189,6 @@ def fetch_kospi_breadth(
     if retries < 1:
         raise ValueError("retries는 1 이상이어야 합니다.")
 
-    if ohlcv_fetcher is None:
-        _require_krx_credentials()
-        _load_pykrx_stock()
     fetcher = ohlcv_fetcher or _default_ohlcv_fetcher
     raw_dir = Path(raw_output_dir) if raw_output_dir else None
     rows: list[dict[str, object]] = []
@@ -354,9 +339,6 @@ def fetch_kospi_index(
         raise ValueError("시작일은 종료일보다 늦을 수 없습니다.")
     if retries < 1:
         raise ValueError("retries는 1 이상이어야 합니다.")
-    if index_fetcher is None:
-        _require_krx_credentials()
-        _load_pykrx_stock()
     fetcher = index_fetcher or _default_index_fetcher
     last_error: Exception | None = None
     raw: pd.DataFrame | None = None
@@ -431,8 +413,6 @@ def fetch_kospi_investor_flows(
     end = _as_timestamp(end_date)
     if start > end:
         raise ValueError("시작일은 종료일보다 늦을 수 없습니다.")
-    if investor_flow_fetcher is None:
-        _require_krx_credentials()
     fetcher = investor_flow_fetcher or _default_investor_flow_fetcher
     raw = _retry_range_fetch(
         fetcher,
@@ -534,8 +514,6 @@ def fetch_kospi_program_flows(
 ) -> pd.DataFrame:
     """KRX 프로그램매매 화면에서 거래일별 차익·비차익 합계 순매수를 조회합니다."""
 
-    if program_flow_fetcher is None:
-        _require_krx_credentials()
     fetcher = program_flow_fetcher or _default_program_flow_fetcher
     observed_dates = sorted({_as_timestamp(value) for value in dates}, reverse=True)
     rows: list[dict[str, object]] = []

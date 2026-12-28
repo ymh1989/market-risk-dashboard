@@ -139,6 +139,8 @@ def test_quality_gate_still_blocks_unresolved_conflict_and_records_confirmed_rep
 
 def test_official_query_uses_breadth_environment_and_structured_stdout(monkeypatch):
     monkeypatch.setenv("KOSPI_BREADTH_PYTHON", "/isolated breadth/bin/python")
+    monkeypatch.setenv("KRX_ID", "unused")
+    monkeypatch.setenv("KRX_PW", "unused")
     calls = []
 
     def run(args, **kwargs):
@@ -152,4 +154,5 @@ def test_official_query_uses_breadth_environment_and_structured_stdout(monkeypat
     assert args[0] == "/isolated breadth/bin/python"
     assert args[-2:] == ["20261124", "KOSPI"]
     assert "redirect_stdout(sys.stderr)" in args[2]
+    assert {"KRX_ID", "KRX_PW"}.isdisjoint(kwargs.pop("env"))
     assert kwargs == {"capture_output": True, "text": True, "check": True, "timeout": 45}

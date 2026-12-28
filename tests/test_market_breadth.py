@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from kospi_risk import krx_auth, market_breadth
 from kospi_risk.data_loader import load_frame
 from kospi_risk.krx_auth import KrxAuthenticationError
 from kospi_risk.market_breadth import (
@@ -64,12 +67,50 @@ def test_fetch_kospi_breadth_skips_holidays_and_continues_after_failure():
     assert result.attrs["failed_dates"][0]["date"] == "2026-01-06"
 
 
-def test_default_source_requires_krx_credentials_before_date_retries(monkeypatch):
-    monkeypatch.delenv("KRX_ID", raising=False)
-    monkeypatch.delenv("KRX_PW", raising=False)
+@pytest.mark.parametrize("configured", [False, True])
+def test_public_statistics_skip_login_at_import_and_request(monkeypatch, capsys, configured):
+    keys = ("KRX_ID", "KRX_PW")
+    for key in keys:
+        if configured:
+            monkeypatch.setenv(key, "unused")
+        else:
+            monkeypatch.delenv(key, raising=False)
 
-    with np.testing.assert_raises_regex(RuntimeError, "KRX_ID, KRX_PW"):
-        fetch_kospi_breadth("2026-01-02", "2026-01-02", sleep_seconds=0)
+    def query(*args, **kwargs):
+        assert not any(key in os.environ for key in keys)
+        return daily_ohlcv([1, -1, 0])
+
+    def importer(name):
+        assert name == "pykrx.stock"
+        assert not any(key in os.environ for key in keys)
+        print("KRX 로그인 실패: 환경 변수가 설정되지 않았습니다.")
+        return SimpleNamespace(
+            get_market_ohlcv=query,
+            get_index_ohlcv_by_date=query,
+            get_market_trading_value_by_date=query,
+        )
+
+    monkeypatch.setattr(krx_auth, "import_module", importer)
+    monkeypatch.setattr(market_breadth, "_query_program_trading", query)
+    frame = fetch_kospi_breadth("2026-12-28", "2026-12-28", sleep_seconds=0, retries=1)
+    assert frame.iloc[0]["total"] == 3
+    assert len(market_breadth._default_index_fetcher("20261228", "20261228")) == 3
+    assert len(market_breadth._default_investor_flow_fetcher("20261228", "20261228")) == 3
+    assert len(market_breadth._default_program_flow_fetcher("20261228")) == 3
+    assert "로그인 실패" not in capsys.readouterr().out
+    assert all(os.getenv(key) == ("unused" if configured else None) for key in keys)
+
+
+def test_public_query_restores_environment_after_error(monkeypatch):
+    monkeypatch.setenv("KRX_ID", "original")
+    monkeypatch.delenv("KRX_PW", raising=False)
+    monkeypatch.setattr(krx_auth, "import_module", lambda name: SimpleNamespace())
+    with pytest.raises(TimeoutError):
+        with krx_auth.public_stock():
+            assert "KRX_ID" not in os.environ
+            raise TimeoutError()
+    assert os.getenv("KRX_ID") == "original"
+    assert "KRX_PW" not in os.environ
 
 
 @pytest.mark.parametrize("kind", ["breadth", "index", "investor", "program"])

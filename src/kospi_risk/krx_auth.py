@@ -1,9 +1,31 @@
 from __future__ import annotations
 
-from contextlib import redirect_stdout
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager, redirect_stdout
 from importlib import import_module
 from io import StringIO
+from threading import RLock
 from types import ModuleType
+
+_session_lock = RLock()
+
+
+@contextmanager
+def public_stock() -> Iterator[ModuleType]:
+    """KRX 공개 통계는 로컬 계정 설정과 무관하게 비로그인으로 조회한다."""
+    # pykrx는 모듈 초기화 시점과 실제 통신 직전에 모두 환경변수를 읽는다.
+    with _session_lock:
+        saved = {key: os.environ.pop(key, None) for key in ("KRX_ID", "KRX_PW")}
+        try:
+            with redirect_stdout(StringIO()):
+                try:
+                    stock = import_module("pykrx.stock")
+                except ImportError as error:
+                    raise RuntimeError("Breadth 환경의 pykrx 설치를 확인하세요.") from error
+            yield stock
+        finally:
+            os.environ.update({key: value for key, value in saved.items() if value is not None})
 
 
 class KrxAuthenticationError(RuntimeError):
@@ -38,10 +60,9 @@ def load_authenticated_stock() -> ModuleType:
     output = StringIO()
     try:
         # pykrx는 최초 import 때 로그인하므로 출력 판독을 그 이전부터 시작한다.
-        with redirect_stdout(output):
+        with _session_lock, redirect_stdout(output):
             stock = import_module("pykrx.stock")
-        _check_login_output(output.getvalue())
-        with redirect_stdout(output):
+            _check_login_output(output.getvalue())
             auth = import_module("pykrx.website.comm.auth")
             session = auth.get_auth_session()
         _check_login_output(output.getvalue())

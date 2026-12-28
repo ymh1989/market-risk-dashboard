@@ -1027,10 +1027,7 @@ def fetch_naver_chart(symbol, lookback_days=760, start_date=None, end_date=None)
 
 def fetch_domestic_official_close_frame(date_key, *, market):
     """KRX 조회만 기존 breadth 전용 환경에 격리하고 JSON으로 결과를 받습니다."""
-    interpreter = os.environ.get("KOSPI_BREADTH_PYTHON")
-    if not interpreter:
-        from pykrx import stock
-        return stock.get_market_ohlcv(date_key, market=market)
+    interpreter = os.environ.get("KOSPI_BREADTH_PYTHON") or sys.executable
     code = """
 import contextlib
 import sys
@@ -1041,6 +1038,7 @@ print(frame.to_json(orient="table"))
 """
     result = subprocess.run(
         [interpreter, "-c", code, date_key, market],
+        env={key: value for key, value in os.environ.items() if key not in ("KRX_ID", "KRX_PW")},
         capture_output=True, text=True, check=True, timeout=45,
     )
     import pandas as pd
