@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "name": "국내 증시주변자금 원장",
-  "generatedAt": "2026-12-28 16:31:38 KST",
+  "generatedAt": "2026-12-29 07:30:20 KST",
   "fetchStatus": "direct",
   "lastFetchError": null,
   "sourceStatus": {
     "kofiaHistory": "direct",
-    "kbLatest": "reused"
+    "kbLatest": "direct"
   },
   "sourceErrors": {},
   "source": {
@@ -35,7 +35,7 @@
     "firstDate": "2026-12-10",
     "lastDate": "2026-12-24",
     "requestedStartDate": "2026-12-10",
-    "requestedEndDate": "2026-12-28",
+    "requestedEndDate": "2026-12-29",
     "fundsLatestDate": "2026-12-24",
     "creditLatestDate": "2026-12-24",
     "effectiveEndDate": "2026-12-24",
@@ -47,52 +47,60 @@
   },
   "reconciliation": {
     "status": "matched",
-    "overlapDate": "2026-12-23",
+    "overlapDate": "2026-12-24",
     "absoluteToleranceKrwMillion": 1000,
     "relativeTolerancePct": 0.1,
     "fields": [
       {
         "field": "customerDeposits",
-        "kofiaKrwMillion": 88055412.0,
-        "kbKrwMillion": 88055000.0,
-        "absoluteDifferenceKrwMillion": 412.0,
-        "relativeDifferencePct": 0.000468,
+        "kofiaKrwMillion": 85756973.0,
+        "kbKrwMillion": 85757000.0,
+        "absoluteDifferenceKrwMillion": 27.0,
+        "relativeDifferencePct": 3.1e-05,
         "matched": true
       },
       {
         "field": "receivables",
-        "kofiaKrwMillion": 860460.0,
-        "kbKrwMillion": 860000.0,
-        "absoluteDifferenceKrwMillion": 460.0,
-        "relativeDifferencePct": 0.05346,
+        "kofiaKrwMillion": 936991.0,
+        "kbKrwMillion": 937000.0,
+        "absoluteDifferenceKrwMillion": 9.0,
+        "relativeDifferencePct": 0.000961,
         "matched": true
       },
       {
         "field": "creditBalance",
-        "kofiaKrwMillion": 26037174.0,
-        "kbKrwMillion": 26037000.0,
-        "absoluteDifferenceKrwMillion": 174.0,
-        "relativeDifferencePct": 0.000668,
+        "kofiaKrwMillion": 26286498.0,
+        "kbKrwMillion": 26286000.0,
+        "absoluteDifferenceKrwMillion": 498.0,
+        "relativeDifferencePct": 0.001895,
         "matched": true
       },
       {
         "field": "futuresDeposits",
-        "kofiaKrwMillion": 29015562.0,
-        "kbKrwMillion": 29015000.0,
-        "absoluteDifferenceKrwMillion": 562.0,
-        "relativeDifferencePct": 0.001937,
+        "kofiaKrwMillion": 28904577.0,
+        "kbKrwMillion": 28904000.0,
+        "absoluteDifferenceKrwMillion": 577.0,
+        "relativeDifferencePct": 0.001996,
         "matched": true
       }
     ]
   },
   "latest": {
     "date": "2026-12-24",
-    "retrievedAt": "2026-12-28 16:31:38 KST",
+    "retrievedAt": "2026-12-29 07:30:29 KST",
     "amountsKrwMillion": {
       "customerDeposits": 85756973.0,
       "futuresDeposits": 28904577.0,
       "receivables": 936991.0,
       "creditBalance": 26286498.0,
+      "stockFunds": 303287000.0,
+      "stockFundsChange": 1988000.0,
+      "bondFunds": 232253000.0,
+      "bondFundsChange": 3589000.0,
+      "mixedFunds": 46252000.0,
+      "mixedFundsChange": 56000.0,
+      "mmf": 274789000.0,
+      "mmfChange": 6949000.0,
       "customerDepositsChange": -2298439.0,
       "receivablesChange": 76531.0,
       "creditBalanceChange": 249324.0,
@@ -103,15 +111,31 @@
       "futuresDeposits": 28904.577,
       "receivables": 936.991,
       "creditBalance": 26286.498,
+      "stockFunds": 303287.0,
+      "stockFundsChange": 1988.0,
+      "bondFunds": 232253.0,
+      "bondFundsChange": 3589.0,
+      "mixedFunds": 46252.0,
+      "mixedFundsChange": 56.0,
+      "mmf": 274789.0,
+      "mmfChange": 6949.0,
       "customerDepositsChange": -2298.439,
       "receivablesChange": 76.531,
       "creditBalanceChange": 249.324,
       "futuresDepositsChange": -110.985
     },
     "sourceProviders": [
-      "KOFIA FreeSIS"
+      "KOFIA FreeSIS",
+      "KB Securities OpenAPI"
     ],
-    "ratesPct": {},
+    "ratesPct": {
+      "corporateAa3y": 4.139,
+      "corporateBbb3y": 9.967,
+      "cd91d": 3.42,
+      "cp91d": 3.85,
+      "treasury3y": 3.47,
+      "treasury10y": 3.627
+    },
     "derived": {
       "creditToDepositsPct": 30.652315584879613,
       "receivablesToDepositsPct": 1.0926120258465746,
@@ -119,8 +143,8 @@
       "creditBalanceChangePct": 0.9575693583335888,
       "receivablesChangePct": 8.89419612765265,
       "futuresDepositsChangePct": -0.38250163825880745,
-      "bbbAaSpreadPctp": null,
-      "cpCdSpreadPctp": null
+      "bbbAaSpreadPctp": 5.828,
+      "cpCdSpreadPctp": 0.43000000000000016
     },
     "score": 39.3,
     "rawScore": 49.2,
@@ -150,7 +174,39 @@
         "score": 86.3,
         "weight": 0.1
       }
-    ]
+    ],
+    "sourceSnapshots": {
+      "kb": {
+        "date": "2026-12-24",
+        "retrievedAt": "2026-12-29 07:30:29 KST",
+        "amountsKrwMillion": {
+          "customerDeposits": 85757000.0,
+          "customerDepositsChange": -2298000.0,
+          "receivables": 937000.0,
+          "receivablesChange": 77000.0,
+          "creditBalance": 26286000.0,
+          "creditBalanceChange": 249000.0,
+          "futuresDeposits": 28904000.0,
+          "futuresDepositsChange": -111000.0,
+          "stockFunds": 303287000.0,
+          "stockFundsChange": 1988000.0,
+          "bondFunds": 232253000.0,
+          "bondFundsChange": 3589000.0,
+          "mixedFunds": 46252000.0,
+          "mixedFundsChange": 56000.0,
+          "mmf": 274789000.0,
+          "mmfChange": 6949000.0
+        },
+        "ratesPct": {
+          "corporateAa3y": 4.139,
+          "corporateBbb3y": 9.967,
+          "cd91d": 3.42,
+          "cp91d": 3.85,
+          "treasury3y": 3.47,
+          "treasury10y": 3.627
+        }
+      }
+    }
   },
   "series": [
     {
@@ -91403,7 +91459,7 @@
     },
     {
       "date": "2026-12-10",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 92315702.0,
         "futuresDeposits": 30248644.0,
@@ -91510,7 +91566,7 @@
     },
     {
       "date": "2026-12-11",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 91150989.0,
         "futuresDeposits": 30750159.0,
@@ -91617,7 +91673,7 @@
     },
     {
       "date": "2026-12-14",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 91641439.0,
         "futuresDeposits": 29195521.0,
@@ -91724,7 +91780,7 @@
     },
     {
       "date": "2026-12-15",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 89788212.0,
         "futuresDeposits": 29531556.0,
@@ -91831,7 +91887,7 @@
     },
     {
       "date": "2026-12-16",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 87992795.0,
         "futuresDeposits": 29161575.0,
@@ -91938,7 +91994,7 @@
     },
     {
       "date": "2026-12-17",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 87312784.0,
         "futuresDeposits": 29139922.0,
@@ -92045,7 +92101,7 @@
     },
     {
       "date": "2026-12-18",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 85303569.0,
         "futuresDeposits": 29316100.0,
@@ -92152,7 +92208,7 @@
     },
     {
       "date": "2026-12-21",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 87194076.0,
         "futuresDeposits": 29069517.0,
@@ -92259,7 +92315,7 @@
     },
     {
       "date": "2026-12-22",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 88572869.0,
         "futuresDeposits": 29681979.0,
@@ -92366,20 +92422,12 @@
     },
     {
       "date": "2026-12-23",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:20 KST",
       "amountsKrwMillion": {
         "customerDeposits": 88055412.0,
         "futuresDeposits": 29015562.0,
         "receivables": 860460.0,
         "creditBalance": 26037174.0,
-        "stockFunds": 301299000.0,
-        "stockFundsChange": 558000.0,
-        "bondFunds": 228664000.0,
-        "bondFundsChange": null,
-        "mixedFunds": 46196000.0,
-        "mixedFundsChange": -68000.0,
-        "mmf": 267840000.0,
-        "mmfChange": -7717000.0,
         "customerDepositsChange": -517457.0,
         "receivablesChange": 15438.0,
         "creditBalanceChange": 101411.0,
@@ -92390,14 +92438,6 @@
         "futuresDeposits": 29015.562,
         "receivables": 860.46,
         "creditBalance": 26037.174,
-        "stockFunds": 301299.0,
-        "stockFundsChange": 558.0,
-        "bondFunds": 228664.0,
-        "bondFundsChange": null,
-        "mixedFunds": 46196.0,
-        "mixedFundsChange": -68.0,
-        "mmf": 267840.0,
-        "mmfChange": -7717.0,
         "customerDepositsChange": -517.457,
         "receivablesChange": 15.438,
         "creditBalanceChange": 101.411,
@@ -92489,12 +92529,20 @@
     },
     {
       "date": "2026-12-24",
-      "retrievedAt": "2026-12-28 16:31:38 KST",
+      "retrievedAt": "2026-12-29 07:30:29 KST",
       "amountsKrwMillion": {
         "customerDeposits": 85756973.0,
         "futuresDeposits": 28904577.0,
         "receivables": 936991.0,
         "creditBalance": 26286498.0,
+        "stockFunds": 303287000.0,
+        "stockFundsChange": 1988000.0,
+        "bondFunds": 232253000.0,
+        "bondFundsChange": 3589000.0,
+        "mixedFunds": 46252000.0,
+        "mixedFundsChange": 56000.0,
+        "mmf": 274789000.0,
+        "mmfChange": 6949000.0,
         "customerDepositsChange": -2298439.0,
         "receivablesChange": 76531.0,
         "creditBalanceChange": 249324.0,
@@ -92505,15 +92553,31 @@
         "futuresDeposits": 28904.577,
         "receivables": 936.991,
         "creditBalance": 26286.498,
+        "stockFunds": 303287.0,
+        "stockFundsChange": 1988.0,
+        "bondFunds": 232253.0,
+        "bondFundsChange": 3589.0,
+        "mixedFunds": 46252.0,
+        "mixedFundsChange": 56.0,
+        "mmf": 274789.0,
+        "mmfChange": 6949.0,
         "customerDepositsChange": -2298.439,
         "receivablesChange": 76.531,
         "creditBalanceChange": 249.324,
         "futuresDepositsChange": -110.985
       },
       "sourceProviders": [
-        "KOFIA FreeSIS"
+        "KOFIA FreeSIS",
+        "KB Securities OpenAPI"
       ],
-      "ratesPct": {},
+      "ratesPct": {
+        "corporateAa3y": 4.139,
+        "corporateBbb3y": 9.967,
+        "cd91d": 3.42,
+        "cp91d": 3.85,
+        "treasury3y": 3.47,
+        "treasury10y": 3.627
+      },
       "derived": {
         "creditToDepositsPct": 30.652315584879613,
         "receivablesToDepositsPct": 1.0926120258465746,
@@ -92521,8 +92585,8 @@
         "creditBalanceChangePct": 0.9575693583335888,
         "receivablesChangePct": 8.89419612765265,
         "futuresDepositsChangePct": -0.38250163825880745,
-        "bbbAaSpreadPctp": null,
-        "cpCdSpreadPctp": null
+        "bbbAaSpreadPctp": 5.828,
+        "cpCdSpreadPctp": 0.43000000000000016
       },
       "score": 39.3,
       "rawScore": 49.2,
@@ -92552,7 +92616,39 @@
           "score": 86.3,
           "weight": 0.1
         }
-      ]
+      ],
+      "sourceSnapshots": {
+        "kb": {
+          "date": "2026-12-24",
+          "retrievedAt": "2026-12-29 07:30:29 KST",
+          "amountsKrwMillion": {
+            "customerDeposits": 85757000.0,
+            "customerDepositsChange": -2298000.0,
+            "receivables": 937000.0,
+            "receivablesChange": 77000.0,
+            "creditBalance": 26286000.0,
+            "creditBalanceChange": 249000.0,
+            "futuresDeposits": 28904000.0,
+            "futuresDepositsChange": -111000.0,
+            "stockFunds": 303287000.0,
+            "stockFundsChange": 1988000.0,
+            "bondFunds": 232253000.0,
+            "bondFundsChange": 3589000.0,
+            "mixedFunds": 46252000.0,
+            "mixedFundsChange": 56000.0,
+            "mmf": 274789000.0,
+            "mmfChange": 6949000.0
+          },
+          "ratesPct": {
+            "corporateAa3y": 4.139,
+            "corporateBbb3y": 9.967,
+            "cd91d": 3.42,
+            "cp91d": 3.85,
+            "treasury3y": 3.47,
+            "treasury10y": 3.627
+          }
+        }
+      }
     }
   ],
   "tradingCalendar": {
@@ -94080,10 +94176,10 @@
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261229T031853-manual-krx",
-    "mode": "krx",
-    "state": "reused",
-    "startedAt": "2026-12-29 03:18:53 KST",
-    "preparedAt": "2026-12-29 03:20:28 KST"
+    "runId": "20261229T073002-0730-fast",
+    "mode": "fast",
+    "state": "generated",
+    "startedAt": "2026-12-29 07:30:02 KST",
+    "preparedAt": "2026-12-29 07:33:21 KST"
   }
 }
