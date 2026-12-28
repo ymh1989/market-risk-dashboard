@@ -182,6 +182,11 @@ def write_history_cache(series_map, naver_map, fred_map):
         "naver": naver_map,
         "fred": fred_map,
     }
+    # 전체 갱신에서 스트레스 이력을 다시 써도 직전에 수집한 관찰카드 원장은 보존합니다.
+    if HISTORY_CACHE_FILE.exists():
+        previous = json.loads(HISTORY_CACHE_FILE.read_text(encoding="utf-8"))
+        if previous.get("schemaVersion") == CACHE_SCHEMA_VERSION and isinstance(previous.get("marketWatchSources"), dict):
+            payload["marketWatchSources"] = previous["marketWatchSources"]
     HISTORY_CACHE_FILE.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {HISTORY_CACHE_FILE.relative_to(ROOT)}", flush=True)
 

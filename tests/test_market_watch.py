@@ -92,6 +92,7 @@ def test_source_failure_is_explicit_and_keeps_prior_observation_date(monkeypatch
         raise OSError("network")
     monkeypatch.setattr(risk, "fetch_fred_series", fail)
     monkeypatch.setattr(watch, "fetch_bank_series", fail)
+    monkeypatch.setattr(watch, "fetch_oil_series", fail)
     old = {"real10y": {"rows": rows(), "source": {"lastDate": rows()[-1]["date"], "retrievedAt": "old"}}}
     result = watch.fetch_sources(risk, old, datetime(2026, 10, 19, tzinfo=timezone.utc))
     assert result["real10y"]["source"]["fetchStatus"] == "cached"
@@ -100,6 +101,84 @@ def test_source_failure_is_explicit_and_keeps_prior_observation_date(monkeypatch
     assert result["sofr"]["source"]["fetchStatus"] == "unavailable"
     assert result["sofr"]["rows"] == []
     assert old["real10y"]["source"].get("fetchStatus") is None
+    assert result["wti_future"]["source"]["fetchStatus"] == "unavailable"
+
+
+def test_oil_spread_uses_common_closes_and_does_not_change_composite():
+    now = datetime(2026, 1, 2, tzinfo=timezone.utc)
+    series = {"brent_future": rows(base=72), "wti_future": rows(base=70)}
+    series["brent_future"][-1]["close"] += 3
+    before = watch.oil_spread_card(risk, series, {}, now)
+    assert before["weight"] == 0 and before["role"] == "observation"
+    assert before["metrics"]["spreadUsd"] == 5
+    assert before["metrics"]["change5ObsUsd"] == 3
+    assert before["observationCharts"][0]["unit"] == "USD/bbl"
+    assert before["scoreSeries"][-1]["value"] > before["scoreSeries"][-2]["value"]
+    series["wti_future"].append({"date": "2025-12-29", "close": 79})
+    assert watch.oil_spread_card(risk, series, {}, now) == before
+    series["brent_future"].append({"date": "2025-12-29", "close": 78})
+    after = watch.oil_spread_card(risk, series, {}, now)
+    assert after["metrics"]["spreadUsd"] == -1
+    assert after["scoreSeries"][:-1] == before["scoreSeries"]
+    assert watch.oil_spread_card(risk, {}, {}, now)["value"] is None
+    weighted = {"id": "existing", "group": "macro", "value": 42.0, "weight": 1.0}
+    enriched, groups = risk.enrich_indicators([weighted, after])
+    assert enriched[-1]["contribution"] == 0
+    assert groups[0]["score"] == 42
+
+
+def test_oil_quote_matches_nearby_direct_prices_only():
+    now = datetime.fromisoformat("2026-12-28T07:25:00+00:00")
+    sources = {key: {"provider": "Yahoo Finance", "fetchStatus": "direct", "quote": {
+        "date": "2026-12-28", "observedAt": f"2026-12-28T02:{minute}:00-05:00", "price": price}}
+        for key, minute, price in [("brent_future", 15, 88.31), ("wti_future", 19, 81.05)]}
+    series = {"brent_future": rows(base=79), "wti_future": rows(base=70)}
+    item = watch.oil_spread_card(risk, series, sources, now)
+    assert item["metrics"]["provisional"]["spreadUsd"] == 7.26
+    assert item["metrics"]["provisional"]["changeUsd"] == -1.74
+    assert item["scoreSeries"] == watch.oil_spread_card(risk, series, {}, now)["scoreSeries"]
+    assert watch.paired_oil_quote(sources, now + timedelta(hours=1), "2026-12-24") is None
+    assert watch.paired_oil_quote(sources, now, "2026-12-28") is None
+    for bad in ({"date": "2026-12-27"}, {"observedAt": "2026-12-28T02:01:00-05:00"}):
+        modified = copy.deepcopy(sources)
+        modified["brent_future"]["quote"].update(bad)
+        assert watch.paired_oil_quote(modified, now, "2026-12-24") is None
+    sources["wti_future"]["fetchStatus"] = "cached"
+    assert watch.paired_oil_quote(sources, now, "2026-12-24") is None
+
+
+def test_oil_futures_validate_symbol_and_trading_day(monkeypatch):
+    from io import StringIO
+    source = rows(180, 80)
+    now = datetime.fromisoformat(source[-1]["date"] + "T20:59:00+00:00")
+    meta = {"currency": "USD", "symbol": "CL=F", "instrumentType": "FUTURE",
+            "regularMarketTime": int(now.timestamp()), "regularMarketPrice": 80.33}
+    payload = {"chart": {"result": [{"meta": meta,
+        "timestamp": [datetime.fromisoformat(p["date"] + "T12:00:00+00:00").timestamp() for p in source],
+        "indicators": {"quote": [{"close": [p["close"] for p in source]}]}}]}}
+    monkeypatch.setattr(watch.urllib.request, "urlopen", lambda *a, **k: StringIO(json.dumps(payload)))
+    prices, quote = watch.fetch_oil_series(risk, "CL=F", now)
+    assert prices[-1]["date"] == source[-2]["date"] and quote["price"] == 80.33
+    prices, quote = watch.fetch_oil_series(risk, "CL=F", now + timedelta(minutes=1))
+    assert prices[-1]["date"] == source[-1]["date"] and quote is None
+    with pytest.raises(RuntimeError):
+        watch.fetch_oil_series(risk, "BZ=F", now)
+    meta["currency"] = "EUR"
+    with pytest.raises(RuntimeError):
+        watch.fetch_oil_series(risk, "CL=F", now)
+
+
+def test_stress_refresh_preserves_watch_ledger(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(risk.__file__).parent))
+    import analyze_stress_episodes as stress
+
+    path = tmp_path / "market-history-cache.json"
+    monkeypatch.setattr(stress, "ROOT", tmp_path)
+    monkeypatch.setattr(stress, "HISTORY_CACHE_FILE", path)
+    ledger = {"brent_future": {"rows": rows(3), "source": {"symbol": "BZ=F"}}}
+    path.write_text(json.dumps({"schemaVersion": stress.CACHE_SCHEMA_VERSION, "marketWatchSources": ledger}))
+    stress.write_history_cache({}, {}, {})
+    assert json.loads(path.read_text())["marketWatchSources"] == ledger
 
 
 def test_bank_source_requires_eur_and_excludes_unfinished_session(monkeypatch):

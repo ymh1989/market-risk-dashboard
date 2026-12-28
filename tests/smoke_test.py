@@ -159,12 +159,16 @@ def test_dashboard_contract():
     }
     if dram_spot["qualityChecks"]["scoreStatus"] == "ready":
         expected_observations.add("dram_spot_cycle_watch")
-    funding_watch_ids = {"domestic_corporate_funding_watch", "us_real_yield_watch", "usd_short_funding_watch"}
+    optional_watch_ids = {"domestic_corporate_funding_watch", "us_real_yield_watch", "usd_short_funding_watch"}
+    # 코드 배포 직후 첫 갱신 전에는 직전 게시본에 원유 원장이 없습니다.
+    snapshot = json.loads((ROOT / "data/market-risk-snapshot.json").read_text(encoding="utf-8"))
+    if "brent_future" in snapshot.get("marketWatchSources", {}):
+        optional_watch_ids.add("brent_wti_spread_watch")
     raw_watch = market.get("rawObservationCards", [])
     raw_watch_ids = {item["id"] for item in raw_watch}
-    assert raw_watch_ids <= funding_watch_ids
+    assert raw_watch_ids <= optional_watch_ids
     assert all(item["value"] is None and item["weight"] == 0 for item in raw_watch)
-    expected_observations.update(funding_watch_ids - raw_watch_ids)
+    expected_observations.update(optional_watch_ids - raw_watch_ids)
     assert {indicator["id"] for indicator in observations} == expected_observations
     assert all(float(indicator["weight"]) == 0 for indicator in observations)
     assert len(market["observationJournal"]) == 6
@@ -277,10 +281,16 @@ def test_dashboard_contract():
         assert indicator["source"], f"{indicator['id']} should include a source"
         points = timeseries["series"].get(indicator["id"], [])
         minimum_points = 60
-        if indicator["id"] in {"domestic_corporate_funding_watch", "us_real_yield_watch", "usd_short_funding_watch"}:
+        if indicator["id"] in optional_watch_ids:
             minimum_points = 1
             assert indicator["role"] == "observation" and indicator["weight"] == 0
             assert all(len(item["points"]) >= 120 for item in indicator["observationCharts"])
+        if indicator["id"] == "brent_wti_spread_watch":
+            oil_chart, = indicator["observationCharts"]
+            assert oil_chart["unit"] == "USD/bbl"
+            assert points[-1]["date"] == indicator["asOf"] == oil_chart["points"][-1]["date"]
+            assert points[-1]["value"] == indicator["value"]
+            assert all(round(row["brent"] - row["wti"], 2) == row["close"] for row in oil_chart["points"])
         if indicator["id"] == "dram_spot_cycle_watch":
             # 첫 공식 점수는 가격 21개부터 생성되며, 차트 전용 복원 이력은 제외합니다.
             minimum_points = max(1, len(dram_spot["history"]) - 20)

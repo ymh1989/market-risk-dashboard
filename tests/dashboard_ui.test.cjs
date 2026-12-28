@@ -465,6 +465,22 @@ test("유럽 10년 국채는 국가 간 금리차로 구분하고 bp 및 EOD 출
   assert.match(context.sourceEnhancementNote(indicator), /TEC10·CDS/);
 });
 
+test("원유 가격차는 센트 단위로 표시하고 같은 날짜 두 선물 가격을 함께 비교", () => {
+  const { context } = harness();
+  const points = [{ date: "2026-12-23", close: 9.36, brent: 90.65, wti: 81.29 },
+    { date: "2026-12-24", close: 9.87, brent: 90.80, wti: 80.93 }];
+  const html = context.renderObservationCharts({observationCharts: [
+    {label: "브렌트유 − WTI", unit: "USD/bbl", points}
+  ]});
+  assert.match(html, /9\.87달러\/배럴/);
+  assert.match(html, /2026-12-24 · EOD/);
+  assert.match(html, /data-chart-range-layer="3y"/);
+  const series = vm.runInContext("[...interactiveChartRegistry.values()].at(-1).series[0]", context);
+  assert.equal(series.format(9.36), "$9.36");
+  assert.match(series.detail(points[0]), /브렌트유 \$90\.65 · WTI \$81\.29 · 최근 종가까지 \+0\.51달러/);
+  assert.match(context.indicatorDirectionMeaning({id: "brent_wti_spread_watch"}).up, /미국 수출항/);
+});
+
 test("조달 관찰 원자료는 점수 0으로 위장하지 않고 공통 기간·단위를 표시", () => {
   const { context } = harness();
   const item = {

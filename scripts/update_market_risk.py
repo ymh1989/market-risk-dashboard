@@ -5234,7 +5234,7 @@ def refresh_market_observations():
     else:
         from market_watch import refresh_market_watch
     result = refresh_market_watch(sys.modules[__name__])
-    print(f"조달·실질금리 관찰 갱신: {result}", flush=True)
+    print(f"조달·실질금리·원유 관찰 갱신: {result}", flush=True)
 
 
 def check_fred_api():

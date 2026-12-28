@@ -1,4 +1,4 @@
-"""기존 가중점수와 분리한 조달·실질금리 관찰과 유럽 은행주 보조 판독."""
+"""기존 가중점수와 분리한 조달·실질금리·원유 관찰과 유럽 은행주 보조 판독."""
 
 from __future__ import annotations
 
@@ -25,7 +25,12 @@ BANK_SOURCES = {
     "creditagricole": ("ACA.PA", "크레디아그리콜"),
     "euro50": ("EXW1.DE", "EURO STOXX 50 추종 ETF"),
 }
-WATCH_IDS = {"domestic_corporate_funding_watch", "us_real_yield_watch", "usd_short_funding_watch"}
+OIL_SOURCES = {
+    "brent_future": ("BZ=F", "브렌트유 선물"),
+    "wti_future": ("CL=F", "WTI 선물"),
+}
+WATCH_IDS = {"domestic_corporate_funding_watch", "us_real_yield_watch", "usd_short_funding_watch",
+             "brent_wti_spread_watch"}
 MIN_HISTORY = 120
 NORMALIZATION = "과거방향 · 최소 120개 관측 · 수준 55%(최대 504개) + 20일 양의 확대폭 45%(최대 252개) · 분위수 40%·z 30%·robust z 30%"
 
@@ -150,6 +155,65 @@ def dollar_funding_card(risk: Any, series: dict, sources: dict) -> dict:
                 [sources[k] for k in keys if k in sources], "5일 후행 평균 후 각 구성 50% · " + NORMALIZATION)
 
 
+def oil_spread_card(risk: Any, series: dict, sources: dict, now: datetime) -> dict:
+    """공통 종가로만 점수를 계산하고 시차가 작은 장중 호가는 별도로 표시합니다."""
+    common = aligned(series.get("brent_future", []), series.get("wti_future", []))
+    spread = [{"date": day, "close": round(brent - wti, 2), "brent": brent, "wti": wti}
+              for day, brent, wti in common]
+    notes = []
+    metrics = {}
+    if spread:
+        last = spread[-1]
+        metrics = {"asOf": last["date"], "brentUsd": last["brent"], "wtiUsd": last["wti"],
+                   "spreadUsd": last["close"]}
+        changes = []
+        for n in (1, 5, 20):
+            if len(spread) > n:
+                delta = round(last["close"] - spread[-1-n]["close"], 2)
+                metrics[f"change{n}ObsUsd"] = delta
+                changes.append(f"{n}일 {delta:+.2f}")
+        notes.append(f"종가: 브렌트유 ${last['brent']:.2f} · WTI ${last['wti']:.2f}")
+        if changes:
+            notes.append("변화(달러/배럴): " + " · ".join(changes))
+        live = paired_oil_quote(sources, now, last["date"])
+        if live:
+            live["changeUsd"] = round(live["spreadUsd"] - last["close"], 2)
+            metrics["provisional"] = live
+            notes.insert(0, f"장중 잠정: {live['spreadUsd']:.2f}달러/배럴 (종가 대비 {live['changeUsd']:+.2f}) "
+                            f"· {live['timeKst']}")
+    if len(spread) < MIN_HISTORY:
+        notes.append(f"공통 종가 {len(spread)}개 · {MIN_HISTORY}개부터 점수 산출")
+    notes.append("미국 수출 차질 외에도 해외 공급 부족·선물 월물 교체로 확대 가능")
+    result = card("brent_wti_spread_watch", "브렌트유-WTI 스프레드", "관찰/원유 수출·물류",
+                  joint_scores(risk, spread),
+                  [{"label": "브렌트유 − WTI", "unit": "USD/bbl", "points": spread}],
+                  notes, [sources[k] for k in OIL_SOURCES if k in sources],
+                  "두 선물의 공통 종가 차이(달러/배럴) · 장중값 제외 · " + NORMALIZATION)
+    result["metrics"] = metrics
+    return result
+
+
+def paired_oil_quote(sources: dict, now: datetime, last_day: str) -> dict | None:
+    """직접 조회한 두 시세가 같은 거래일이고 1시간 이내, 서로 10분 이내일 때만 비교합니다."""
+    quotes = []
+    for key in OIL_SOURCES:
+        source = sources.get(key, {})
+        live = source.get("quote")
+        if source.get("fetchStatus") != "direct" or not live or live["date"] <= last_day:
+            return None
+        stamp = datetime.fromisoformat(live["observedAt"])
+        if not timedelta(0) <= now - stamp <= timedelta(hours=1):
+            return None
+        quotes.append((stamp, live))
+    (t1, brent), (t2, wti) = quotes
+    if brent["date"] != wti["date"] or abs(t1 - t2) > timedelta(minutes=10):
+        return None
+    time_kst = min(t1, t2).astimezone(ZoneInfo("Asia/Seoul")).strftime("%m/%d %H:%M KST")
+    return {"date": brent["date"], "timeKst": time_kst,
+            "brentUsd": brent["price"], "wtiUsd": wti["price"],
+            "spreadUsd": round(brent["price"] - wti["price"], 2)}
+
+
 def european_bank_context(series: dict, sources: dict) -> dict:
     """은행 3개를 매일 동일가중한 조정가격 수익률과 EUR ETF를 공통 거래일로 비교합니다."""
     keys = tuple(BANK_SOURCES)
@@ -177,8 +241,8 @@ def european_bank_context(series: dict, sources: dict) -> dict:
                 "기존 국채금리차 점수는 그대로 · 은행주 흐름은 점수 미반영"]}
 
 
-def fetch_bank_series(risk: Any, symbol: str, now: datetime) -> list[dict]:
-    """배당·분할 조정 종가만 사용하며 유럽 장 마감 전 당일 봉은 제외합니다."""
+def _yahoo_daily(risk: Any, symbol: str, parse):
+    """두 Yahoo 경로를 순서대로 조회하고 원천별 응답 검증까지 성공한 결과만 받습니다."""
     errors = []
     for template in risk.YAHOO_CHART_URLS:
         url = template.format(symbol=urllib.parse.quote(symbol, safe=""), range_value="5y")
@@ -186,33 +250,78 @@ def fetch_bank_series(risk: Any, symbol: str, now: datetime) -> list[dict]:
             request = urllib.request.Request(url, headers={"User-Agent": risk.USER_AGENT})
             with urllib.request.urlopen(request, timeout=20) as response:
                 payload = json.load(response)
-            result = payload["chart"]["result"][0]
-            if result["meta"].get("currency") != "EUR":
-                raise ValueError("유로화 원천이 아닙니다")
-            values = result["indicators"]["adjclose"][0]["adjclose"]
-            local = now.astimezone(ZoneInfo("Europe/Paris"))
-            end = local.date() if (local.hour, local.minute) >= (18, 0) else local.date() - timedelta(days=1)
-            rows = clean_series([{"date": datetime.fromtimestamp(t, timezone.utc).date().isoformat(), "close": v}
-                                 for t, v in zip(result["timestamp"], values)], end.isoformat())
-            if len(rows) < 120 or any(row["close"] <= 0 for row in rows):
-                raise ValueError("유효 조정종가 이력이 부족합니다")
-            return rows
+            return parse(payload["chart"]["result"][0])
         except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
             errors.append(type(error).__name__)
-    raise RuntimeError(f"{symbol} 조정가격 조회 실패: {', '.join(errors)}")
+    raise RuntimeError(f"{symbol} 일봉 조회 실패: {', '.join(errors)}")
+
+
+def fetch_bank_series(risk: Any, symbol: str, now: datetime) -> list[dict]:
+    """배당·분할 조정 종가만 사용하며 유럽 장 마감 전 당일 봉은 제외합니다."""
+    def parse(result):
+        if result["meta"].get("currency") != "EUR":
+            raise ValueError("유로화 원천이 아닙니다")
+        values = result["indicators"]["adjclose"][0]["adjclose"]
+        local = now.astimezone(ZoneInfo("Europe/Paris"))
+        end = local.date() if (local.hour, local.minute) >= (18, 0) else local.date() - timedelta(days=1)
+        rows = clean_series([{"date": datetime.fromtimestamp(t, timezone.utc).date().isoformat(), "close": v}
+                             for t, v in zip(result["timestamp"], values)], end.isoformat())
+        if len(rows) < MIN_HISTORY or any(row["close"] <= 0 for row in rows):
+            raise ValueError("유효 조정종가 이력이 부족합니다")
+        return rows
+    return _yahoo_daily(risk, symbol, parse)
+
+
+def fetch_oil_series(risk: Any, symbol: str, now: datetime) -> tuple[list[dict], dict | None]:
+    """원유 선물은 뉴욕 거래일별 비조정 종가를 사용하고 미마감 봉은 분리합니다."""
+    ny = ZoneInfo("America/New_York")
+    local = now.astimezone(ny)
+    end = local.date() if local.hour >= 17 else local.date() - timedelta(days=1)
+
+    def parse(result):
+        meta = result["meta"]
+        if (meta.get("symbol"), meta.get("currency"), meta.get("instrumentType")) != (symbol, "USD", "FUTURE"):
+            raise ValueError("원유 선물 종목·통화·유형 불일치")
+        times = result["timestamp"]
+        values = result["indicators"]["quote"][0]["close"]
+        if len(times) != len(values):
+            raise ValueError("원유 선물 일자·종가 개수 불일치")
+        rows = clean_series([{"date": datetime.fromtimestamp(t, ny).date().isoformat(), "close": v}
+                             for t, v in zip(times, values)], end.isoformat())
+        if len(rows) < MIN_HISTORY:
+            raise ValueError("유효 원유 종가 이력이 부족합니다")
+        for row in rows:
+            row["close"] = round(row["close"], 2)
+        price, stamp = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+        quote = None
+        if (isinstance(price, (float, int)) and math.isfinite(price) and isinstance(stamp, int)
+                and 0 <= now.timestamp() - stamp <= 3600):
+            observed = datetime.fromtimestamp(stamp, ny)
+            if observed.date() == local.date() and observed.hour < 17 and observed.date() > end:
+                quote = {"date": observed.date().isoformat(), "observedAt": observed.isoformat(),
+                         "price": round(price, 2)}
+        return rows, quote
+    return _yahoo_daily(risk, symbol, parse)
 
 
 def fetch_sources(risk: Any, previous: dict, now: datetime) -> dict:
     """관찰 원천 실패는 원천별 상태로 남겨 기존 핵심 배치를 중단하지 않습니다."""
     configs = {**{k: ("FRED", *v) for k, v in FRED_SOURCES.items()},
-               **{k: ("Yahoo Finance", *v) for k, v in BANK_SOURCES.items()}}
+               **{k: ("Yahoo Finance", *v) for k, v in {**BANK_SOURCES, **OIL_SOURCES}.items()}}
     stamp = now.isoformat()
     def fetch(config):
         key, (provider, symbol, label) = config
         old = previous.get(key) or {}
+        if key in OIL_SOURCES and (old.get("source") or {}).get("symbol") != symbol:
+            old = {}
         try:
-            rows = (risk.fetch_fred_series(symbol, lookback_days=1600) if provider == "FRED"
-                    else fetch_bank_series(risk, symbol, now))
+            quote = None
+            if key in OIL_SOURCES:
+                rows, quote = fetch_oil_series(risk, symbol, now)
+            elif provider == "FRED":
+                rows = risk.fetch_fred_series(symbol, lookback_days=1600)
+            else:
+                rows = fetch_bank_series(risk, symbol, now)
             rows = clean_series(rows, now.date().isoformat())
             if len(rows) < MIN_HISTORY:
                 raise ValueError("원천 유효 관측 부족")
@@ -223,11 +332,14 @@ def fetch_sources(risk: Any, previous: dict, now: datetime) -> dict:
                       else f"https://finance.yahoo.com/quote/{symbol}/history/",
                       "retrievedAt": stamp, "lastAttemptAt": stamp, "fetchStatus": "direct",
                       "lastDate": rows[-1]["date"], "observations": len(rows), "valueType": "eod"}
+            if quote:
+                record["quote"] = quote
             return {"rows": rows, "source": record}
         except Exception as error:
             record = {**(old.get("source") or {}), "provider": provider, "symbol": symbol, "label": label,
                       "lastAttemptAt": stamp, "fetchStatus": "cached" if old.get("rows") else "unavailable",
                       "warning": f"원천 조회 실패 ({type(error).__name__})"}
+            record.pop("quote", None)
             print(f"관찰 원천 {symbol}: {record['fetchStatus']} · {record['warning']}", flush=True)
             return {"rows": clean_series(old.get("rows") or [], now.date().isoformat()), "source": record}
     return risk.fetch_configured_series({k: (k, v) for k, v in configs.items()}, fetch, max_workers=3)
@@ -244,7 +356,8 @@ def refresh_market_watch(risk: Any, fetch: bool = True, now: datetime | None = N
     series = {key: clean_series(item.get("rows") or [], now.date().isoformat()) for key, item in records.items()}
     sources = {key: item["source"] for key, item in records.items()}
     domestic = domestic_card(risk, read(risk.KB_MARKET_FUNDS_FILE))
-    cards = [domestic, real_yield_card(risk, series, sources), dollar_funding_card(risk, series, sources)]
+    cards = [domestic, real_yield_card(risk, series, sources), dollar_funding_card(risk, series, sources),
+             oil_spread_card(risk, series, sources, now)]
     for item in cards:
         degraded = [s["symbol"] for s in item["sourceRecords"] if s.get("fetchStatus") in ("cached", "unavailable")]
         dates = [s.get("lastDate") for s in item["sourceRecords"] if s.get("lastDate")]

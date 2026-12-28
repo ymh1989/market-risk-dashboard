@@ -2,7 +2,7 @@ import { clampScore, evaluateDashboard, isScoredIndicator } from "./risk-model.j
 
 const app = document.querySelector("#app");
 const THEME_STORAGE_KEY = "risk-dashboard-theme";
-const ASSET_VERSION = "20261222-published-close";
+const ASSET_VERSION = "20261228-oil-spread";
 const DATA_REQUEST_VERSION = Date.now().toString(36);
 const IS_OFFLINE_SNAPSHOT =
   document.querySelector('meta[name="offline-snapshot"]')?.content === "true";
@@ -3952,6 +3952,10 @@ function sourceEnhancementNote(indicator) {
 }
 
 const indicatorDirectionMeanings = {
+  brent_wti_spread_watch: {
+    up: "브렌트유 대비 WTI 할인폭 또는 확대 속도 상승 · 미국 수출항·운임 점검",
+    down: "가격차 축소 또는 확대 속도 둔화 · 수출 정상화와는 별개"
+  },
   domestic_corporate_funding_watch: {
     up: "CP·회사채의 상대 조달금리 부담 확대",
     down: "상대 조달부담 또는 확대 속도 완화"
@@ -4225,6 +4229,7 @@ function renderIndicator(indicator, thresholds, timeseries, provenance = null) {
 
 function formatObservationValue(value, unit) {
   if (value == null || !Number.isFinite(Number(value))) return "-";
+  if (unit === "USD/bbl") return `${Number(value).toFixed(2)}달러/배럴`;
   const suffix = unit === "index" ? "" : unit === "score" ? "점" : unit;
   return `${Number(value).toFixed(unit === "%" ? 2 : 1)}${suffix}`;
 }
@@ -4237,9 +4242,16 @@ function renderObservationCharts(indicator, compact = false) {
     width: 260,
     tooltipMode: "hovered",
     series: charts.map((item, index) => ({
-      label: item.label, points: item.points, valueKey: "close", color: colors[index % colors.length],
-      format: (value) => formatObservationValue(value, item.unit),
-      detail: (point) => `현재는 ${formatObservationValue(item.points.at(-1).close - point.close, item.unit === "%" ? "%p" : item.unit)} 차이`
+      label: item.unit === "USD/bbl" ? "가격차" : item.label,
+      points: item.points, valueKey: "close", color: colors[index % colors.length],
+      format: (value) => item.unit === "USD/bbl" ? `$${value.toFixed(2)}` : formatObservationValue(value, item.unit),
+      detail: (point) => {
+        const delta = item.points.at(-1).close - point.close;
+        if (item.unit === "USD/bbl" && Number.isFinite(point.brent) && Number.isFinite(point.wti)) {
+          return `브렌트유 $${point.brent.toFixed(2)} · WTI $${point.wti.toFixed(2)} · 최근 종가까지 ${delta > 0 ? "+" : ""}${delta.toFixed(2)}달러`;
+        }
+        return `현재는 ${formatObservationValue(delta, item.unit === "%" ? "%p" : item.unit)} 차이`;
+      }
     }))
   });
   const lists = charts.map((item) => item.points);
