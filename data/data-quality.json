@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29 18:31:37 KST",
-  "referenceDate": "2026-12-29",
+  "generatedAt": "2026-12-30 07:33:36 KST",
+  "referenceDate": "2026-12-30",
   "status": "warning",
-  "score": 98.5,
+  "score": 97.6,
   "summary": {
     "checks": 269,
-    "ok": 261,
-    "warning": 8,
+    "ok": 256,
+    "warning": 13,
     "error": 0,
     "sourceSeriesExpected": 102,
     "sourceSeriesPresent": 102,
-    "freshSeries": 101,
-    "staleSeries": 1,
+    "freshSeries": 99,
+    "staleSeries": 3,
     "fallbackSeries": 16,
-    "actionRequired": 8,
+    "actionRequired": 13,
     "information": 13
   },
   "sourceGroups": [
@@ -27,7 +27,7 @@
       "freshCount": 36,
       "staleCount": 0,
       "fallbackCount": 0,
-      "oldestLastDate": "2026-12-28",
+      "oldestLastDate": "2026-12-29",
       "latestLastDate": "2026-12-29",
       "detail": "36/36개 수집 · 허용시차 내 36개"
     },
@@ -54,7 +54,7 @@
       "staleCount": 0,
       "fallbackCount": 0,
       "oldestLastDate": "2026-12-18",
-      "latestLastDate": "2026-12-28",
+      "latestLastDate": "2026-12-29",
       "detail": "5/5개 수집 · 허용시차 내 5개"
     },
     {
@@ -63,12 +63,12 @@
       "status": "warning",
       "seriesExpected": 21,
       "seriesPresent": 21,
-      "freshCount": 21,
-      "staleCount": 0,
+      "freshCount": 19,
+      "staleCount": 2,
       "fallbackCount": 3,
       "oldestLastDate": "2026-12-24",
       "latestLastDate": "2026-12-29",
-      "detail": "21/21개 수집 · 허용시차 내 21개 · 대체값 3개"
+      "detail": "21/21개 수집 · 허용시차 내 19개 · 대체값 3개"
     },
     {
       "id": "ml-input",
@@ -92,8 +92,8 @@
       "freshCount": 14,
       "staleCount": 0,
       "fallbackCount": 12,
-      "oldestLastDate": "2026-12-24",
-      "latestLastDate": "2026-12-28",
+      "oldestLastDate": "2026-12-25",
+      "latestLastDate": "2026-12-29",
       "detail": "14/14개 수집 · 허용시차 내 14개 · 대체값 12개"
     },
     {
@@ -125,16 +125,40 @@
   ],
   "issues": [
     {
+      "id": "source:naver-market-index:bdti",
+      "category": "source",
+      "label": "BDTI 원유유조선지수",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-24 · 영업일 시차 4일 · 관측치 780개 · live+history_preserved",
+      "groupId": "naver-market-index",
+      "lastDate": "2026-12-24",
+      "observations": 780,
+      "fetchStatus": "live+history_preserved"
+    },
+    {
+      "id": "source:naver-market-index:bdi",
+      "category": "source",
+      "label": "BDI 건화물선지수",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-24 · 영업일 시차 4일 · 관측치 780개 · live+history_preserved",
+      "groupId": "naver-market-index",
+      "lastDate": "2026-12-24",
+      "observations": 780,
+      "fetchStatus": "live+history_preserved"
+    },
+    {
       "id": "source:naver-market-index:iron_ore",
       "category": "source",
       "label": "철광석 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:naver-market-index:copper",
@@ -142,11 +166,11 @@
       "label": "구리 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:naver-market-index:gold",
@@ -154,11 +178,11 @@
       "label": "국제 금 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:ml:CSI300",
@@ -166,7 +190,7 @@
       "label": "CSI 300",
       "status": "warning",
       "attention": "action",
-      "detail": "yahoo · skipped_low_coverage · 최신 2026-12-29 · 관측치 1개 · 커버리지 8.3%",
+      "detail": "yahoo · skipped_low_coverage · 최신 2026-12-29 · 관측치 1개 · 커버리지 9.1%",
       "groupId": "ml-input",
       "lastDate": "2026-12-29",
       "observations": 1,
@@ -189,7 +213,7 @@
       "attention": "action",
       "detail": "2026-12-24 · 4,394.0000 · 원천표기 실시간 · live",
       "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "lagBusinessDays": 4,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -201,7 +225,7 @@
       "attention": "action",
       "detail": "2026-12-24 · 3,248.0000 · 원천표기 실시간 · live",
       "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "lagBusinessDays": 4,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -211,9 +235,45 @@
       "label": "시장지표 최신값/iron_ore",
       "status": "warning",
       "attention": "action",
-      "detail": "2026-12-24 · 88.8100 · 원천표기 실시간 · live",
-      "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "detail": "2026-12-28 · 88.7000 · 원천표기 최신 · live",
+      "lastDate": "2026-12-28",
+      "lagBusinessDays": 2,
+      "calendarBasis": "weekdays",
+      "reason": null
+    },
+    {
+      "id": "cache:naver-market-live:usdcny",
+      "category": "cache",
+      "label": "시장지표 최신값/usdcny",
+      "status": "warning",
+      "attention": "action",
+      "detail": "2026-12-28 · 6.6820 · 원천표기 마감 · live",
+      "lastDate": "2026-12-28",
+      "lagBusinessDays": 2,
+      "calendarBasis": "weekdays",
+      "reason": null
+    },
+    {
+      "id": "cache:naver-market-live:usdjpy",
+      "category": "cache",
+      "label": "시장지표 최신값/usdjpy",
+      "status": "warning",
+      "attention": "action",
+      "detail": "2026-12-28 · 162.7100 · 원천표기 마감 · live",
+      "lastDate": "2026-12-28",
+      "lagBusinessDays": 2,
+      "calendarBasis": "weekdays",
+      "reason": null
+    },
+    {
+      "id": "cache:naver-market-live:eurusd",
+      "category": "cache",
+      "label": "시장지표 최신값/eurusd",
+      "status": "warning",
+      "attention": "action",
+      "detail": "2026-12-28 · 1.0669 · 원천표기 마감 · live",
+      "lastDate": "2026-12-28",
+      "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
       "reason": null
     }
@@ -225,9 +285,9 @@
       "label": "price:AAPL",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -237,9 +297,9 @@
       "label": "price:AMZN",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -249,9 +309,9 @@
       "label": "price:GOOGL",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -261,9 +321,9 @@
       "label": "price:HYG",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -273,9 +333,9 @@
       "label": "price:IEF",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -285,9 +345,9 @@
       "label": "price:IGIB",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -297,9 +357,9 @@
       "label": "price:LQD",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -309,9 +369,9 @@
       "label": "price:META",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -321,9 +381,9 @@
       "label": "price:MSFT",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -333,9 +393,9 @@
       "label": "price:NVDA",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -345,9 +405,9 @@
       "label": "price:QQQ",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -357,9 +417,9 @@
       "label": "price:TSLA",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -379,10 +439,10 @@
       "label": "KOSPI",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · yahoo+naver",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · yahoo+naver",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "yahoo+naver"
     },
     {
@@ -391,10 +451,10 @@
       "label": "KOSDAQ",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · yahoo+naver",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · yahoo+naver",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "yahoo+naver"
     },
     {
@@ -403,10 +463,10 @@
       "label": "S&P 500",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -415,7 +475,7 @@
       "label": "USD/KRW",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 516개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 516개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 516,
@@ -427,10 +487,10 @@
       "label": "VIX",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 503개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 504개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 503,
+      "lastDate": "2026-12-29",
+      "observations": 504,
       "fetchStatus": "yahoo"
     },
     {
@@ -439,10 +499,10 @@
       "label": "Cboe 3-Month Volatility Index",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -451,10 +511,10 @@
       "label": "Cboe VIX Volatility Index",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -463,10 +523,10 @@
       "label": "US 10Y",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -475,7 +535,7 @@
       "label": "KODEX 200",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 486개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 486개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 486,
@@ -487,7 +547,7 @@
       "label": "KODEX Leverage",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 486개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 486개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 486,
@@ -499,10 +559,10 @@
       "label": "Philadelphia Semiconductor Index",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -511,10 +571,10 @@
       "label": "NVIDIA",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -523,10 +583,10 @@
       "label": "TSMC ADR",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -535,10 +595,10 @@
       "label": "Broadcom",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -547,10 +607,10 @@
       "label": "AMD",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -559,10 +619,10 @@
       "label": "Micron",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -571,10 +631,10 @@
       "label": "ASML ADR",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -583,10 +643,10 @@
       "label": "Apple",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -595,10 +655,10 @@
       "label": "Microsoft",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -607,10 +667,10 @@
       "label": "Alphabet",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -619,10 +679,10 @@
       "label": "Meta Platforms",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -631,10 +691,10 @@
       "label": "Amazon",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -643,7 +703,7 @@
       "label": "Samsung Electronics",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 485개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 485개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 485,
@@ -655,7 +715,7 @@
       "label": "SK hynix",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 485개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 485개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 485,
@@ -667,7 +727,7 @@
       "label": "Hanmi Semiconductor",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 485개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 485개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 485,
@@ -679,7 +739,7 @@
       "label": "DB HiTek",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 485개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 485개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 485,
@@ -691,7 +751,7 @@
       "label": "Leeno Industrial",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 485개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 485개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-29",
       "observations": 485,
@@ -703,10 +763,10 @@
       "label": "iShares High Yield Corporate Bond ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -715,10 +775,10 @@
       "label": "iShares Investment Grade Corporate Bond ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -727,10 +787,10 @@
       "label": "iShares MSCI Emerging Markets ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -739,10 +799,10 @@
       "label": "Invesco S&P 500 Equal Weight ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -751,10 +811,10 @@
       "label": "SPDR S&P 500 ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -763,10 +823,10 @@
       "label": "First Trust Nasdaq-100 Equal Weighted ETF",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -775,10 +835,10 @@
       "label": "Invesco QQQ Trust",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -787,10 +847,10 @@
       "label": "Invesco DB Commodity Index Tracking Fund",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -799,10 +859,10 @@
       "label": "Invesco DB Agriculture Fund",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 500개 · yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 501개 · yahoo",
       "groupId": "yahoo",
-      "lastDate": "2026-12-28",
-      "observations": 500,
+      "lastDate": "2026-12-29",
+      "observations": 501,
       "fetchStatus": "yahoo"
     },
     {
@@ -811,10 +871,10 @@
       "label": "Samsung Electronics",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -823,10 +883,10 @@
       "label": "SK hynix",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -835,10 +895,10 @@
       "label": "Hanmi Semiconductor",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -847,10 +907,10 @@
       "label": "DB HiTek",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -859,10 +919,10 @@
       "label": "Leeno Industrial",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -871,10 +931,10 @@
       "label": "KODEX 200",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -883,10 +943,10 @@
       "label": "KODEX Leverage",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 506개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 505개 · live",
       "groupId": "naver-equity",
       "lastDate": "2026-12-29",
-      "observations": 506,
+      "observations": 505,
       "fetchStatus": "live"
     },
     {
@@ -895,10 +955,10 @@
       "label": "US 2Y Treasury",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 749개 · ok",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 750개 · ok",
       "groupId": "fred",
-      "lastDate": "2026-12-24",
-      "observations": 749,
+      "lastDate": "2026-12-28",
+      "observations": 750,
       "fetchStatus": "ok"
     },
     {
@@ -907,10 +967,10 @@
       "label": "US 10Y-2Y Treasury Spread",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 750개 · ok",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 751개 · ok",
       "groupId": "fred",
-      "lastDate": "2026-12-28",
-      "observations": 750,
+      "lastDate": "2026-12-29",
+      "observations": 751,
       "fetchStatus": "ok"
     },
     {
@@ -919,9 +979,9 @@
       "label": "US High Yield OAS",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 784개 · ok",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 784개 · ok",
       "groupId": "fred",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 784,
       "fetchStatus": "ok"
     },
@@ -931,7 +991,7 @@
       "label": "St. Louis Fed Financial Stress Index",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-18 · 영업일 시차 7일 · 관측치 156개 · ok",
+      "detail": "최신 2026-12-18 · 영업일 시차 8일 · 관측치 156개 · ok",
       "groupId": "fred",
       "lastDate": "2026-12-18",
       "observations": 156,
@@ -943,7 +1003,7 @@
       "label": "Chicago Fed National Financial Conditions Index",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-18 · 영업일 시차 7일 · 관측치 156개 · ok",
+      "detail": "최신 2026-12-18 · 영업일 시차 8일 · 관측치 156개 · ok",
       "groupId": "fred",
       "lastDate": "2026-12-18",
       "observations": 156,
@@ -955,7 +1015,7 @@
       "label": "상하이컨테이너 운임지수",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-25 · 영업일 시차 2일 · 관측치 153개 · live+history_preserved",
+      "detail": "최신 2026-12-25 · 영업일 시차 3일 · 관측치 153개 · live+history_preserved",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-25",
       "observations": 153,
@@ -965,9 +1025,9 @@
       "id": "source:naver-market-index:bdti",
       "category": "source",
       "label": "BDTI 원유유조선지수",
-      "status": "ok",
-      "attention": "none",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · live+history_preserved",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-24 · 영업일 시차 4일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-24",
       "observations": 780,
@@ -977,9 +1037,9 @@
       "id": "source:naver-market-index:bdi",
       "category": "source",
       "label": "BDI 건화물선지수",
-      "status": "ok",
-      "attention": "none",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · live+history_preserved",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-24 · 영업일 시차 4일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-24",
       "observations": 780,
@@ -991,11 +1051,11 @@
       "label": "철광석 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:naver-market-index:copper",
@@ -1003,11 +1063,11 @@
       "label": "구리 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:naver-market-index:gold",
@@ -1015,11 +1075,11 @@
       "label": "국제 금 선물",
       "status": "warning",
       "attention": "action",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-28",
       "observations": 780,
-      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-24 · 일별 조회 HTTP Error 401: Unauthorized"
+      "fetchStatus": "detail_fallback: 네이버 전일 종가 2026-12-28 · 일별 조회 HTTP Error 401: Unauthorized"
     },
     {
       "id": "source:naver-market-index:brent",
@@ -1027,7 +1087,7 @@
       "label": "브렌트유 선물",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1039,7 +1099,7 @@
       "label": "달러/중국 위안",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1051,7 +1111,7 @@
       "label": "달러/일본 엔",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1063,7 +1123,7 @@
       "label": "유로/달러",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1075,7 +1135,7 @@
       "label": "원/달러",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-29",
       "observations": 780,
@@ -1087,7 +1147,7 @@
       "label": "미국 국채 2년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1099,7 +1159,7 @@
       "label": "미국 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
       "lastDate": "2026-12-28",
       "observations": 780,
@@ -1111,10 +1171,10 @@
       "label": "프랑스 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 811개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 812개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
-      "observations": 811,
+      "lastDate": "2026-12-29",
+      "observations": 812,
       "fetchStatus": "live+history_preserved"
     },
     {
@@ -1123,10 +1183,10 @@
       "label": "독일 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 813개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 814개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
-      "observations": 813,
+      "lastDate": "2026-12-29",
+      "observations": 814,
       "fetchStatus": "live+history_preserved"
     },
     {
@@ -1135,9 +1195,9 @@
       "label": "일본 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1147,9 +1207,9 @@
       "label": "일본 국채 2년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1159,9 +1219,9 @@
       "label": "일본 국채 30년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1171,9 +1231,9 @@
       "label": "한국 국채 3년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1183,9 +1243,9 @@
       "label": "한국 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1195,9 +1255,9 @@
       "label": "한국 국채 30년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1220,10 +1280,10 @@
       "label": "S&P 500 Index",
       "status": "ok",
       "attention": "none",
-      "detail": "yahoo · ok · 최신 2026-12-28 · 관측치 7402개 · 커버리지 95.2%",
+      "detail": "yahoo · ok · 최신 2026-12-29 · 관측치 7403개 · 커버리지 95.2%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-28",
-      "observations": 7402,
+      "lastDate": "2026-12-29",
+      "observations": 7403,
       "fetchStatus": "ok",
       "required": true
     },
@@ -1233,10 +1293,10 @@
       "label": "Philadelphia Semiconductor Index",
       "status": "ok",
       "attention": "none",
-      "detail": "yahoo · ok · 최신 2026-12-28 · 관측치 7402개 · 커버리지 95.2%",
+      "detail": "yahoo · ok · 최신 2026-12-29 · 관측치 7403개 · 커버리지 95.2%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-28",
-      "observations": 7402,
+      "lastDate": "2026-12-29",
+      "observations": 7403,
       "fetchStatus": "ok",
       "required": true
     },
@@ -1259,10 +1319,10 @@
       "label": "CBOE Volatility Index",
       "status": "ok",
       "attention": "none",
-      "detail": "yahoo · ok · 최신 2026-12-28 · 관측치 7404개 · 커버리지 95.2%",
+      "detail": "yahoo · ok · 최신 2026-12-29 · 관측치 7405개 · 커버리지 95.2%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-28",
-      "observations": 7404,
+      "lastDate": "2026-12-29",
+      "observations": 7405,
       "fetchStatus": "ok",
       "required": false
     },
@@ -1272,10 +1332,10 @@
       "label": "NASDAQ Composite",
       "status": "ok",
       "attention": "none",
-      "detail": "yahoo · ok · 최신 2026-12-28 · 관측치 7402개 · 커버리지 95.2%",
+      "detail": "yahoo · ok · 최신 2026-12-29 · 관측치 7403개 · 커버리지 95.2%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-28",
-      "observations": 7402,
+      "lastDate": "2026-12-29",
+      "observations": 7403,
       "fetchStatus": "ok",
       "required": false
     },
@@ -1298,7 +1358,7 @@
       "label": "CSI 300",
       "status": "warning",
       "attention": "action",
-      "detail": "yahoo · skipped_low_coverage · 최신 2026-12-29 · 관측치 1개 · 커버리지 8.3%",
+      "detail": "yahoo · skipped_low_coverage · 최신 2026-12-29 · 관측치 1개 · 커버리지 9.1%",
       "groupId": "ml-input",
       "lastDate": "2026-12-29",
       "observations": 1,
@@ -1311,10 +1371,10 @@
       "label": "US 10Y Treasury Yield",
       "status": "ok",
       "attention": "none",
-      "detail": "yahoo · ok · 최신 2026-12-28 · 관측치 7386개 · 커버리지 95.0%",
+      "detail": "yahoo · ok · 최신 2026-12-29 · 관측치 7387개 · 커버리지 95.0%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-28",
-      "observations": 7386,
+      "lastDate": "2026-12-29",
+      "observations": 7387,
       "fetchStatus": "ok",
       "required": false
     },
@@ -1322,19 +1382,6 @@
       "id": "source:ml:US2Y",
       "category": "source",
       "label": "US 2Y Treasury Constant Maturity Rate",
-      "status": "ok",
-      "attention": "none",
-      "detail": "fred_api · ok · 최신 2026-12-24 · 관측치 7358개 · 커버리지 94.6%",
-      "groupId": "ml-input",
-      "lastDate": "2026-12-24",
-      "observations": 7358,
-      "fetchStatus": "ok",
-      "required": false
-    },
-    {
-      "id": "source:ml:US_YIELD_CURVE_10Y2Y",
-      "category": "source",
-      "label": "US 10Y minus 2Y Treasury Spread",
       "status": "ok",
       "attention": "none",
       "detail": "fred_api · ok · 최신 2026-12-28 · 관측치 7359개 · 커버리지 94.6%",
@@ -1345,15 +1392,28 @@
       "required": false
     },
     {
+      "id": "source:ml:US_YIELD_CURVE_10Y2Y",
+      "category": "source",
+      "label": "US 10Y minus 2Y Treasury Spread",
+      "status": "ok",
+      "attention": "none",
+      "detail": "fred_api · ok · 최신 2026-12-29 · 관측치 7360개 · 커버리지 94.6%",
+      "groupId": "ml-input",
+      "lastDate": "2026-12-29",
+      "observations": 7360,
+      "fetchStatus": "ok",
+      "required": false
+    },
+    {
       "id": "source:ml:US_HIGH_YIELD_OAS",
       "category": "source",
       "label": "ICE BofA US High Yield OAS",
       "status": "ok",
       "attention": "none",
-      "detail": "fred_api · ok · 최신 2026-12-24 · 관측치 808개 · 커버리지 10.4%",
+      "detail": "fred_api · ok · 최신 2026-12-28 · 관측치 809개 · 커버리지 10.4%",
       "groupId": "ml-input",
-      "lastDate": "2026-12-24",
-      "observations": 808,
+      "lastDate": "2026-12-28",
+      "observations": 809,
       "fetchStatus": "ok",
       "required": false
     },
@@ -1428,9 +1488,9 @@
       "label": "ofr_fsi",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-24 · 영업일 시차 3일 · ofr",
+      "detail": "최신 2026-12-25 · 영업일 시차 3일 · ofr",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-25",
       "fetchStatus": "ofr",
       "reason": null
     },
@@ -1440,9 +1500,9 @@
       "label": "price:AAPL",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1452,9 +1512,9 @@
       "label": "price:AMZN",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1464,9 +1524,9 @@
       "label": "price:GOOGL",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1476,9 +1536,9 @@
       "label": "price:HYG",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1488,9 +1548,9 @@
       "label": "price:IEF",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1500,9 +1560,9 @@
       "label": "price:IGIB",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1512,9 +1572,9 @@
       "label": "price:LQD",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1524,9 +1584,9 @@
       "label": "price:META",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1536,9 +1596,9 @@
       "label": "price:MSFT",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1548,9 +1608,9 @@
       "label": "price:NVDA",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1560,9 +1620,9 @@
       "label": "price:QQQ",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1572,9 +1632,9 @@
       "label": "price:TSLA",
       "status": "ok",
       "attention": "information",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · dashboard_yahoo",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · dashboard_yahoo",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "dashboard_yahoo",
       "reason": "검증된 대체값"
     },
@@ -1584,9 +1644,9 @@
       "label": "treasury_yield_curve",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · treasury",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · treasury",
       "groupId": "m7-credit",
-      "lastDate": "2026-12-28",
+      "lastDate": "2026-12-29",
       "fetchStatus": "treasury",
       "reason": null
     },
@@ -1596,7 +1656,7 @@
       "label": "FreeSIS 과거 원장·KB 최종일 보강",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-28 · 영업일 시차 1일 · 관측치 1300개 · direct",
+      "detail": "최신 2026-12-28 · 영업일 시차 2일 · 관측치 1300개 · direct",
       "groupId": "kb-market-funds",
       "lastDate": "2026-12-28",
       "observations": 1300,
@@ -1608,7 +1668,7 @@
       "label": "코스피200 변동성지수",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-29 · 영업일 시차 0일 · 관측치 729개 · live",
+      "detail": "최신 2026-12-29 · 영업일 시차 1일 · 관측치 729개 · live",
       "groupId": "stockplus-vkospi",
       "lastDate": "2026-12-29",
       "observations": 729,
@@ -1620,8 +1680,8 @@
       "label": "시장리스크",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:36:47 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:36:47 KST"
+      "detail": "생성시각 2026-12-30 07:31:13 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31:13 KST"
     },
     {
       "id": "artifact:snapshot",
@@ -1629,8 +1689,8 @@
       "label": "원천 스냅샷",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:36:47 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:36:47 KST"
+      "detail": "생성시각 2026-12-30 07:31:13 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31:13 KST"
     },
     {
       "id": "artifact:timeseries",
@@ -1638,8 +1698,8 @@
       "label": "시장리스크 시계열",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:36:47 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:36:47 KST"
+      "detail": "생성시각 2026-12-30 07:31:13 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31:13 KST"
     },
     {
       "id": "artifact:backtest",
@@ -1647,8 +1707,8 @@
       "label": "시장 백테스트",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:36:47 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:36:47 KST"
+      "detail": "생성시각 2026-12-30 07:31:13 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31:13 KST"
     },
     {
       "id": "artifact:stress",
@@ -1656,7 +1716,7 @@
       "label": "스트레스 이력",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:37:55 KST · 영업일 시차 0일",
+      "detail": "생성시각 2026-12-29 15:37:55 KST · 영업일 시차 1일",
       "generatedAt": "2026-12-29 15:37:55 KST"
     },
     {
@@ -1665,8 +1725,8 @@
       "label": "ELS 지수위험",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:38 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:38 KST"
+      "detail": "생성시각 2026-12-30 07:31 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31 KST"
     },
     {
       "id": "artifact:hmm",
@@ -1674,8 +1734,8 @@
       "label": "HMM 레짐",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:38 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:38 KST"
+      "detail": "생성시각 2026-12-30 07:31 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31 KST"
     },
     {
       "id": "artifact:ml",
@@ -1683,8 +1743,8 @@
       "label": "ML 위험신호",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:39 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:39 KST"
+      "detail": "생성시각 2026-12-30 07:32 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:32 KST"
     },
     {
       "id": "artifact:m7",
@@ -1692,8 +1752,8 @@
       "label": "M7 신용스트레스 프록시",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29T15:35:59+09:00 · 영업일 시차 0일",
-      "generatedAt": "2026-12-29T15:35:59+09:00"
+      "detail": "생성시각 2026-12-30T07:30:20+09:00 · 영업일 시차 0일",
+      "generatedAt": "2026-12-30T07:30:20+09:00"
     },
     {
       "id": "artifact:kbFunds",
@@ -1701,8 +1761,8 @@
       "label": "FreeSIS·KB 증시주변자금",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:35:59 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:35:59 KST"
+      "detail": "생성시각 2026-12-30 07:30:20 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:30:20 KST"
     },
     {
       "id": "artifact:dram",
@@ -1710,8 +1770,8 @@
       "label": "DRAM 공식 현물가격",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29T15:36:11.848267+09:00 · 영업일 시차 0일",
-      "generatedAt": "2026-12-29T15:36:11.848267+09:00"
+      "detail": "생성시각 2026-12-30T07:30:32.824932+09:00 · 영업일 시차 0일",
+      "generatedAt": "2026-12-30T07:30:32.824932+09:00"
     },
     {
       "id": "artifact:marketHistory",
@@ -1719,8 +1779,8 @@
       "label": "장기 시장 캐시",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:36:59 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:36:59 KST"
+      "detail": "생성시각 2026-12-30 07:31:13 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:31:13 KST"
     },
     {
       "id": "artifact:naverMarketHistory",
@@ -1728,8 +1788,8 @@
       "label": "Naver 시장지표 캐시",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 15:39:03 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 15:39:03 KST"
+      "detail": "생성시각 2026-12-30 07:32:07 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:32:07 KST"
     },
     {
       "id": "artifact:breadth",
@@ -1737,8 +1797,8 @@
       "label": "KOSPI 시장 내부강도",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2026-12-29 18:30:12 KST · 영업일 시차 0일",
-      "generatedAt": "2026-12-29 18:30:12 KST"
+      "detail": "생성시각 2026-12-30 07:30:08 KST · 영업일 시차 0일",
+      "generatedAt": "2026-12-30 07:30:08 KST"
     },
     {
       "id": "cross:indicator-timeseries",
@@ -1762,7 +1822,7 @@
       "label": "M7 프록시·시장카드·시계열",
       "status": "ok",
       "attention": "none",
-      "detail": "프록시 2026-12-28 27.1점 · 카드 27.1점 · 시계열 2026-12-28"
+      "detail": "프록시 2026-12-29 34.3점 · 카드 34.3점 · 시계열 2026-12-29"
     },
     {
       "id": "series:kb-funds:score",
@@ -1786,7 +1846,7 @@
       "label": "FreeSIS·KB 동일일 금액 대조",
       "status": "ok",
       "attention": "none",
-      "detail": "상태 matched · 대조일 2026-12-24 · 필드 4개"
+      "detail": "상태 matched · 대조일 2026-12-28 · 필드 4개"
     },
     {
       "id": "series:market:dram_spot_cycle_watch",
@@ -2034,7 +2094,7 @@
       "label": "brent_wti_spread_watch 추이",
       "status": "ok",
       "attention": "none",
-      "detail": "1137개 관측치 · 날짜 정렬/중복 정상 · 유효값 1137/1137개"
+      "detail": "1138개 관측치 · 날짜 정렬/중복 정상 · 유효값 1138/1138개"
     },
     {
       "id": "cross:els-indices",
@@ -2082,7 +2142,7 @@
       "label": "국내주식 Yahoo·Naver 가격",
       "status": "ok",
       "attention": "none",
-      "detail": "동일 기준일 비교 7개 · 최대 leeno 0.38%"
+      "detail": "동일 기준일 비교 7개 · 최대 hanmi 0.68%"
     },
     {
       "id": "cross:kospi200-hmm-els-value",
@@ -2114,7 +2174,7 @@
       "label": "yahoo/spx",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:vvix",
@@ -2122,7 +2182,7 @@
       "label": "yahoo/vvix",
       "status": "ok",
       "attention": "none",
-      "detail": "1751개 관측치 · 날짜 정렬/중복 정상 · 유효값 1751/1751개"
+      "detail": "1752개 관측치 · 날짜 정렬/중복 정상 · 유효값 1752/1752개"
     },
     {
       "id": "cache:yahoo:usdkrw",
@@ -2138,7 +2198,7 @@
       "label": "yahoo/vix3m",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:kospi",
@@ -2154,7 +2214,7 @@
       "label": "yahoo/us10y",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:vix",
@@ -2162,7 +2222,7 @@
       "label": "yahoo/vix",
       "status": "ok",
       "attention": "none",
-      "detail": "1761개 관측치 · 날짜 정렬/중복 정상 · 유효값 1761/1761개"
+      "detail": "1762개 관측치 · 날짜 정렬/중복 정상 · 유효값 1762/1762개"
     },
     {
       "id": "cache:yahoo:kodex200",
@@ -2186,7 +2246,7 @@
       "label": "yahoo/sox",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:tsm",
@@ -2194,7 +2254,7 @@
       "label": "yahoo/tsm",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:amd",
@@ -2202,7 +2262,7 @@
       "label": "yahoo/amd",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:nvda",
@@ -2210,7 +2270,7 @@
       "label": "yahoo/nvda",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:avgo",
@@ -2218,7 +2278,7 @@
       "label": "yahoo/avgo",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:mu",
@@ -2226,7 +2286,7 @@
       "label": "yahoo/mu",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:aapl",
@@ -2234,7 +2294,7 @@
       "label": "yahoo/aapl",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:msft",
@@ -2242,7 +2302,7 @@
       "label": "yahoo/msft",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:googl",
@@ -2250,7 +2310,7 @@
       "label": "yahoo/googl",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:meta",
@@ -2258,7 +2318,7 @@
       "label": "yahoo/meta",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:asml",
@@ -2266,7 +2326,7 @@
       "label": "yahoo/asml",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:amzn",
@@ -2274,7 +2334,7 @@
       "label": "yahoo/amzn",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:samsung",
@@ -2322,7 +2382,7 @@
       "label": "yahoo/rsp",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:hyg",
@@ -2330,7 +2390,7 @@
       "label": "yahoo/hyg",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:lqd",
@@ -2338,7 +2398,7 @@
       "label": "yahoo/lqd",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:eem",
@@ -2346,7 +2406,7 @@
       "label": "yahoo/eem",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:spy",
@@ -2354,7 +2414,7 @@
       "label": "yahoo/spy",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:qqq",
@@ -2362,7 +2422,7 @@
       "label": "yahoo/qqq",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:dba",
@@ -2370,7 +2430,7 @@
       "label": "yahoo/dba",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:dbc",
@@ -2378,7 +2438,7 @@
       "label": "yahoo/dbc",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:yahoo:qqew",
@@ -2386,7 +2446,7 @@
       "label": "yahoo/qqew",
       "status": "ok",
       "attention": "none",
-      "detail": "1758개 관측치 · 날짜 정렬/중복 정상 · 유효값 1758/1758개"
+      "detail": "1759개 관측치 · 날짜 정렬/중복 정상 · 유효값 1759/1759개"
     },
     {
       "id": "cache:naver:coverage",
@@ -2466,7 +2526,7 @@
       "label": "fred/us2y",
       "status": "ok",
       "attention": "none",
-      "detail": "2019개 관측치 · 날짜 정렬/중복 정상 · 유효값 2019/2019개"
+      "detail": "2020개 관측치 · 날짜 정렬/중복 정상 · 유효값 2020/2020개"
     },
     {
       "id": "cache:fred:us_high_yield_oas",
@@ -2474,7 +2534,7 @@
       "label": "fred/us_high_yield_oas",
       "status": "ok",
       "attention": "none",
-      "detail": "784개 관측치 · 날짜 정렬/중복 정상 · 유효값 784/784개"
+      "detail": "785개 관측치 · 날짜 정렬/중복 정상 · 유효값 785/785개"
     },
     {
       "id": "cache:fred:us_yield_curve_10y2y",
@@ -2482,7 +2542,7 @@
       "label": "fred/us_yield_curve_10y2y",
       "status": "ok",
       "attention": "none",
-      "detail": "2020개 관측치 · 날짜 정렬/중복 정상 · 유효값 2020/2020개"
+      "detail": "2021개 관측치 · 날짜 정렬/중복 정상 · 유효값 2021/2021개"
     },
     {
       "id": "cache:fred:us_financial_stress_stlfsi",
@@ -2618,7 +2678,7 @@
       "label": "Naver 시장지표/fr10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "811개 관측치 · 날짜 정렬/중복 정상 · 유효값 811/811개"
+      "detail": "812개 관측치 · 날짜 정렬/중복 정상 · 유효값 812/812개"
     },
     {
       "id": "cache:naver-market:de10y_naver",
@@ -2626,7 +2686,7 @@
       "label": "Naver 시장지표/de10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "813개 관측치 · 날짜 정렬/중복 정상 · 유효값 813/813개"
+      "detail": "814개 관측치 · 날짜 정렬/중복 정상 · 유효값 814/814개"
     },
     {
       "id": "cache:naver-market:jp10y_naver",
@@ -2682,7 +2742,7 @@
       "label": "Naver 시장지표/btc",
       "status": "ok",
       "attention": "none",
-      "detail": "1100개 관측치 · 날짜 정렬/중복 정상 · 유효값 1100/1100개"
+      "detail": "1099개 관측치 · 날짜 정렬/중복 정상 · 유효값 1099/1099개"
     },
     {
       "id": "cache:naver-market:fr_de_10y_spread",
@@ -2690,7 +2750,7 @@
       "label": "Naver 시장지표/fr_de_10y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "811개 관측치 · 날짜 정렬/중복 정상 · 유효값 811/811개"
+      "detail": "812개 관측치 · 날짜 정렬/중복 정상 · 유효값 812/812개"
     },
     {
       "id": "cache:naver-market:us_10y2y_spread",
@@ -2748,7 +2808,7 @@
       "attention": "none",
       "detail": "2026-12-25 · 3,881.2000 · 원천표기 실시간 · live",
       "lastDate": "2026-12-25",
-      "lagBusinessDays": 2,
+      "lagBusinessDays": 3,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2760,7 +2820,7 @@
       "attention": "action",
       "detail": "2026-12-24 · 4,394.0000 · 원천표기 실시간 · live",
       "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "lagBusinessDays": 4,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2772,7 +2832,7 @@
       "attention": "action",
       "detail": "2026-12-24 · 3,248.0000 · 원천표기 실시간 · live",
       "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "lagBusinessDays": 4,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2782,9 +2842,9 @@
       "label": "시장지표 최신값/iron_ore",
       "status": "warning",
       "attention": "action",
-      "detail": "2026-12-24 · 88.8100 · 원천표기 실시간 · live",
-      "lastDate": "2026-12-24",
-      "lagBusinessDays": 3,
+      "detail": "2026-12-28 · 88.7000 · 원천표기 최신 · live",
+      "lastDate": "2026-12-28",
+      "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2794,9 +2854,9 @@
       "label": "시장지표 최신값/copper",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 5.4755 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 5.4400 · 원천표기 최신 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2806,9 +2866,9 @@
       "label": "시장지표 최신값/gold",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 3,626.7000 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 3,556.2000 · 원천표기 최신 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2818,9 +2878,9 @@
       "label": "시장지표 최신값/brent",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 88.5900 · 원천표기 10분 지연 · live",
+      "detail": "2026-12-29 · 86.8600 · 원천표기 10분 지연 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2828,11 +2888,11 @@
       "id": "cache:naver-market-live:usdcny",
       "category": "cache",
       "label": "시장지표 최신값/usdcny",
-      "status": "ok",
-      "attention": "none",
+      "status": "warning",
+      "attention": "action",
       "detail": "2026-12-28 · 6.6820 · 원천표기 마감 · live",
       "lastDate": "2026-12-28",
-      "lagBusinessDays": 1,
+      "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2840,11 +2900,11 @@
       "id": "cache:naver-market-live:usdjpy",
       "category": "cache",
       "label": "시장지표 최신값/usdjpy",
-      "status": "ok",
-      "attention": "none",
+      "status": "warning",
+      "attention": "action",
       "detail": "2026-12-28 · 162.7100 · 원천표기 마감 · live",
       "lastDate": "2026-12-28",
-      "lagBusinessDays": 1,
+      "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2852,11 +2912,11 @@
       "id": "cache:naver-market-live:eurusd",
       "category": "cache",
       "label": "시장지표 최신값/eurusd",
-      "status": "ok",
-      "attention": "none",
+      "status": "warning",
+      "attention": "action",
       "detail": "2026-12-28 · 1.0669 · 원천표기 마감 · live",
       "lastDate": "2026-12-28",
-      "lagBusinessDays": 1,
+      "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2866,8 +2926,8 @@
       "label": "시장지표 최신값/usdkrw_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 1,331.4000 · 원천표기 실시간 고시 · live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 1,333.0000 · 원천표기 실시간 고시 · live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -2878,9 +2938,9 @@
       "label": "시장지표 최신값/us2y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 4.8770 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 4.8680 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2890,9 +2950,9 @@
       "label": "시장지표 최신값/us10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 5.0620 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 5.0640 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2902,9 +2962,9 @@
       "label": "시장지표 최신값/fr10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 4.7110 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 4.7100 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2914,9 +2974,9 @@
       "label": "시장지표 최신값/de10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 3.2540 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 3.2790 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2926,8 +2986,8 @@
       "label": "시장지표 최신값/jp10y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 2.7750 · 원천표기 2시간 지연 · live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 2.8070 · 원천표기 2시간 지연 · live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -2938,8 +2998,8 @@
       "label": "시장지표 최신값/jp2y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 1.9140 · 원천표기 2시간 지연 · live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 1.9280 · 원천표기 2시간 지연 · live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -2950,8 +3010,8 @@
       "label": "시장지표 최신값/jp30y_naver",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 4.0590 · 원천표기 2시간 지연 · live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 4.1230 · 원천표기 2시간 지연 · live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -2962,9 +3022,9 @@
       "label": "시장지표 최신값/kr3y",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 3.5150 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 3.5190 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2974,9 +3034,9 @@
       "label": "시장지표 최신값/kr10y",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 3.6980 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 3.6880 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2986,9 +3046,9 @@
       "label": "시장지표 최신값/kr30y",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 3.9620 · 원천표기 실시간 · live",
+      "detail": "2026-12-29 · 3.9460 · 원천표기 실시간 · live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2998,9 +3058,9 @@
       "label": "시장지표 최신값/btc",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 65,858,000.0000 · 원천표기 24시간 거래 · naver-crypto",
+      "detail": "2026-12-29 · 65,028,000.0000 · 원천표기 24시간 거래 · naver-crypto",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3010,9 +3070,9 @@
       "label": "시장지표 최신값/fr_de_10y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 1.4570 · 원천표기 장중 계산 · derived: live + live",
+      "detail": "2026-12-29 · 1.4310 · 원천표기 장중 계산 · derived: live + live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3022,9 +3082,9 @@
       "label": "시장지표 최신값/us_10y2y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 0.1850 · 원천표기 장중 계산 · derived: live + live",
+      "detail": "2026-12-29 · 0.1960 · 원천표기 장중 계산 · derived: live + live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3034,9 +3094,9 @@
       "label": "시장지표 최신값/kr_10y3y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 0.1830 · 원천표기 장중 계산 · derived: live + live",
+      "detail": "2026-12-29 · 0.1690 · 원천표기 최근 EOD 계산 · derived: live + live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3046,9 +3106,9 @@
       "label": "시장지표 최신값/kr_30y10y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 0.2640 · 원천표기 장중 계산 · derived: live + live",
+      "detail": "2026-12-29 · 0.2580 · 원천표기 최근 EOD 계산 · derived: live + live",
       "lastDate": "2026-12-29",
-      "lagBusinessDays": 0,
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3058,8 +3118,8 @@
       "label": "시장지표 최신값/jp_10y2y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 0.8610 · 원천표기 장중 계산 · derived: live + live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 0.8790 · 원천표기 장중 계산 · derived: live + live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -3070,8 +3130,8 @@
       "label": "시장지표 최신값/jp_30y10y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-29 · 1.2840 · 원천표기 장중 계산 · derived: live + live",
-      "lastDate": "2026-12-29",
+      "detail": "2026-12-30 · 1.3160 · 원천표기 장중 계산 · derived: live + live",
+      "lastDate": "2026-12-30",
       "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
@@ -3079,10 +3139,10 @@
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261229T183006-1830-krx",
-    "mode": "krx",
+    "runId": "20261230T073003-0730-fast",
+    "mode": "fast",
     "state": "generated",
-    "startedAt": "2026-12-29 18:30:06 KST",
-    "preparedAt": "2026-12-29 18:31:38 KST"
+    "startedAt": "2026-12-30 07:30:03 KST",
+    "preparedAt": "2026-12-30 07:33:36 KST"
   }
 }
