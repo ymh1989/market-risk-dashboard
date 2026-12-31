@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31 15:38:38 KST",
+  "generatedAt": "2026-12-31 18:31:38 KST",
   "current": {
-    "runId": "20261231T153502-1535-full",
+    "runId": "20261231T183006-1830-krx",
     "status": "success",
-    "mode": "full",
+    "mode": "krx",
     "trigger": "scheduled",
-    "scheduledTime": "15:35",
-    "startedAt": "2026-12-31 15:35:02 KST",
-    "completedAt": "2026-12-31 15:38:38 KST",
-    "durationSeconds": 216,
+    "scheduledTime": "18:30",
+    "startedAt": "2026-12-31 18:30:06 KST",
+    "completedAt": "2026-12-31 18:31:38 KST",
+    "durationSeconds": 92,
     "statusScope": "calculation",
-    "calculationCompletedAt": "2026-12-31 15:38:38 KST",
-    "calculationDurationSeconds": 216,
+    "calculationCompletedAt": "2026-12-31 18:31:38 KST",
+    "calculationDurationSeconds": 92,
     "publicationStatus": "awaiting-verification",
     "publishedAt": null,
     "endToEndDurationSeconds": null,
@@ -20,7 +20,9 @@
     "dashboardGeneratedAt": "2026-12-31 15:36:16 KST",
     "mlGeneratedAt": "2026-12-31 15:38 KST",
     "qualityScore": 98.1,
-    "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다."
+    "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
+    "krxReferenceDate": "2026-12-31",
+    "krxSessionDate": "2026-12-30"
   },
   "schedule": {
     "timezone": "Asia/Seoul",
@@ -171,21 +173,21 @@
       "id": "market",
       "label": "시장데이터·지표",
       "status": "success",
-      "durationSeconds": 117,
-      "detail": "시장 데이터 수집, 위험점수, M7·KB 시장자금, ELS·HMM 산출"
+      "durationSeconds": 3,
+      "detail": "KRX 휴장(2026-12-31) · 최근 거래일 2026-12-30 확정치 점검"
     },
     {
       "id": "ml",
       "label": "ML 신호",
       "status": "success",
-      "durationSeconds": 40,
-      "detail": "최신 ML 신호 갱신 · 워크포워드 OOS 검증 수행"
+      "durationSeconds": 0,
+      "detail": "직전 확정 ML·HMM 산출물 재사용"
     },
     {
       "id": "validation",
       "label": "품질검증",
       "status": "success",
-      "durationSeconds": 0,
+      "durationSeconds": 1,
       "detail": "대시보드 계약·정렬·가독성·캐시 검증"
     },
     {
@@ -355,13 +357,13 @@
       "id": "breadth",
       "label": "KOSPI 시장 내부강도",
       "status": "ok",
-      "generatedAt": "2026-12-31 15:35:16 KST"
+      "generatedAt": "2026-12-31 18:30:12 KST"
     },
     {
       "id": "quality",
       "label": "데이터 완비성",
       "status": "ok",
-      "generatedAt": "2026-12-31 15:38:38 KST"
+      "generatedAt": "2026-12-31 18:31:38 KST"
     }
   ],
   "quality": {
@@ -689,6 +691,29 @@
   ],
   "history": [
     {
+      "runId": "20261231T183006-1830-krx",
+      "status": "success",
+      "mode": "krx",
+      "trigger": "scheduled",
+      "scheduledTime": "18:30",
+      "startedAt": "2026-12-31 18:30:06 KST",
+      "completedAt": "2026-12-31 18:31:38 KST",
+      "durationSeconds": 92,
+      "statusScope": "calculation",
+      "calculationCompletedAt": "2026-12-31 18:31:38 KST",
+      "calculationDurationSeconds": 92,
+      "publicationStatus": "awaiting-verification",
+      "publishedAt": null,
+      "endToEndDurationSeconds": null,
+      "dataAsOf": "2026-12-31",
+      "dashboardGeneratedAt": "2026-12-31 15:36:16 KST",
+      "mlGeneratedAt": "2026-12-31 15:38 KST",
+      "qualityScore": 98.1,
+      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
+      "krxReferenceDate": "2026-12-31",
+      "krxSessionDate": "2026-12-30"
+    },
+    {
       "runId": "20261231T153502-1535-full",
       "status": "success",
       "mode": "full",
@@ -700,14 +725,15 @@
       "statusScope": "calculation",
       "calculationCompletedAt": "2026-12-31 15:38:38 KST",
       "calculationDurationSeconds": 216,
-      "publicationStatus": "awaiting-verification",
-      "publishedAt": null,
-      "endToEndDurationSeconds": null,
+      "publicationStatus": "verified",
+      "publishedAt": "2026-12-31 15:39:30 KST",
+      "endToEndDurationSeconds": 268,
       "dataAsOf": "2026-12-31",
       "dashboardGeneratedAt": "2026-12-31 15:36:16 KST",
       "mlGeneratedAt": "2026-12-31 15:38 KST",
       "qualityScore": 98.1,
-      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다."
+      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
+      "deploymentDurationSeconds": 52
     },
     {
       "runId": "20261231T150005-1500-live",
@@ -1328,60 +1354,36 @@
       "qualityScore": 98.0,
       "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
       "deploymentDurationSeconds": 52
-    },
-    {
-      "runId": "20261229T031853-manual-krx",
-      "status": "success",
-      "mode": "krx",
-      "trigger": "manual",
-      "scheduledTime": null,
-      "startedAt": "2026-12-29 03:18:53 KST",
-      "completedAt": "2026-12-29 03:20:28 KST",
-      "durationSeconds": 95,
-      "statusScope": "calculation",
-      "calculationCompletedAt": "2026-12-29 03:20:28 KST",
-      "calculationDurationSeconds": 95,
-      "publicationStatus": "verified",
-      "publishedAt": "2026-12-29 03:21:20 KST",
-      "endToEndDurationSeconds": 147,
-      "dataAsOf": "2026-12-28",
-      "dashboardGeneratedAt": "2026-12-28 16:32:20 KST",
-      "mlGeneratedAt": "2026-12-28 15:38 KST",
-      "qualityScore": 98.3,
-      "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
-      "krxReferenceDate": "2026-12-28",
-      "krxSessionDate": "2026-12-28",
-      "deploymentDurationSeconds": 52
     }
   ],
   "lastVerifiedPublication": {
-    "runId": "20261231T150005-1500-live",
+    "runId": "20261231T153502-1535-full",
     "status": "success",
-    "mode": "live",
+    "mode": "full",
     "trigger": "scheduled",
-    "scheduledTime": "15:00",
-    "startedAt": "2026-12-31 15:00:05 KST",
-    "completedAt": "2026-12-31 15:01:48 KST",
-    "durationSeconds": 103,
+    "scheduledTime": "15:35",
+    "startedAt": "2026-12-31 15:35:02 KST",
+    "completedAt": "2026-12-31 15:38:38 KST",
+    "durationSeconds": 216,
     "statusScope": "calculation",
-    "calculationCompletedAt": "2026-12-31 15:01:48 KST",
-    "calculationDurationSeconds": 103,
+    "calculationCompletedAt": "2026-12-31 15:38:38 KST",
+    "calculationDurationSeconds": 216,
     "publicationStatus": "verified",
-    "publishedAt": "2026-12-31 15:02:39 KST",
-    "endToEndDurationSeconds": 155,
+    "publishedAt": "2026-12-31 15:39:30 KST",
+    "endToEndDurationSeconds": 268,
     "dataAsOf": "2026-12-31",
-    "dashboardGeneratedAt": "2026-12-31 15:00:59 KST",
-    "mlGeneratedAt": "2026-12-31 07:31 KST",
+    "dashboardGeneratedAt": "2026-12-31 15:36:16 KST",
+    "mlGeneratedAt": "2026-12-31 15:38 KST",
     "qualityScore": 98.1,
     "message": "데이터 생성은 완료됐으며 일부 완비성 항목을 확인해야 합니다.",
     "deploymentDurationSeconds": 52
   },
   "publication": {
     "schemaVersion": 1,
-    "runId": "20261231T153502-1535-full",
-    "mode": "full",
+    "runId": "20261231T183006-1830-krx",
+    "mode": "krx",
     "state": "generated",
-    "startedAt": "2026-12-31 15:35:02 KST",
-    "preparedAt": "2026-12-31 15:38:39 KST"
+    "startedAt": "2026-12-31 18:30:06 KST",
+    "preparedAt": "2026-12-31 18:31:38 KST"
   }
 }
