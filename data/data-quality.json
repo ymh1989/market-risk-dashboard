@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01 07:33:21 KST",
+  "generatedAt": "2027-01-01 09:02:25 KST",
   "referenceDate": "2027-01-01",
   "status": "warning",
-  "score": 97.4,
+  "score": 97.8,
   "summary": {
     "checks": 269,
-    "ok": 255,
-    "warning": 14,
+    "ok": 257,
+    "warning": 12,
     "error": 0,
     "sourceSeriesExpected": 102,
     "sourceSeriesPresent": 102,
     "freshSeries": 98,
     "staleSeries": 4,
-    "fallbackSeries": 16,
-    "actionRequired": 14,
+    "fallbackSeries": 17,
+    "actionRequired": 12,
     "information": 13
   },
   "sourceGroups": [
@@ -47,15 +47,15 @@
     {
       "id": "fred",
       "label": "FRED",
-      "status": "ok",
+      "status": "warning",
       "seriesExpected": 5,
       "seriesPresent": 5,
       "freshCount": 5,
       "staleCount": 0,
-      "fallbackCount": 0,
+      "fallbackCount": 1,
       "oldestLastDate": "2026-12-25",
       "latestLastDate": "2026-12-31",
-      "detail": "5/5개 수집 · 허용시차 내 5개"
+      "detail": "5/5개 수집 · 허용시차 내 5개 · 대체값 1개"
     },
     {
       "id": "naver-market-index",
@@ -124,6 +124,18 @@
     }
   ],
   "issues": [
+    {
+      "id": "source:fred:us_financial_conditions_nfci",
+      "category": "source",
+      "label": "Chicago Fed National Financial Conditions Index",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-25 · 영업일 시차 5일 · 관측치 422개 · cached",
+      "groupId": "fred",
+      "lastDate": "2026-12-25",
+      "observations": 422,
+      "fetchStatus": "cached"
+    },
     {
       "id": "source:naver-market-index:bdti",
       "category": "source",
@@ -248,42 +260,6 @@
       "status": "warning",
       "attention": "action",
       "detail": "2026-12-30 · 88.3000 · 원천표기 최신 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
-      "calendarBasis": "weekdays",
-      "reason": null
-    },
-    {
-      "id": "cache:naver-market-live:usdcny",
-      "category": "cache",
-      "label": "시장지표 최신값/usdcny",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 6.6622 · 원천표기 마감 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
-      "calendarBasis": "weekdays",
-      "reason": null
-    },
-    {
-      "id": "cache:naver-market-live:usdjpy",
-      "category": "cache",
-      "label": "시장지표 최신값/usdjpy",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 162.4500 · 원천표기 마감 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
-      "calendarBasis": "weekdays",
-      "reason": null
-    },
-    {
-      "id": "cache:naver-market-live:eurusd",
-      "category": "cache",
-      "label": "시장지표 최신값/eurusd",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 1.0597 · 원천표기 마감 · live",
       "lastDate": "2026-12-30",
       "lagBusinessDays": 2,
       "calendarBasis": "weekdays",
@@ -487,10 +463,10 @@
       "label": "USD/KRW",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 517개 · yahoo",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 516개 · yahoo",
       "groupId": "yahoo",
       "lastDate": "2026-12-31",
-      "observations": 517,
+      "observations": 516,
       "fetchStatus": "yahoo"
     },
     {
@@ -1013,13 +989,13 @@
       "id": "source:fred:us_financial_conditions_nfci",
       "category": "source",
       "label": "Chicago Fed National Financial Conditions Index",
-      "status": "ok",
-      "attention": "none",
-      "detail": "최신 2026-12-25 · 영업일 시차 5일 · 관측치 157개 · ok",
+      "status": "warning",
+      "attention": "action",
+      "detail": "최신 2026-12-25 · 영업일 시차 5일 · 관측치 422개 · cached",
       "groupId": "fred",
       "lastDate": "2026-12-25",
-      "observations": 157,
-      "fetchStatus": "ok"
+      "observations": 422,
+      "fetchStatus": "cached"
     },
     {
       "id": "source:naver-market-index:scfi",
@@ -1099,9 +1075,9 @@
       "label": "브렌트유 선물",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live"
     },
@@ -1111,9 +1087,9 @@
       "label": "달러/중국 위안",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live"
     },
@@ -1123,9 +1099,9 @@
       "label": "달러/일본 엔",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live"
     },
@@ -1135,9 +1111,9 @@
       "label": "유로/달러",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live"
     },
@@ -1159,9 +1135,9 @@
       "label": "미국 국채 2년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1171,9 +1147,9 @@
       "label": "미국 국채 10년",
       "status": "ok",
       "attention": "none",
-      "detail": "최신 2026-12-30 · 영업일 시차 2일 · 관측치 780개 · live+history_preserved",
+      "detail": "최신 2026-12-31 · 영업일 시차 1일 · 관측치 780개 · live+history_preserved",
       "groupId": "naver-market-index",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "observations": 780,
       "fetchStatus": "live+history_preserved"
     },
@@ -1692,8 +1668,8 @@
       "label": "시장리스크",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:31:27 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:31:27 KST"
+      "detail": "생성시각 2027-01-01 09:01:30 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:01:30 KST"
     },
     {
       "id": "artifact:snapshot",
@@ -1701,8 +1677,8 @@
       "label": "원천 스냅샷",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:31:27 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:31:27 KST"
+      "detail": "생성시각 2027-01-01 09:01:30 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:01:30 KST"
     },
     {
       "id": "artifact:timeseries",
@@ -1710,8 +1686,8 @@
       "label": "시장리스크 시계열",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:31:27 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:31:27 KST"
+      "detail": "생성시각 2027-01-01 09:01:30 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:01:30 KST"
     },
     {
       "id": "artifact:backtest",
@@ -1773,8 +1749,8 @@
       "label": "FreeSIS·KB 증시주변자금",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:30:33 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:30:33 KST"
+      "detail": "생성시각 2027-01-01 09:00:06 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:00:06 KST"
     },
     {
       "id": "artifact:dram",
@@ -1791,8 +1767,8 @@
       "label": "장기 시장 캐시",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:31:27 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:31:27 KST"
+      "detail": "생성시각 2027-01-01 09:01:30 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:01:30 KST"
     },
     {
       "id": "artifact:naverMarketHistory",
@@ -1800,8 +1776,8 @@
       "label": "Naver 시장지표 캐시",
       "status": "ok",
       "attention": "none",
-      "detail": "생성시각 2027-01-01 07:31:58 KST · 영업일 시차 0일",
-      "generatedAt": "2027-01-01 07:31:58 KST"
+      "detail": "생성시각 2027-01-01 09:01:39 KST · 영업일 시차 0일",
+      "generatedAt": "2027-01-01 09:01:39 KST"
     },
     {
       "id": "artifact:breadth",
@@ -2754,7 +2730,7 @@
       "label": "Naver 시장지표/btc",
       "status": "ok",
       "attention": "none",
-      "detail": "1099개 관측치 · 날짜 정렬/중복 정상 · 유효값 1099/1099개"
+      "detail": "1100개 관측치 · 날짜 정렬/중복 정상 · 유효값 1100/1100개"
     },
     {
       "id": "cache:naver-market:fr_de_10y_spread",
@@ -2890,7 +2866,7 @@
       "label": "시장지표 최신값/brent",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-31 · 90.1500 · 원천표기 10분 지연 · live",
+      "detail": "2026-12-31 · 90.3300 · 원천표기 10분 지연 · live",
       "lastDate": "2026-12-31",
       "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
@@ -2900,11 +2876,11 @@
       "id": "cache:naver-market-live:usdcny",
       "category": "cache",
       "label": "시장지표 최신값/usdcny",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 6.6622 · 원천표기 마감 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
+      "status": "ok",
+      "attention": "none",
+      "detail": "2026-12-31 · 6.6659 · 원천표기 마감 · live",
+      "lastDate": "2026-12-31",
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2912,11 +2888,11 @@
       "id": "cache:naver-market-live:usdjpy",
       "category": "cache",
       "label": "시장지표 최신값/usdjpy",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 162.4500 · 원천표기 마감 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
+      "status": "ok",
+      "attention": "none",
+      "detail": "2026-12-31 · 162.9700 · 원천표기 마감 · live",
+      "lastDate": "2026-12-31",
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -2924,11 +2900,11 @@
       "id": "cache:naver-market-live:eurusd",
       "category": "cache",
       "label": "시장지표 최신값/eurusd",
-      "status": "warning",
-      "attention": "action",
-      "detail": "2026-12-30 · 1.0597 · 원천표기 마감 · live",
-      "lastDate": "2026-12-30",
-      "lagBusinessDays": 2,
+      "status": "ok",
+      "attention": "none",
+      "detail": "2026-12-31 · 1.0544 · 원천표기 마감 · live",
+      "lastDate": "2026-12-31",
+      "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3070,9 +3046,9 @@
       "label": "시장지표 최신값/btc",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-31 · 67,067,000.0000 · 원천표기 24시간 거래 · naver-crypto",
-      "lastDate": "2026-12-31",
-      "lagBusinessDays": 1,
+      "detail": "2027-01-01 · 66,748,000.0000 · 원천표기 24시간 거래 · naver-crypto",
+      "lastDate": "2027-01-01",
+      "lagBusinessDays": 0,
       "calendarBasis": "weekdays",
       "reason": null
     },
@@ -3094,7 +3070,7 @@
       "label": "시장지표 최신값/us_10y2y_spread",
       "status": "ok",
       "attention": "none",
-      "detail": "2026-12-31 · 0.2170 · 원천표기 장중 계산 · derived: live + live",
+      "detail": "2026-12-31 · 0.2170 · 원천표기 최근 EOD 계산 · derived: live + live",
       "lastDate": "2026-12-31",
       "lagBusinessDays": 1,
       "calendarBasis": "weekdays",
@@ -3151,10 +3127,10 @@
   ],
   "publication": {
     "schemaVersion": 1,
-    "runId": "20270101T073006-0730-fast",
-    "mode": "fast",
+    "runId": "20270101T090004-0900-live",
+    "mode": "live",
     "state": "generated",
-    "startedAt": "2027-01-01 07:30:06 KST",
-    "preparedAt": "2027-01-01 07:33:22 KST"
+    "startedAt": "2027-01-01 09:00:04 KST",
+    "preparedAt": "2027-01-01 09:02:26 KST"
   }
 }

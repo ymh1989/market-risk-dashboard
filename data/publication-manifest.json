@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "runId": "20270101T073006-0730-fast",
-  "mode": "fast",
-  "startedAt": "2027-01-01 07:30:06 KST",
-  "preparedAt": "2027-01-01 07:33:22 KST",
+  "runId": "20270101T090004-0900-live",
+  "mode": "live",
+  "startedAt": "2027-01-01 09:00:04 KST",
+  "preparedAt": "2027-01-01 09:02:26 KST",
   "commitAtomic": true,
   "artifactCount": 17,
-  "generatedCount": 16,
-  "reusedCount": 1,
+  "generatedCount": 9,
+  "reusedCount": 8,
   "checks": {
     "requiredFilesPresent": true,
     "jsonParsed": true,
@@ -18,55 +18,57 @@
     "checksumsVerified": true
   },
   "reusePolicy": {
-    "mode": "fast",
-    "implicitCount": 0,
-    "implicitPaths": []
+    "mode": "live",
+    "implicitCount": 1,
+    "implicitPaths": [
+      "data/dram-spot-prices.json"
+    ]
   },
   "artifacts": [
     {
       "path": "data/risk-dashboard.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:31:27 KST",
+      "generatedAt": "2027-01-01 09:01:30 KST",
       "observationDate": "2026-12-31",
-      "bytes": 3159097,
-      "sha256": "468f200426a5827eef28e1a2013d4a9fa1e973e792b3d3df5b336dfb31e3517b"
+      "bytes": 3159233,
+      "sha256": "ee874f5bd603ae7659b89ec8247c550bf06d3354c191c136769f08945df5f2dd"
     },
     {
       "path": "data/market-risk-snapshot.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:31:27 KST",
+      "generatedAt": "2027-01-01 09:01:30 KST",
       "observationDate": null,
-      "bytes": 928779,
-      "sha256": "2687060d251cf5c4c48d68b11f10817bf0fb3425b8b02babdd58fefe54009567"
+      "bytes": 929345,
+      "sha256": "55f451339d1cf6fd02fe364c1797724d6af17ddbd6796de25c6e9a78559e9618"
     },
     {
       "path": "data/market-risk-timeseries.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:31:27 KST",
+      "generatedAt": "2027-01-01 09:01:30 KST",
       "observationDate": null,
-      "bytes": 443545,
-      "sha256": "07abfed3b2e181cb414a889d33886f98233c7fe75e8cddceb2e174d158e62bf7"
+      "bytes": 443544,
+      "sha256": "4a440b5a33e9548c574f83b5a1e05cd431a94a01ac2934526c8bbfb1c64b95aa"
     },
     {
       "path": "data/naver-marketindex-history.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:31:58 KST",
+      "generatedAt": "2027-01-01 09:01:39 KST",
       "observationDate": null,
-      "bytes": 2980091,
-      "sha256": "b5b81958f8cb6cfabf94aeb0ac932ca3002f6d3d092622a0046df179051f4abe"
+      "bytes": 2980303,
+      "sha256": "e0c72de8d40da72d4004fbcc2d96e6c2cbf49ce08e4ace643a8c29b71db2bc2a"
     },
     {
       "path": "data/market-risk-backtest.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01 07:31:27 KST",
       "observationDate": null,
-      "bytes": 3559,
-      "sha256": "a08082fdcec248ced324bc325dad9189359302e9e49a9ff44f70330918565b96"
+      "bytes": 3556,
+      "sha256": "ebb00ec998823a9042855537408a60e6bf42716f32dd21495a1625735f317ddf"
     },
     {
       "path": "data/market-stress-episodes.json",
@@ -75,97 +77,97 @@
       "generatedAt": "2026-12-31 15:37:24 KST",
       "observationDate": "2026-12-30",
       "bytes": 6843,
-      "sha256": "ec137a25ac4af066d43be87624c00e3e8f1ffa40c1b79c16a959c58e948d65ff"
+      "sha256": "2e0b08d36581a8bdf271eec9dcd6fb1a973f7e0525844ab2b0be6a9875c483b8"
     },
     {
       "path": "data/market-history-cache.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:31:27 KST",
+      "generatedAt": "2027-01-01 09:01:30 KST",
       "observationDate": null,
-      "bytes": 6330220,
-      "sha256": "21cd9ee0ba4eda8a45c059deb1e00fe76f90ff959e5d472c1d1a8e0e673ff16d"
+      "bytes": 6330343,
+      "sha256": "978a8f696851c0ef98e3570a1f5ac54dbb47ef1a64c1b90f3fb0177369bedf80"
     },
     {
       "path": "data/els-index-risk.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01 07:31 KST",
       "observationDate": null,
-      "bytes": 595875,
-      "sha256": "aa37dfa70a4234da86c41646c39066e6b18d8e20f8a9ea1ca08ed9e94d3ed1ce"
+      "bytes": 595872,
+      "sha256": "3583036f007791cf7441c666bf9db5973520205252217b326436c7525593d31e"
     },
     {
       "path": "data/hmm-regime.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01 07:31 KST",
       "observationDate": null,
-      "bytes": 219468,
-      "sha256": "fe45442ffbe4eb0ac51c17ed9d898211ba8263f9e5e345d9dc463d8681869e12"
+      "bytes": 219465,
+      "sha256": "889af45a542679fc875f2e4b069ed57487a4a30929df193d9f301d9ab5887650"
     },
     {
       "path": "data/ml-risk-signal.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01 07:31 KST",
       "observationDate": "2026-12-30",
-      "bytes": 250719,
-      "sha256": "ef32448fd8ae57b70960adac8806851a19b97d70f247a213620ac31995513ed9"
+      "bytes": 250716,
+      "sha256": "74571fe8e7b39dbd33d2be2808fd3eacdd538575594421dfb94fbc1f36c52aaf"
     },
     {
       "path": "data/data-quality.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:33:21 KST",
+      "generatedAt": "2027-01-01 09:02:25 KST",
       "observationDate": "2027-01-01",
-      "bytes": 102349,
-      "sha256": "7efc0cf689ac551978e2f4460b089c17ab9cbcf178dd89281cc313758fdcb61f"
+      "bytes": 101662,
+      "sha256": "765f4566cf8088071e8a894e735723845131a151f2312ad0357b9456bf59d36d"
     },
     {
       "path": "data/pipeline-status.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:33:22 KST",
+      "generatedAt": "2027-01-01 09:02:25 KST",
       "observationDate": "2026-12-31",
-      "bytes": 47392,
-      "sha256": "db1be8ef803fb083a30b36e5639027cadf4df8ca4124127db137335c028de7fa"
+      "bytes": 47386,
+      "sha256": "1eaecf37cb34050e45a2401ed3674d36161b4eabc30d80bcfcfa9365aed59a9e"
     },
     {
       "path": "data/m7-credit-proxy.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01T07:30:32+09:00",
       "observationDate": null,
-      "bytes": 441424,
-      "sha256": "516bce2b374be3e4aed81eb91b7cc4b58375c6fbe382c41e5d6facb2a14da2c4"
+      "bytes": 441421,
+      "sha256": "87ace484a6481b1c60c18c6b1dcbe3329154982e25056b5e16dd9d6db04e70c2"
     },
     {
       "path": "data/kb-market-funds.json",
       "type": "json",
       "state": "generated",
-      "generatedAt": "2027-01-01 07:30:33 KST",
+      "generatedAt": "2027-01-01 09:00:06 KST",
       "observationDate": "2026-12-30",
       "bytes": 2767044,
-      "sha256": "0f36b0158ffd360d3813a4a105e6c48735f883688fdb7cac8c794d0aa099fcca"
+      "sha256": "3fed843549d1b448337fff7caf69075ead4b1baca2facbdd12fafdcd05c9e5e3"
     },
     {
       "path": "data/dram-spot-prices.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01T07:30:45.631747+09:00",
       "observationDate": "2026-12-31",
-      "bytes": 128462,
-      "sha256": "e3fe06ed65a3a26be77ebdc75056a37bbe9fe2e94495b0db728ff5deafda4fcf"
+      "bytes": 128459,
+      "sha256": "c4831c019ff31ece4b8ddcab90eb46d0d550226d039c9321c4e3cbd395e706d1"
     },
     {
       "path": "data/kospi-breadth.json",
       "type": "json",
-      "state": "generated",
+      "state": "reused",
       "generatedAt": "2027-01-01 07:30:20 KST",
       "observationDate": "2026-12-30",
-      "bytes": 452813,
-      "sha256": "e9cc1fe90924cd6e0bd449af4429b193ffb408ce81f79611cb9b997ab1b90a10"
+      "bytes": 452810,
+      "sha256": "e2129eec68eb38177546061df8b7bbdbcdc0ed4daa7751b7452c80c889bf8b9f"
     },
     {
       "path": "reports/market-risk-dashboard-offline.html",
@@ -173,8 +175,8 @@
       "state": "generated",
       "generatedAt": null,
       "observationDate": null,
-      "bytes": 8229743,
-      "sha256": "398490ba1ddb3a99ed9704ff4723fcda885c941acd8265fcd7ce29b7d6cefac6"
+      "bytes": 8230931,
+      "sha256": "41e327244a29bc6b986ba9dfe50fcb26d5e69da43f2569d45fbeddf9099fa096"
     }
   ]
 }
